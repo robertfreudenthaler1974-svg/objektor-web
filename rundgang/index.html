@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>Objektor · BDS-Rundgang – Entwurf neue Webseite</title>
+<style>
+:root{--g:#1f5f4b;--g2:#2e8a68;--red:#c8323a;--ink:#14201b;--mute:#5f6b66;--bg:#f5f6f4;--line:#e2e6e3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+.entwurf{background:#fff8d9;border-bottom:1px solid #eedd8e;font-size:14px;padding:9px 20px;text-align:center}
+/* NAV */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:26px;padding:12px 22px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+.logo i{width:15px;height:15px;background:var(--g);border-radius:3px;display:block}
+nav.top a{color:var(--ink);text-decoration:none;font-size:14px}
+nav.top a.on{color:var(--g);font-weight:700}
+nav.top .sp{flex:1}
+.flag{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+/* HERO */
+.hero{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:56px 22px 30px}
+.kick{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--g2);text-transform:uppercase}
+.hero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.02em}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--mute);font-size:18px;max-width:520px;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--g);color:#fff}.btn.s{background:#fff;color:var(--ink);border:1px solid #cfd6d2}
+.hero .vid{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:920/1080;max-height:560px;margin-left:auto;background:#cfd5dc}
+.hero .vid video{width:100%;height:100%;object-fit:cover;display:block}
+.stats{max-width:1200px;margin:10px auto 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:22px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:34px;color:var(--g)}.stats span{font-size:13px;color:var(--mute)}
+/* STATIONEN-LEISTE */
+.leiste{position:sticky;top:57px;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.leiste .in{max-width:1200px;margin:auto;display:flex;gap:7px;overflow-x:auto;padding:10px 22px;scrollbar-width:none}
+.chip{flex:none;border:1px solid #d6dcd8;background:#f7f8f7;border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.chip.off{opacity:.55}
+/* STATION */
+.wrap{max-width:1200px;margin:auto;padding:0 22px}
+h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
+.secsub{color:var(--mute);margin:0 0 10px;font-size:17px}
+.station{display:grid;grid-template-columns:310px 1fr;gap:36px;align-items:center;padding:54px 0;border-bottom:1px solid var(--line);scroll-margin-top:120px}
+.station:nth-of-type(even){grid-template-columns:1fr 310px}
+.station:nth-of-type(even) .txt{order:2}
+.nr{font-size:60px;font-weight:800;line-height:1;color:var(--c)}
+.nr small{font-size:18px;color:#9aa5a0;font-weight:600}
+.station h3{font-size:32px;margin:8px 0 10px}
+.station p{color:var(--mute);margin:0 0 14px}
+.station ul{list-style:none;padding:0;margin:0 0 20px}
+.station li{padding:4px 0 4px 27px;position:relative}
+.station li:before{content:"✓";position:absolute;left:0;top:4px;width:19px;height:19px;border-radius:50%;background:var(--c);color:#fff;font-size:11px;display:grid;place-items:center}
+.ton{background:var(--c);color:#fff}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#dde2e6;box-shadow:0 14px 40px rgba(20,40,30,.16);aspect-ratio:1920/990}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage video{display:none}.stage.play video{display:block}.stage.play .spot,.stage.play .hint{display:none}
+.hint{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.94);font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px}
+.spot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid #fff;background:var(--c);color:#fff;font-weight:800;cursor:pointer;animation:pl 1.9s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(0,0,0,.28)}70%{box-shadow:0 0 0 15px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+.pop{position:absolute;width:260px;background:#fff;border-radius:12px;padding:13px 15px;box-shadow:0 12px 32px rgba(0,0,0,.25);font-size:14px;z-index:5;display:none;border-top:4px solid var(--c)}
+.pop b{display:block;margin-bottom:3px}.pop.show{display:block;animation:in .18s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.zu{position:absolute;right:10px;top:10px;z-index:6;display:none}.stage.play .zu{display:inline-flex}
+/* ABLAUF */
+.ablauf{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.ablauf span{font-size:12px;padding:6px 9px;border-radius:8px;background:#f1f3f2;color:#8a938f;transition:.3s}
+.ablauf span.an{background:var(--c);color:#fff}
+/* WEITERE */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff}
+.card b{font-size:17px}.card p{color:var(--mute);font-size:14px;margin:6px 0 0}
+.card .folgt{font-size:11px;font-weight:700;color:#a07c12;background:#fff3cc;border-radius:6px;padding:2px 7px;margin-left:6px}
+/* PLAYER */
+.player{background:var(--bg);border-radius:18px;padding:24px;margin:30px 0}
+.player .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.player video{width:100%;border-radius:12px;background:#000;display:block}
+/* CTA */
+.cta{background:var(--g);color:#fff;border-radius:20px;padding:40px;margin:60px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0 0 6px;font-size:30px}.cta p{margin:0;opacity:.85}
+.cta .btn{background:#fff;color:var(--g)}
+/* ENTWURFS-KASTEN */
+.box{border-radius:16px;padding:20px 22px;margin:22px 0}
+.box.plan{background:#f3f7ff;border:1px solid #cfdcf5}
+.box.aw{background:#fffbea;border:1px solid #eedc8c}
+.box ol{margin:8px 0 0;padding-left:22px}.box li{margin:5px 0}
+.rec{background:var(--g2);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px}
+@media(max-width:880px){.hero,.station,.station:nth-of-type(even){grid-template-columns:1fr}.station:nth-of-type(even) .txt{order:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav.top a:not(.logo){display:none}.pop{width:200px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="entwurf">ENTWURF · nicht verlinkt, nicht bei Google · Bilder noch aus der Plus-City-Fassung</div>
+
+
+<nav class="top"><div class="in">
+  <a class="logo" href="../"><i></i>Objektor</a>
+  <a href="#" class="on">BDS-Rundgang</a><a href="#">Für Firmen</a><a href="#">Für Zuhause</a><a href="#">Push &amp; Alarm</a><a href="#">Sicherheit</a><a href="#kontakt">Kontakt</a>
+  <span class="sp"></span><span class="flag">🇦🇹 DE ▾</span>
+</div></nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="kick">BDS · Betriebsdokumentationssystem</div>
+    <h1>Ein System,<br><span>das alles vereint.</span></h1>
+    <p>Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.</p>
+    <a class="btn p" href="#player">▶ Rundgang ansehen · 9 Min</a>
+    <a class="btn s" href="#s01">Stationen entdecken</a>
+  </div>
+  <div class="vid"><video src="../bilder/rundgang/hero.mp4" autoplay muted loop playsinline></video></div>
+</section>
+<div class="stats">
+  <div><b>13</b><span>Stationen im Rundgang</span></div>
+  <div><b>55</b><span>Module, einzeln freischaltbar</span></div>
+  <div><b>6</b><span>Sprachen in der App</span></div>
+  <div><b>2</b><span>Wege: Browser und App</span></div>
+</div>
+
+<!-- STATIONEN-LEISTE wie in der Presi -->
+<div class="leiste"><div class="in" id="leiste">
+  <button class="chip on" data-z="s01">👥 Besucherzählung</button>
+  <button class="chip off">🅿 Parken</button>
+  <button class="chip off">☀ Solar</button>
+  <button class="chip off">🚻 WC &amp; Reinigung</button>
+  <button class="chip" data-z="s05">🎫 Tickets</button>
+  <button class="chip" data-z="s06">🔔 Alarme</button>
+  <button class="chip" data-z="s07">🎛 Steuern</button>
+  <button class="chip off">⚡ Energie &amp; Wasser</button>
+  <button class="chip off">🛠 Wartungsmatrix</button>
+  <button class="chip off">✉ Berichte</button>
+  <button class="chip off">📊 Geschäftsführung</button>
+  <button class="chip off">🔒 Sicherheit</button>
+  <button class="chip off">✓ Nutzen</button>
+</div></div>
+
+<div class="wrap">
+<h2 class="sec">Der Rundgang durch BDS</h2>
+<p class="secsub">Jede Station mit Standbild zum Antippen. Mit dem Knopf läuft die Szene aus der Präsentation, mit Ton.</p>
+
+<section class="station" id="s01" style="--c:#2e9d5b">
+  <div class="txt">
+    <div class="nr">01<small> / 13</small></div>
+    <h3>Besucherzählung</h3>
+    <p>Jede halbe Stunde, jeder Eingang – live und mit Vorjahr.</p>
+    <ul><li>Vorjahr und Prognose</li><li>alle Eingänge</li><li>jede Statistik nach Wunsch</li></ul>
+    <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
+  </div>
+  <div class="stage">
+    <img src="../bilder/rundgang/besucher.webp" alt="">
+    <video src="../bilder/rundgang/besucher.mp4" controls playsinline></video>
+    <span class="hint">● Punkte antippen</span>
+    <button class="spot" style="left:46%;top:24%">+</button><div class="pop"><b>Jede Auswertung</b>Je Eingang, je Stunde, je Wochentag – so, wie es die Geschäftsführung braucht.</div>
+    <button class="spot" style="left:78%;top:13%">+</button><div class="pop"><b>Prognose</b>Aus Vorjahrestag, Jahrestrend, Wetter und Vorabzahl rechnet BDS den Tag hoch.</div>
+    <button class="spot" style="left:88%;top:53%">+</button><div class="pop"><b>Auch am Handy</b>Dieselben Zahlen in der App – iPhone und Android.</div>
+    <button class="btn s zu" onclick="zu(this)">✕</button>
+  </div>
+</section>
+
+<section class="station" id="s05" style="--c:#1d4f9c">
+  <div class="txt">
+    <div class="nr">05<small> / 13</small></div>
+    <h3>Tickets am Plan</h3>
+    <p>Ein Ticket setzen – und es wird schnell abgearbeitet. Jede Anlage hat ihren Punkt am Grundriss.</p>
+    <ul><li>Punkt antippen öffnet das Ticket</li><li>QR-Code am Gerät</li><li>Wartungsfirma meldet per QR „OK“</li></ul>
+    <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
+  </div>
+  <div class="stage">
+    <img src="../bilder/rundgang/tickets.webp" alt="">
+    <video src="../bilder/rundgang/tickets.mp4" controls playsinline></video>
+    <span class="hint">● Punkte antippen</span>
+    <button class="spot" style="left:31%;top:44%">+</button><div class="pop"><b>Punkt am Grundriss</b>Feuerlöscher, Drehtür, Rolltreppe … antippen öffnet das Ticket mit Fotos und Verlauf.</div>
+    <button class="spot" style="left:70%;top:26%">+</button><div class="pop"><b>Gleiche Daten im Browser</b>Was am Handy gesetzt wird, ist sofort am PC sichtbar.</div>
+    <button class="spot" style="left:12%;top:42%">+</button><div class="pop"><b>QR-Code am Gerät</b>Aufkleber scannen – das passende Ticket ist sofort offen.</div>
+    <button class="btn s zu" onclick="zu(this)">✕</button>
+  </div>
+</section>
+
+<section class="station" id="s06" style="--c:#c8323a">
+  <div class="txt">
+    <div class="nr">06<small> / 13</small></div>
+    <h3>Alarme</h3>
+    <p>Störung erkannt, Push an den Dienst, bestätigt – alles im Verlauf.</p>
+    <div class="ablauf" id="ablauf"><span>Störung</span><span>Alarm im BDS</span><span>Push</span><span>Wiederholung</span><span>Bestätigt</span><span>Behoben</span></div>
+    <ul><li>Push an den Dienst</li><li>Wiederholung bis bestätigt</li><li>Quittung mit Name und Uhrzeit</li></ul>
+    <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
+  </div>
+  <div class="stage">
+    <img src="../bilder/rundgang/alarme.webp" alt="">
+    <video src="../bilder/rundgang/alarme.mp4" controls playsinline></video>
+    <span class="hint">● Punkte antippen</span>
+    <button class="spot" style="left:52%;top:30%">+</button><div class="pop"><b>Alarm-Verlauf</b>Jede Meldung mit Uhrzeit – bestätigt, behoben oder automatisch erledigt.</div>
+    <button class="spot" style="left:88%;top:42%">+</button><div class="pop"><b>Push aufs Handy</b>Bestätigt einer in der App, ist die Meldung auf allen Handys weg.</div>
+    <button class="spot" style="left:63%;top:77%">+</button><div class="pop"><b>So läuft ein Alarm</b>Jeder Schritt mit Uhrzeit – nachvollziehbar für alle.</div>
+    <button class="btn s zu" onclick="zu(this)">✕</button>
+  </div>
+</section>
+
+<section class="station" id="s07" style="--c:#b8860b">
+  <div class="txt">
+    <div class="nr">07<small> / 13</small></div>
+    <h3>Steuern von überall</h3>
+    <p>Licht, Lüftung, Rolltreppen, Schranken, LED-Wände – am PC und am Handy, gleicher Zustand.</p>
+    <ul><li>Szenen: Tag, Abend, Reinigung, Nacht, Event</li><li>Lichtplan zum Antippen</li><li>verschiedene Bussysteme, z. B. KNX</li></ul>
+    <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
+  </div>
+  <div class="stage">
+    <img src="../bilder/rundgang/licht.webp" alt="">
+    <video src="../bilder/rundgang/licht.mp4" controls playsinline></video>
+    <span class="hint">● Punkte antippen</span>
+    <button class="spot" style="left:30%;top:38%">+</button><div class="pop"><b>Lichtplan</b>Einen Bereich antippen – Licht ein, aus oder gedimmt.</div>
+    <button class="spot" style="left:22%;top:72%">+</button><div class="pop"><b>Szenen mit einem Klick</b>Tag, Abend, Reinigung, Nacht oder Event für das ganze Haus.</div>
+    <button class="spot" style="left:86%;top:40%">+</button><div class="pop"><b>Gleich am Handy</b>Die App zeigt denselben Zustand wie der PC.</div>
+    <button class="btn s zu" onclick="zu(this)">✕</button>
+  </div>
+</section>
+
+<h2 class="sec">Weitere Stationen</h2>
+<p class="secsub">Sie werden genauso gebaut: Standbild, Popups und Szene mit Ton.</p>
+<div class="grid">
+  <div class="card"><b>🅿 Parken</b><span class="folgt">folgt</span><p>Jeder Platz, jede Tafel, jede Stunde – mit Zeitreise.</p></div>
+  <div class="card"><b>☀ Solar</b><span class="folgt">folgt</span><p>Ertrag live und im Vergleich.</p></div>
+  <div class="card"><b>🚻 WC &amp; Reinigung</b><span class="folgt">folgt</span><p>Gereinigt wird, wenn es nötig ist.</p></div>
+  <div class="card"><b>⚡ Energie &amp; Wasser</b><span class="folgt">folgt</span><p>Auffälligkeiten sofort sehen.</p></div>
+  <div class="card"><b>🛠 Wartungsmatrix</b><span class="folgt">folgt</span><p>Jede Wartung im Jahr – fällig, erledigt, versäumt.</p></div>
+  <div class="card"><b>📊 Geschäftsführung</b><span class="folgt">folgt</span><p>Heute im Vergleich – am PC und als eigene Ansicht am Handy.</p></div>
+</div>
+
+<section class="player" id="player">
+  <h2 style="margin:0">▶ Der ganze Rundgang</h2>
+  <p class="secsub" style="margin:4px 0 0">Hier läuft später die ganze Präsentation mit Kapitelmarken. Im Entwurf sind es die 4 Szenen.</p>
+  <div class="row" id="kap">
+    <button class="chip on" data-v="../bilder/rundgang/besucher.mp4">01 Besucherzählung</button>
+    <button class="chip" data-v="../bilder/rundgang/tickets.mp4">05 Tickets</button>
+    <button class="chip" data-v="../bilder/rundgang/alarme.mp4">06 Alarme</button>
+    <button class="chip" data-v="../bilder/rundgang/licht.mp4">07 Steuern</button>
+  </div>
+  <video id="kv" src="../bilder/rundgang/besucher.mp4" controls playsinline></video>
+</section>
+
+<div class="cta" id="kontakt">
+  <div><h2>Wie sähe BDS bei Ihnen aus?</h2><p>Wir zeigen es Ihnen live – mit Ihren Anlagen und Abläufen.</p></div>
+  <a class="btn" href="#">Demo-Termin vereinbaren</a>
+</div>
+
+</div>
+
+<script>
+var D=document;
+D.querySelectorAll('.spot').forEach(function(s){
+  var p=s.nextElementSibling, x=parseFloat(s.style.left), y=parseFloat(s.style.top);
+  if(x>55){p.style.right=(100-x+2)+'%'}else{p.style.left=(x+2)+'%'}
+  if(y>55){p.style.bottom=(100-y+2)+'%'}else{p.style.top=(y+2)+'%'}
+  s.addEventListener('click',function(e){e.stopPropagation();var o=p.classList.contains('show');
+    D.querySelectorAll('.pop').forEach(function(q){q.classList.remove('show')});if(!o)p.classList.add('show')});
+});
+D.addEventListener('click',function(){D.querySelectorAll('.pop').forEach(function(q){q.classList.remove('show')})});
+function spiel(b){D.querySelectorAll('.stage.play').forEach(function(s){s.classList.remove('play');s.querySelector('video').pause()});
+  var st=b.closest('.station').querySelector('.stage'),v=st.querySelector('video');st.classList.add('play');v.currentTime=0;v.muted=false;v.play();}
+function zu(b){var st=b.closest('.stage');st.classList.remove('play');st.querySelector('video').pause()}
+D.querySelectorAll('.stage video').forEach(function(v){v.addEventListener('ended',function(){v.closest('.stage').classList.remove('play')})});
+D.querySelectorAll('#leiste .chip[data-z]').forEach(function(c){c.addEventListener('click',function(){D.getElementById(c.dataset.z).scrollIntoView({behavior:'smooth'})})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+  D.querySelectorAll('#leiste .chip').forEach(function(c){c.classList.toggle('on',c.dataset.z===e.target.id)});}})},{rootMargin:'-45% 0px -50% 0px'});
+D.querySelectorAll('.station').forEach(function(s){io.observe(s)});
+// Alarm-Ablauf laeuft durch
+var ab=D.querySelectorAll('#ablauf span'),i=0;setInterval(function(){ab.forEach(function(s,k){s.classList.toggle('an',k<=i)});i=(i+1)%(ab.length+2)},900);
+D.querySelectorAll('#kap .chip').forEach(function(c){c.addEventListener('click',function(){
+  D.querySelectorAll('#kap .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var v=D.getElementById('kv');v.src=c.dataset.v;v.play();})});
+</script>
+</body>
+</html>
