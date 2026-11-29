@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="description" content="BDS von Objektor im Rundgang: Besucherzählung, Tickets am Plan, Alarme und Steuern – am PC und am Handy, mit denselben Daten.">
+<link rel="canonical" href="https://objektor.at/rundgang/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<title>Objektor · BDS-Rundgang – Entwurf neue Webseite</title>
+<title>Objektor · BDS-Rundgang – ein System, das alles vereint</title>
 <style>
 :root{--g:#1f5f4b;--g2:#2e8a68;--red:#c8323a;--ink:#14201b;--mute:#5f6b66;--bg:#f5f6f4;--line:#e2e6e3}
 *{box-sizing:border-box}
@@ -13,14 +14,14 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
 .entwurf{background:#fff8d9;border-bottom:1px solid #eedd8e;font-size:14px;padding:9px 20px;text-align:center}
 /* NAV */
-nav.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav.top .in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:26px;padding:12px 22px}
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1200px;margin:auto;display:flex;align-items:center;gap:26px;padding:12px 22px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
 .logo i{width:15px;height:15px;background:var(--g);border-radius:3px;display:block}
-nav.top a{color:var(--ink);text-decoration:none;font-size:14px}
-nav.top a.on{color:var(--g);font-weight:700}
-nav.top .sp{flex:1}
-.flag{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.top a{color:var(--ink);text-decoration:none;font-size:14px}
+.top a.on{color:var(--g);font-weight:700}
+.top .sp{flex:1}
+.top .links{display:flex;gap:26px}
 /* HERO */
 .hero{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:56px 22px 30px}
 .kick{font-size:12px;letter-spacing:.2em;font-weight:700;color:var(--g2);text-transform:uppercase}
@@ -88,18 +89,17 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 .box.aw{background:#fffbea;border:1px solid #eedc8c}
 .box ol{margin:8px 0 0;padding-left:22px}.box li{margin:5px 0}
 .rec{background:var(--g2);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px}
-@media(max-width:880px){.hero,.station,.station:nth-of-type(even){grid-template-columns:1fr}.station:nth-of-type(even) .txt{order:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav.top a:not(.logo){display:none}.pop{width:200px;font-size:13px}}
+@media(max-width:880px){.hero,.station,.station:nth-of-type(even){grid-template-columns:1fr}.station:nth-of-type(even) .txt{order:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.top .links{display:none}.pop{width:200px;font-size:13px}}
 </style>
 </head>
 <body>
-<div class="entwurf">ENTWURF · nicht verlinkt, nicht bei Google · Bilder noch aus der Plus-City-Fassung</div>
 
 
-<nav class="top"><div class="in">
+<header class="top"><div class="in kopf">
   <a class="logo" href="../"><i></i>Objektor</a>
-  <a href="#" class="on">BDS-Rundgang</a><a href="#">Für Firmen</a><a href="#">Für Zuhause</a><a href="#">Push &amp; Alarm</a><a href="#">Sicherheit</a><a href="#kontakt">Kontakt</a>
-  <span class="sp"></span><span class="flag">🇦🇹 DE ▾</span>
-</div></nav>
+  <nav class="links"><a href="./" class="on">BDS-Rundgang</a><a href="../#firma">Für Firmen</a><a href="../#zuhause">Für Zuhause</a><a href="../#push">Push &amp; Alarm</a><a href="../#sicherheit">Sicherheit</a><a href="../#kontakt">Kontakt</a></nav>
+  <span class="sp"></span>
+</div></header>
 
 <!-- HERO -->
 <section class="hero">
@@ -218,7 +218,7 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 </section>
 
 <h2 class="sec">Weitere Stationen</h2>
-<p class="secsub">Sie werden genauso gebaut: Standbild, Popups und Szene mit Ton.</p>
+<p class="secsub">Folgen in Kürze – genauso mit Standbild, Hinweisen und Szene mit Ton.</p>
 <div class="grid">
   <div class="card"><b>🅿 Parken</b><span class="folgt">folgt</span><p>Jeder Platz, jede Tafel, jede Stunde – mit Zeitreise.</p></div>
   <div class="card"><b>☀ Solar</b><span class="folgt">folgt</span><p>Ertrag live und im Vergleich.</p></div>
@@ -230,7 +230,7 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 
 <section class="player" id="player">
   <h2 style="margin:0">▶ Der ganze Rundgang</h2>
-  <p class="secsub" style="margin:4px 0 0">Hier läuft später die ganze Präsentation mit Kapitelmarken. Im Entwurf sind es die 4 Szenen.</p>
+  <p class="secsub" style="margin:4px 0 0">Vier Szenen aus der Präsentation – zum Anklicken.</p>
   <div class="row" id="kap">
     <button class="chip on" data-v="../bilder/rundgang/besucher.mp4">01 Besucherzählung</button>
     <button class="chip" data-v="../bilder/rundgang/tickets.mp4">05 Tickets</button>
@@ -242,7 +242,7 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 
 <div class="cta" id="kontakt">
   <div><h2>Wie sähe BDS bei Ihnen aus?</h2><p>Wir zeigen es Ihnen live – mit Ihren Anlagen und Abläufen.</p></div>
-  <a class="btn" href="#">Demo-Termin vereinbaren</a>
+  <a class="btn" href="../#kontakt">Demo-Termin vereinbaren</a>
 </div>
 
 </div>
@@ -270,5 +270,6 @@ var ab=D.querySelectorAll('#ablauf span'),i=0;setInterval(function(){ab.forEach(
 D.querySelectorAll('#kap .chip').forEach(function(c){c.addEventListener('click',function(){
   D.querySelectorAll('#kap .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var v=D.getElementById('kv');v.src=c.dataset.v;v.play();})});
 </script>
+<script src="../sprache.js"></script>
 </body>
 </html>
