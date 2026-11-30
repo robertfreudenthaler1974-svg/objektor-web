@@ -14,6 +14,7 @@ window.objektorSprache.cs={t:{
 "Ein System,": "Jeden systém,",
 "das alles vereint.": "který spojuje vše.",
 "Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.": "Návštěvníci, parkování, tikety, alarmy, světla, energie a údržba – na PC i v mobilu, se stejnými daty. BDS se přizpůsobí každé firmě.",
+"Licht, Alarmanlage, Kameras, Heizung und Bewässerung – am Handy und am PC, in einer App. BDS passt sich an jedes Zuhause an.": "Světla, alarm, kamery, topení a zavlažování – v mobilu i na PC, v jedné aplikaci. BDS se přizpůsobí každé domácnosti.",
 "▶ Rundgang ansehen · 9 Min": "▶ Prohlídka · 9 min",
 "Stationen entdecken": "Prozkoumat zastávky",
 "Stationen im Rundgang": "zastávek v prohlídce",

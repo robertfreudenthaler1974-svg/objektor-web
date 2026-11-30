@@ -14,6 +14,7 @@ window.objektorSprache.hu={t:{
 "Ein System,": "Egy rendszer,",
 "das alles vereint.": "amely mindent egyesít.",
 "Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.": "Látogatók, parkolás, jegyek, riasztások, világítás, energia és karbantartás – számítógépen és telefonon, ugyanazokkal az adatokkal. A BDS minden vállalathoz igazodik.",
+"Licht, Alarmanlage, Kameras, Heizung und Bewässerung – am Handy und am PC, in einer App. BDS passt sich an jedes Zuhause an.": "Világítás, riasztó, kamerák, fűtés és öntözés – telefonon és számítógépen, egyetlen alkalmazásban. A BDS minden otthonhoz igazodik.",
 "▶ Rundgang ansehen · 9 Min": "▶ Bemutató · 9 perc",
 "Stationen entdecken": "Állomások felfedezése",
 "Stationen im Rundgang": "állomás a bemutatóban",
