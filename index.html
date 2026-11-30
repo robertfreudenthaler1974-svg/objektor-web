@@ -1394,6 +1394,12 @@ main:focus{outline:none}
 .nx-heim{background:var(--heim);color:#fff}
 html[data-modus="dunkel"] .nx-firma,html[data-modus="dunkel"] .nx-heim{color:#10161A}
 .nx-firma:hover,.nx-heim:hover{filter:brightness(1.12)}
+/* Glanz: edle, glatte Oberflaeche + Lichtstreifen laeuft von links nach rechts drueber (VON CLAUDE 30.11.2026) */
+.nx-firma,.nx-heim{position:relative;overflow:hidden;isolation:isolate;background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.06) 48%,rgba(0,0,0,.06) 52%,rgba(0,0,0,.12) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 6px rgba(16,23,31,.18),0 8px 20px -8px rgba(16,23,31,.35)}
+.nx-firma::after,.nx-heim::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;z-index:1;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 30%,rgba(255,255,255,.55) 50%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0) 100%);transform:translateX(-160%) skewX(-18deg);animation:nxGlanz 4.5s cubic-bezier(.45,.05,.25,1) infinite}
+.nx-heim::after{animation-delay:.6s}
+@keyframes nxGlanz{0%{transform:translateX(-160%) skewX(-18deg)}38%,100%{transform:translateX(330%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.nx-firma::after,.nx-heim::after{animation:none;display:none}}
 .rg-held p{color:var(--leise);font-size:18px;max-width:520px;margin:0 0 24px}
 .rg-held .nx-knoepfe{display:flex;flex-wrap:wrap;gap:8px}
 /* Animation quer (ca. 3:2), rechts bis fast an den Fensterrand (VON CLAUDE 30.11.2026) */
