@@ -1401,6 +1401,9 @@ html[data-modus="dunkel"] .nx-firma,html[data-modus="dunkel"] .nx-heim{color:#10
 /* Text fuer Firmen in Firmenfarbe, Text fuer Zuhause in Zuhause-Farbe (VON CLAUDE 30.11.2026) */
 .rg-held p.t-firma{color:var(--firma);margin-bottom:12px}
 .rg-held p.t-heim{color:var(--heim)}
+/* Knopf jeweils direkt ueber seinem Text (VON CLAUDE 30.11.2026) */
+.rg-held .nx-knopf{margin:0 0 10px}
+.rg-held p.t-firma{margin-bottom:22px}
 .rg-vid video{width:100%;height:100%;object-fit:cover;display:block}
 .held{padding-top:24px}
 @media(max-width:880px){.rg-raster{grid-template-columns:1fr}.rg-vid{margin:0}.rg-held{padding:36px 0 20px}}
@@ -1483,9 +1486,10 @@ html[data-modus="dunkel"] .nx-voll{background:var(--marke-hell);color:#04342C}
   <div>
     <div class="kicker">BDS · Betriebsdokumentationssystem</div>
     <h1 class="wandschrift">Ein System,<br><span>das alles vereint.</span></h1>
+    <a class="nx-knopf nx-firma" href="#firma"><span aria-hidden="true">🏢</span> Für Firmen</a>
     <p class="t-firma">Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.</p>
+    <a class="nx-knopf nx-heim" href="#zuhause"><span aria-hidden="true">🏠</span> Für Zuhause</a>
     <p class="t-heim">Licht, Alarmanlage, Kameras, Heizung und Bewässerung – am Handy und am PC, in einer App. BDS passt sich an jedes Zuhause an.</p>
-    <div class="nx-knoepfe"><a class="nx-knopf nx-firma" href="#firma"><span aria-hidden="true">🏢</span> Für Firmen</a><a class="nx-knopf nx-heim" href="#zuhause"><span aria-hidden="true">🏠</span> Für Zuhause</a></div>
   </div>
   <div class="rg-vid"><video src="bilder/rundgang/hero.mp4" autoplay muted loop playsinline></video></div>
 </div></section>
