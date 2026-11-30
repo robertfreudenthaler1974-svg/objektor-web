@@ -1,6 +1,12 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Neue BDS-Animation Startseite (30.11.2026) */
+"Steuern": "Upravljanje",
+"Berichte": "Izveštaji",
+"Temperatur": "Temperatura",
+"Push am Handy": "Push na telefonu",
+"ein System": "jedan sistem",
 /* BDS-Rundgang (29.11.2026) */
 "Objektor · BDS-Rundgang – ein System, das alles vereint": "Objektor · BDS obilazak – jedan sistem koji objedinjuje sve",
 "BDS-Rundgang": "BDS obilazak",

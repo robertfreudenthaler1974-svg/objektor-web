@@ -95,7 +95,8 @@ function baue(html, sp, praefix) {
       return sp0 + name + eq + q + kodAttr(neu, q) + q;
     });
   }
-  const css = s => s.replace(/url\(\s*(['"]?)(?![a-z][a-z0-9+.-]*:|\/|#|['"]?\s*\))/gi, (a, q) => 'url(' + q + praefix);
+  // 30.11.2026 (VON CLAUDE): Anfuehrungszeichen fest mitnehmen, sonst wurde url("data:...") zu url(../"data:...") und die Gestaltung brach ab
+  const css = s => s.replace(/url\(\s*(?=(['"]?))\1(?![a-z][a-z0-9+.-]*:|\/|#|\s*\))/gi, (a, q) => 'url(' + q + praefix);
   const js = s => s.replace(/(['"`])(?=bilder\/|(?:impressum|datenschutz|danke|404)\.html)/g, '$1' + praefix);
 
   const stapel = []; let aus = '', pos = 0, m;

@@ -1,6 +1,12 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Neue BDS-Animation Startseite (30.11.2026) */
+"Steuern": "Vezérlés",
+"Berichte": "Jelentések",
+"Temperatur": "Hőmérséklet",
+"Push am Handy": "Push a telefonon",
+"ein System": "egy rendszer",
 /* BDS-Rundgang (29.11.2026) */
 "Objektor · BDS-Rundgang – ein System, das alles vereint": "Objektor · BDS-bemutató – egy rendszer, amely mindent egyesít",
 "BDS-Rundgang": "BDS-bemutató",

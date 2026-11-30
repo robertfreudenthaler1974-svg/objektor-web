@@ -1,6 +1,12 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Neue BDS-Animation Startseite (30.11.2026) */
+"Steuern": "Ovládání",
+"Berichte": "Reporty",
+"Temperatur": "Teplota",
+"Push am Handy": "Push na mobilu",
+"ein System": "jeden systém",
 /* BDS-Rundgang (29.11.2026) */
 "Objektor · BDS-Rundgang – ein System, das alles vereint": "Objektor · Prohlídka BDS – jeden systém, který spojuje vše",
 "BDS-Rundgang": "Prohlídka BDS",

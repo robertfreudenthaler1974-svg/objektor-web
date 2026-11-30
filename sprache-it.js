@@ -1,6 +1,12 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Neue BDS-Animation Startseite (30.11.2026) */
+"Steuern": "Comandi",
+"Berichte": "Report",
+"Temperatur": "Temperatura",
+"Push am Handy": "Push sullo smartphone",
+"ein System": "un sistema",
 /* BDS-Rundgang (29.11.2026) */
 "Objektor · BDS-Rundgang – ein System, das alles vereint": "Objektor · Tour di BDS – un sistema che unisce tutto",
 "BDS-Rundgang": "Tour di BDS",
