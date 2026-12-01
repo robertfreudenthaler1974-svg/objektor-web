@@ -1,6 +1,12 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Rundgänge: Abspiel-Knopf (01.12.2026) */
+"Abspielen": "Lejátszás",
+"Nochmal": "Újra",
+/* Rundgänge: Abspiel-Knopf (01.12.2026) */
+"▶ Abspielen": "▶ Lejátszás",
+"↻ Nochmal": "↻ Újra",
 /* Rundgänge: echte App-Ansichten, Ton-Knopf (01.12.2026) */
 "🔇 Ton an": "🔇 Hang be",
 "🔊 Ton aus": "🔊 Hang ki",

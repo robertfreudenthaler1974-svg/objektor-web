@@ -48,11 +48,23 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 .seite b{display:block;font-size:22px;color:#2b2119;margin-bottom:5px}
 .seite.l{left:4%}.seite.r{right:4%;text-align:right}
 .vzeit{display:none}
+/* Abspiel-Knopf statt automatisch, mehr Platz (VON CLAUDE 01.12.2026) */
+.fplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:64px;height:64px;padding:0 0 0 4px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;font-size:24px;line-height:1;font-weight:800;color:#fff;background:rgba(20,32,27,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+.fplay:hover{filter:brightness(1.1)}
+/* Abspiel-Knopf: runder ▶-Kreis in der Mitte, halb durchsichtig (VON CLAUDE 01.12.2026, Vorschlag 3) */
+.fplay{box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.fplay:hover{background:rgba(20,32,27,.75);transform:translate(-50%,-50%) scale(1.06)}
+.bild.laeuft .fplay{display:none}
+.fmitte{padding:12px 22px}
+.station{max-width:none;grid-template-columns:minmax(220px,280px) 1fr;gap:28px}
+.bild{aspect-ratio:auto;height:calc(100vh - 190px);min-height:380px}
+.bild video{top:3%;bottom:3%;height:94%}
+.station h3{font-size:28px}.nr{font-size:50px}
 @media(max-width:880px){
  .ftit,.ffuss .fsp{display:none}.ffuss{justify-content:space-between}.fmitte{align-items:flex-start}
  .station{grid-template-columns:1fr;gap:16px}.nr{font-size:42px}.station h3{font-size:26px}
  .seite{display:none}
- .bild{aspect-ratio:4/5}
+ .bild{height:auto;aspect-ratio:4/5;min-height:0}
 }
 </style>
 </head>
@@ -67,42 +79,42 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
   <div class="txt"><div class="nr">01<small> / 06</small></div><h3>💡 Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
     <ul><li>Szenen ganz oben</li><li>Raumbild zeigt, was brennt</li><li>Dimmen und schalten – auch unterwegs</li></ul></div>
   <div class="bild"><div class="seite l"><b>Szenen</b>Alles aus, Alles ein, 25 % – ein Tipp.</div><div class="seite r"><b>Raumbild</b>Sie sehen, welches Licht brennt – und wie hell.</div>
-    <video class="hd" data-v="licht" muted loop playsinline preload="auto"></video></div>
+    <video class="hd" data-v="licht" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔒" hidden>
   <div class="txt"><div class="nr">02<small> / 06</small></div><h3>🔒 Alarmanlage</h3><p>Scharf schalten beim Weggehen – und sofort wissen, wenn etwas ist.</p>
     <ul><li>Unscharf, Zu Hause, Scharf</li><li>Jeder Melder als Raum</li><li>Push, bis der Alarm aus ist</li></ul></div>
   <div class="bild"><div class="seite l"><b>Scharf schalten</b>Unscharf, Zu Hause, Scharf – ein Tipp.</div><div class="seite r"><b>Melder als Raum</b>Löst ein Melder aus, wird das Haus rot.</div>
-    <video class="hd" data-v="alarm" muted loop playsinline preload="none"></video></div>
+    <video class="hd" data-v="alarm" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="📷" hidden>
   <div class="txt"><div class="nr">03<small> / 06</small></div><h3>📷 Kameras</h3><p>Live am Handy – Haustür, Garage und Einfahrt.</p>
     <ul><li>Livebild mit LIVE-Marke</li><li>Vollbild ohne Wartezeit</li><li>Am Handy und im Browser</li></ul></div>
   <div class="bild"><div class="seite l"><b>Live am Handy</b>Alle Kameras auf einen Blick.</div><div class="seite r"><b>Vollbild</b>Antippen – groß, ohne Wartezeit.</div>
-    <video class="ap" data-v="kamera" muted loop playsinline preload="none"></video></div>
+    <video class="ap" data-v="kamera" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔥" hidden>
   <div class="txt"><div class="nr">04<small> / 06</small></div><h3>🔥 Heizung</h3><p>Die Temperatur im Blick – neben Licht, Rollos und Alarmanlage.</p>
     <ul><li>Temperatur auf einen Blick</li><li>über IP-Symcon eingebunden</li><li>im selben Überblick wie alles andere</li></ul></div>
   <div class="bild"><div class="seite l"><b>Symcon</b>Alles, was im Haus hängt, in einer Übersicht.</div><div class="seite r"><b>Heizung</b>Die Temperatur auf einen Blick.</div>
-    <video class="ap" data-v="heizung" muted loop playsinline preload="none"></video></div>
+    <video class="ap" data-v="heizung" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="💧" hidden>
   <div class="txt"><div class="nr">05<small> / 06</small></div><h3>💧 Bewässerung</h3><p>Der Garten wird gegossen – auch im Urlaub.</p>
     <ul><li>Auto oder Hand</li><li>Restzeit je Zone</li><li>Wasser Stop mit einem Tipp</li></ul></div>
   <div class="bild"><div class="seite l"><b>Zonen</b>Antippen startet die Zone – mit Restzeit.</div><div class="seite r"><b>Wasser Stop</b>Ein Tipp – alle Zonen aus.</div>
-    <video class="hd" data-v="bew" muted loop playsinline preload="none"></video></div>
+    <video class="hd" data-v="bew" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🏠" hidden>
   <div class="txt"><div class="nr">06<small> / 06</small></div><h3>🏠 Alles in einer App</h3><p>Garage, Rollos, Pool und Garten dazu – BDS passt sich an jedes Zuhause an.</p>
     <ul><li>Start, Symcon, Kamera, Energie</li><li>nur was Sie haben</li><li>später jederzeit erweiterbar</li></ul></div>
   <div class="bild"><div class="seite l"><b>Zu Hause</b>Alarm, Licht, Kameras und Wetter auf einen Blick.</div><div class="seite r"><b>Energie</b>Solar, Akku und Verbrauch – in derselben App.</div>
-    <video class="ap" data-v="app" muted loop playsinline preload="none"></video></div>
+    <video class="ap" data-v="app" muted playsinline preload="metadata"></video></div>
 </section>
 
 </div>
@@ -124,9 +136,13 @@ function zeig(k){if(k<0||k>=n)return;i=k;S.forEach(function(s,j){s.hidden=j!==k}
 /* Kurzvideo: echte App-Ansicht in der gewaehlten Sprache (VON CLAUDE 01.12.2026) */
 var SPR=['de','en','it','cs','hu','sr'];
 function spr(){var l=(D.documentElement.getAttribute('lang')||'de').slice(0,2);return SPR.indexOf(l)>=0?l:'de'}
-function spiele(){S.forEach(function(s,j){var v=s.querySelector('video');if(!v)return;if(j!==i){v.pause();return}
-  var src='../bilder/rundgang/zuhause/'+spr()+'/zh-'+v.dataset.v+'.mp4';if(v.getAttribute('src')!==src){v.setAttribute('src',src);v.load()}
-  v.muted=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+function spiele(){S.forEach(function(s,j){var v=s.querySelector('video');if(!v)return;v.pause();if(j!==i)return;
+  var b=s.querySelector('.bild');b.classList.remove('laeuft');
+  var src='../bilder/rundgang/zuhause/'+spr()+'/zh-'+v.dataset.v+'.mp4';if(v.dataset.src!==src){v.dataset.src=src;v.setAttribute('src',src+'#t=0.1');v.load()}
+  var k=b.querySelector('.fplay');if(!k){k=D.createElement('button');k.type='button';k.className='fplay';b.appendChild(k);
+    k.onclick=function(){b.classList.add('laeuft');v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})};
+    v.addEventListener('ended',function(){b.classList.remove('laeuft');k.textContent='↻';k.setAttribute('aria-label','Nochmal');k.title='Nochmal'})}
+  k.textContent='▶';k.setAttribute('aria-label','Abspielen');k.title='Abspielen'})}
 new MutationObserver(function(){spiele()}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
 D.getElementById('fZur').onclick=function(){zeig(i-1)};
 D.getElementById('fWei').onclick=function(){zeig(i+1)};

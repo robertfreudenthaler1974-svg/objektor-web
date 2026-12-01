@@ -1,6 +1,12 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Rundgänge: Abspiel-Knopf (01.12.2026) */
+"Abspielen": "Přehrát",
+"Nochmal": "Znovu",
+/* Rundgänge: Abspiel-Knopf (01.12.2026) */
+"▶ Abspielen": "▶ Přehrát",
+"↻ Nochmal": "↻ Znovu",
 /* Rundgänge: echte App-Ansichten, Ton-Knopf (01.12.2026) */
 "🔇 Ton an": "🔇 Zvuk zap.",
 "🔊 Ton aus": "🔊 Zvuk vyp.",

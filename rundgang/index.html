@@ -112,16 +112,26 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 .ffuss .fsp{flex:1;text-align:center;color:var(--mute);font-size:13px}
 .ffuss [hidden]{display:none!important}
 .ffuss .btn:disabled{opacity:.35;cursor:default}
-/* Rundgang startet sofort, ohne die lange Seite aufblitzen zu lassen; Szene laeuft gleich los (VON CLAUDE 01.12.2026) */
+/* Rundgang startet sofort, ohne die lange Seite aufblitzen zu lassen (VON CLAUDE 01.12.2026) */
 html.fu-start body>*:not(#fu){visibility:hidden}
 html.fu-start #fu{display:flex;animation:none}
 html.fu-start body{overflow:hidden}
 .fmitte .station .ton{display:none}
 .fmitte .stage.play .zu{display:none}
-.fton{border:1px solid #cfd6d2;background:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
-.fton.an{background:var(--g);border-color:var(--g);color:#fff}
-.fton+.fraus{margin-left:8px}
-@media(max-width:880px){.ftit,.ffuss .fsp{display:none}.ffuss{justify-content:space-between}.fmitte{align-items:flex-start}}
+/* Abspiel-Knopf und mehr Platz fuer das Bild (VON CLAUDE 01.12.2026) */
+.fplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:64px;height:64px;padding:0 0 0 4px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;font-size:24px;line-height:1;font-weight:800;color:#fff;background:rgba(20,32,27,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+.fplay:hover{filter:brightness(1.1)}
+/* Abspiel-Knopf: runder ▶-Kreis in der Mitte, halb durchsichtig (VON CLAUDE 01.12.2026, Vorschlag 3) */
+.fplay{box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.fplay:hover{background:rgba(20,32,27,.75);transform:translate(-50%,-50%) scale(1.06)}
+.stage.play .fplay{display:none}
+.fmitte{padding:12px 22px}
+.fmitte .station{max-width:none;grid-template-columns:minmax(220px,280px) 1fr;gap:28px;padding:0}
+.fmitte .station:nth-of-type(even){grid-template-columns:minmax(220px,280px) 1fr}
+.fmitte .station:nth-of-type(even) .txt{order:0}
+.fmitte .station .stage{width:min(100%,calc((100vh - 190px)*1920/990));justify-self:center}
+.fmitte .station h3{font-size:28px}.fmitte .nr{font-size:50px}
+@media(max-width:880px){.fmitte .station,.fmitte .station:nth-of-type(even){grid-template-columns:1fr;gap:14px}.fmitte .station .stage{width:100%}.ftit,.ffuss .fsp{display:none}.ffuss{justify-content:space-between}.fmitte{align-items:flex-start}}
 @media(max-width:880px){.hero,.station,.station:nth-of-type(even){grid-template-columns:1fr}.station:nth-of-type(even) .txt{order:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.top .links{display:none}.pop{width:200px;font-size:13px}}
 </style>
 </head>
@@ -306,7 +316,7 @@ D.querySelectorAll('#kap .chip').forEach(function(c){c.addEventListener('click',
 
 <!-- GEFUEHRTER RUNDGANG 01-13: Startseite "Für Firmen" -> rundgang/#fuehrung (VON CLAUDE 30.11.2026) -->
 <div class="fu" id="fu" role="dialog" aria-modal="true" aria-label="BDS-Rundgang">
-  <div class="fkopf"><a class="logo" href="../"><i></i>Objektor</a><span class="ftit">BDS-Rundgang · Für Firmen</span><span class="fzahl"><b id="fNr">01</b> / 13</span><span style="margin-left:auto"></span><button type="button" class="fton" id="fTon">🔇 Ton an</button><a class="fraus" href="../">✕ Rundgang verlassen</a></div>
+  <div class="fkopf"><a class="logo" href="../"><i></i>Objektor</a><span class="ftit">BDS-Rundgang · Für Firmen</span><span class="fzahl"><b id="fNr">01</b> / 13</span><a class="fraus" style="margin-left:auto" href="../">✕ Rundgang verlassen</a></div>
   <div class="fbal"><i id="fBal"></i></div>
   <div class="fpunkte" id="fPunkte"></div>
   <div class="fmitte" id="fMitte"></div>
@@ -369,10 +379,11 @@ function zeig(k){if(k<0||k>12)return;weg(jetzt);i=k;jetzt=L[k];mitte.appendChild
   pk.querySelectorAll('button').forEach(function(b,j){b.className=j===k?'on':j<k?'ok':''});
   var a=pk.children[k];pk.scrollLeft=a.offsetLeft-pk.clientWidth/2+a.offsetWidth/2;
   D.getElementById('fZur').disabled=k===0;D.getElementById('fWei').hidden=k===12;D.getElementById('fFertig').hidden=k!==12;
-  var st=jetzt.querySelector('.stage'),v=st&&st.querySelector('video');if(v){st.classList.add('play');v.currentTime=0;v.muted=!ton;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;ton=false;tonK();v.play().catch(function(){})})}}
-var ton=false,tk=D.getElementById('fTon');
-function tonK(){tk.textContent=ton?'🔊 Ton aus':'🔇 Ton an';tk.classList.toggle('an',ton)}
-tk.onclick=function(){ton=!ton;tonK();var v=jetzt&&jetzt.querySelector('.stage.play video');if(v){v.muted=!ton;if(ton&&v.paused)v.play()}};
+  knopf(jetzt);}
+/* Abspiel-Knopf statt automatisch (VON CLAUDE 01.12.2026) */
+function knopf(sec){var st=sec&&sec.querySelector('.stage'),v=st&&st.querySelector('video');if(!v)return;
+  var k=st.querySelector('.fplay');if(!k){k=D.createElement('button');k.type='button';k.className='fplay';k.textContent='▶';k.setAttribute('aria-label','Abspielen');k.title='Abspielen';st.appendChild(k);
+    k.onclick=function(e){e.stopPropagation();st.classList.add('play');v.currentTime=0;v.muted=false;v.play()}}}
 function auf(){if(fu.classList.contains('an'))return;fu.classList.add('an');D.body.style.overflow='hidden';zeig(0)}
 function raus(){location.href='../'}
 D.getElementById('fZur').onclick=function(){zeig(i-1)};

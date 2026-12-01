@@ -1,6 +1,12 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Rundgänge: Abspiel-Knopf (01.12.2026) */
+"Abspielen": "Play",
+"Nochmal": "Play again",
+/* Rundgänge: Abspiel-Knopf (01.12.2026) */
+"▶ Abspielen": "▶ Play",
+"↻ Nochmal": "↻ Play again",
 /* Rundgänge: echte App-Ansichten, Ton-Knopf (01.12.2026) */
 "🔇 Ton an": "🔇 Sound on",
 "🔊 Ton aus": "🔊 Sound off",
