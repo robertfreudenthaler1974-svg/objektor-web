@@ -1453,6 +1453,20 @@ html[data-modus="dunkel"] .bds-ani .pille{background:rgba(34,48,59,.95)}
 @keyframes bdsBlink{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.bds-ani *{animation:none!important}}
 @media(max-width:880px){.rg-raster{grid-template-columns:1fr}.bds-ani{margin-right:0}}
+/* Startseite: Kopfbereich passt ohne Scrollen ins Fenster, nutzt die Breite links (VON CLAUDE 01.12.2026) */
+@media(min-width:881px){
+.rg-held{min-height:calc(100vh - 65px);min-height:calc(100svh - 65px);padding:clamp(14px,3vh,40px) 0 clamp(12px,2.5vh,30px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.rg-held>.mitte{width:100%;box-sizing:border-box;max-width:1760px;padding-left:clamp(24px,4vw,72px);padding-right:clamp(24px,4vw,72px)}
+.rg-raster{grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,3vw,56px)}
+.rg-held .kicker{margin-bottom:clamp(4px,1vh,16px)}
+.rg-held h1{font-size:clamp(36px,min(5.4vw,8.6vh),78px);margin:0 0 clamp(10px,2.2vh,22px)}
+.rg-held p{font-size:clamp(15px,2.3vh,19px);line-height:1.5;max-width:640px}
+.rg-held .nx-knopf{margin:0 0 clamp(6px,1.2vh,12px)}
+.rg-held p.t-firma{margin-bottom:clamp(10px,2.4vh,22px)}
+.rg-held p.t-heim{margin-bottom:0}
+.bds-ani{margin-right:0;width:min(calc(55vw - 60px),calc((100svh - 65px - 120px - 7vh) * 1.5),1000px);justify-self:end}
+.rg-held p.rg-satz{margin-top:clamp(12px,3vh,30px);font-size:clamp(20px,min(2.4vw,4.2vh),40px)}
+}
 </style>
 <style id="webbank-aussehen">:root{--marke:#0F4C5C;--marke-hell:#1F7A8C;--firma:#0F4C5C;--heim:#B0652A;--bg:#F5F3EF;--bg2:#ECE8E1;--text:#16232A}
 html[data-modus="dunkel"]{--marke:#4FA3B3;--marke-hell:#7CC3CF;--firma:#5FB3C4;--heim:#D9935A}
