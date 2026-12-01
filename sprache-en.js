@@ -21,6 +21,7 @@ window.objektorSprache.en={t:{
 "das alles vereint.": "that brings it all together.",
 "Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.": "Visitors, parking, tickets, alarms, lighting, energy and maintenance – on the PC and on the phone, with the same data. BDS adapts to every business.",
 "Licht, Alarmanlage, Kameras, Heizung und Bewässerung – am Handy und am PC, in einer App. BDS passt sich an jedes Zuhause an.": "Lighting, alarm system, cameras, heating and irrigation – on the phone and on the PC, in one app. BDS adapts to every home.",
+"Individuell anpassbar und perfekt aufeinander abgestimmt – das spart Ihnen Zeit und Geld.": "Individually customisable and perfectly coordinated – that saves you time and money.",
 "▶ Rundgang ansehen · 9 Min": "▶ Watch the tour · 9 min",
 "Stationen entdecken": "Explore the stations",
 "Stationen im Rundgang": "stations in the tour",

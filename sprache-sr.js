@@ -21,6 +21,7 @@ window.objektorSprache.sr={t:{
 "das alles vereint.": "koji objedinjuje sve.",
 "Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.": "Posetioci, parking, tiketi, alarmi, svetlo, energija i održavanje – na računaru i na telefonu, sa istim podacima. BDS se prilagođava svakoj firmi.",
 "Licht, Alarmanlage, Kameras, Heizung und Bewässerung – am Handy und am PC, in einer App. BDS passt sich an jedes Zuhause an.": "Svetlo, alarm, kamere, grejanje i zalivanje – na telefonu i na računaru, u jednoj aplikaciji. BDS se prilagođava svakom domu.",
+"Individuell anpassbar und perfekt aufeinander abgestimmt – das spart Ihnen Zeit und Geld.": "Individualno prilagodljiv i savršeno usklađen – štedi vam vreme i novac.",
 "▶ Rundgang ansehen · 9 Min": "▶ Pogledajte obilazak · 9 min",
 "Stationen entdecken": "Otkrijte stanice",
 "Stationen im Rundgang": "stanica u obilasku",

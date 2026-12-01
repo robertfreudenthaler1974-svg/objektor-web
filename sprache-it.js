@@ -21,6 +21,7 @@ window.objektorSprache.it={t:{
 "das alles vereint.": "che unisce tutto.",
 "Besucher, Parken, Tickets, Alarme, Licht, Energie und Wartung – am PC und am Handy, mit denselben Daten. BDS passt sich an jedes Unternehmen an.": "Visitatori, parcheggio, ticket, allarmi, luci, energia e manutenzione – sul PC e sullo smartphone, con gli stessi dati. BDS si adatta a ogni azienda.",
 "Licht, Alarmanlage, Kameras, Heizung und Bewässerung – am Handy und am PC, in einer App. BDS passt sich an jedes Zuhause an.": "Luci, impianto d'allarme, telecamere, riscaldamento e irrigazione – sullo smartphone e sul PC, in un'unica app. BDS si adatta a ogni casa.",
+"Individuell anpassbar und perfekt aufeinander abgestimmt – das spart Ihnen Zeit und Geld.": "Personalizzabile su misura e perfettamente coordinato – per risparmiare tempo e denaro.",
 "▶ Rundgang ansehen · 9 Min": "▶ Guarda il tour · 9 min",
 "Stationen entdecken": "Scopri le tappe",
 "Stationen im Rundgang": "tappe nel tour",
