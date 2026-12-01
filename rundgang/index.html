@@ -6,6 +6,7 @@
 <meta name="description" content="BDS von Objektor im Rundgang: Besucherzählung, Tickets am Plan, Alarme und Steuern – am PC und am Handy, mit denselben Daten.">
 <link rel="canonical" href="https://objektor.at/rundgang/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>/* Rundgang startet sofort (VON CLAUDE 01.12.2026) */if(location.hash==="#fuehrung")document.documentElement.className+=" fu-start";</script>
 <title>Objektor · BDS-Rundgang – ein System, das alles vereint</title>
 <style>
 :root{--g:#1f5f4b;--g2:#2e8a68;--red:#c8323a;--ink:#14201b;--mute:#5f6b66;--bg:#f5f6f4;--line:#e2e6e3}
@@ -95,7 +96,7 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 .fkopf{display:flex;align-items:center;gap:16px;padding:10px 22px;border-bottom:1px solid var(--line)}
 .fkopf .logo{color:var(--ink);text-decoration:none}
 .ftit{font-weight:700;color:var(--g)}.fzahl{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}.fzahl b{color:var(--ink)}
-.fraus{margin-left:auto;border:1px solid #cfd6d2;background:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+.fraus{border:1px solid #cfd6d2;background:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
 .fraus:hover{background:#fbeaea;border-color:#e3b3b3}
 .fbal{height:4px;background:#eef1ef}.fbal i{display:block;height:100%;width:0;background:var(--g);transition:width .35s}
 .fpunkte{display:flex;gap:6px;padding:9px 22px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -111,6 +112,15 @@ h2.sec{font-size:36px;margin:70px 0 8px;letter-spacing:-.01em}
 .ffuss .fsp{flex:1;text-align:center;color:var(--mute);font-size:13px}
 .ffuss [hidden]{display:none!important}
 .ffuss .btn:disabled{opacity:.35;cursor:default}
+/* Rundgang startet sofort, ohne die lange Seite aufblitzen zu lassen; Szene laeuft gleich los (VON CLAUDE 01.12.2026) */
+html.fu-start body>*:not(#fu){visibility:hidden}
+html.fu-start #fu{display:flex;animation:none}
+html.fu-start body{overflow:hidden}
+.fmitte .station .ton{display:none}
+.fmitte .stage.play .zu{display:none}
+.fton{border:1px solid #cfd6d2;background:#fff;border-radius:9px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit}
+.fton.an{background:var(--g);border-color:var(--g);color:#fff}
+.fton+.fraus{margin-left:8px}
 @media(max-width:880px){.ftit,.ffuss .fsp{display:none}.ffuss{justify-content:space-between}.fmitte{align-items:flex-start}}
 @media(max-width:880px){.hero,.station,.station:nth-of-type(even){grid-template-columns:1fr}.station:nth-of-type(even) .txt{order:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.top .links{display:none}.pop{width:200px;font-size:13px}}
 </style>
@@ -296,7 +306,7 @@ D.querySelectorAll('#kap .chip').forEach(function(c){c.addEventListener('click',
 
 <!-- GEFUEHRTER RUNDGANG 01-13: Startseite "Für Firmen" -> rundgang/#fuehrung (VON CLAUDE 30.11.2026) -->
 <div class="fu" id="fu" role="dialog" aria-modal="true" aria-label="BDS-Rundgang">
-  <div class="fkopf"><a class="logo" href="../"><i></i>Objektor</a><span class="ftit">BDS-Rundgang · Für Firmen</span><span class="fzahl"><b id="fNr">01</b> / 13</span><a class="fraus" href="../">✕ Rundgang verlassen</a></div>
+  <div class="fkopf"><a class="logo" href="../"><i></i>Objektor</a><span class="ftit">BDS-Rundgang · Für Firmen</span><span class="fzahl"><b id="fNr">01</b> / 13</span><span style="margin-left:auto"></span><button type="button" class="fton" id="fTon">🔇 Ton an</button><a class="fraus" href="../">✕ Rundgang verlassen</a></div>
   <div class="fbal"><i id="fBal"></i></div>
   <div class="fpunkte" id="fPunkte"></div>
   <div class="fmitte" id="fMitte"></div>
@@ -304,40 +314,40 @@ D.querySelectorAll('#kap .chip').forEach(function(c){c.addEventListener('click',
 </div>
 <div id="fFolgt" hidden>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">02<small> / 13</small></div><h3>🅿 Parken <span class="folgt">folgt</span></h3><p>Jeder Platz, jede Tafel, jede Stunde – mit Zeitreise.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">🅿</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">02<small> / 13</small></div><h3>🅿 Parken</h3><p>Jeder Platz, jede Tafel, jede Stunde – mit Zeitreise.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/parken.webp" alt=""><video src="../bilder/rundgang/parken.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">03<small> / 13</small></div><h3>☀ Solar <span class="folgt">folgt</span></h3><p>Ertrag live und im Vergleich.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">☀</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">03<small> / 13</small></div><h3>☀ Solar</h3><p>Ertrag live und im Vergleich.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/solar.webp" alt=""><video src="../bilder/rundgang/solar.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">04<small> / 13</small></div><h3>🚻 WC &amp; Reinigung <span class="folgt">folgt</span></h3><p>Gereinigt wird, wenn es nötig ist.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">🚻</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">04<small> / 13</small></div><h3>🚻 WC &amp; Reinigung</h3><p>Gereinigt wird, wenn es nötig ist.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/wc.webp" alt=""><video src="../bilder/rundgang/wc.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">08<small> / 13</small></div><h3>⚡ Energie &amp; Wasser <span class="folgt">folgt</span></h3><p>Auffälligkeiten sofort sehen.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">⚡</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">08<small> / 13</small></div><h3>⚡ Energie &amp; Wasser</h3><p>Auffälligkeiten sofort sehen.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/energie.webp" alt=""><video src="../bilder/rundgang/energie.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">09<small> / 13</small></div><h3>🛠 Wartungsmatrix <span class="folgt">folgt</span></h3><p>Jede Wartung im Jahr – fällig, erledigt, versäumt.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">🛠</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">09<small> / 13</small></div><h3>🛠 Wartungsmatrix</h3><p>Jede Wartung im Jahr – fällig, erledigt, versäumt.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/wartung.webp" alt=""><video src="../bilder/rundgang/wartung.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">10<small> / 13</small></div><h3>✉ Berichte <span class="folgt">folgt</span></h3><p>Berichte kommen automatisch – per E-Mail, wann Sie wollen.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">✉</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">10<small> / 13</small></div><h3>✉ Berichte</h3><p>Berichte kommen automatisch – per E-Mail, wann Sie wollen.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/berichte.webp" alt=""><video src="../bilder/rundgang/berichte.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">11<small> / 13</small></div><h3>📊 Geschäftsführung <span class="folgt">folgt</span></h3><p>Heute im Vergleich – am PC und als eigene Ansicht am Handy.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">📊</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">11<small> / 13</small></div><h3>📊 Geschäftsführung</h3><p>Heute im Vergleich – am PC und als eigene Ansicht am Handy.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/geschaeftsfuehrung.webp" alt=""><video src="../bilder/rundgang/geschaeftsfuehrung.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">12<small> / 13</small></div><h3>🔒 Sicherheit <span class="folgt">folgt</span></h3><p>Ihre Daten bleiben geschützt – vor Ort oder in der Cloud.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">🔒</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">12<small> / 13</small></div><h3>🔒 Sicherheit</h3><p>Ihre Daten bleiben geschützt – vor Ort oder in der Cloud.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/sicherheit.webp" alt=""><video src="../bilder/rundgang/sicherheit.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">13<small> / 13</small></div><h3>✓ Nutzen <span class="folgt">folgt</span></h3><p>Ein System statt vieler – für alle im Haus.</p></div>
-    <div class="stage leer"><div><b aria-hidden="true">✓</b>Standbild und Szene mit Ton folgen in Kürze</div></div>
+    <div class="txt"><div class="nr">13<small> / 13</small></div><h3>✓ Nutzen</h3><p>Ein System statt vieler – für alle im Haus.</p></div>
+    <div class="stage"><img src="../bilder/rundgang/nutzen.webp" alt=""><video src="../bilder/rundgang/nutzen.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
 </div>
 <script>
@@ -358,7 +368,11 @@ function zeig(k){if(k<0||k>12)return;weg(jetzt);i=k;jetzt=L[k];mitte.appendChild
   D.getElementById('fNr').textContent=(k<9?'0':'')+(k+1);D.getElementById('fBal').style.width=((k+1)/13*100)+'%';
   pk.querySelectorAll('button').forEach(function(b,j){b.className=j===k?'on':j<k?'ok':''});
   var a=pk.children[k];pk.scrollLeft=a.offsetLeft-pk.clientWidth/2+a.offsetWidth/2;
-  D.getElementById('fZur').disabled=k===0;D.getElementById('fWei').hidden=k===12;D.getElementById('fFertig').hidden=k!==12;}
+  D.getElementById('fZur').disabled=k===0;D.getElementById('fWei').hidden=k===12;D.getElementById('fFertig').hidden=k!==12;
+  var st=jetzt.querySelector('.stage'),v=st&&st.querySelector('video');if(v){st.classList.add('play');v.currentTime=0;v.muted=!ton;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.muted=true;ton=false;tonK();v.play().catch(function(){})})}}
+var ton=false,tk=D.getElementById('fTon');
+function tonK(){tk.textContent=ton?'🔊 Ton aus':'🔇 Ton an';tk.classList.toggle('an',ton)}
+tk.onclick=function(){ton=!ton;tonK();var v=jetzt&&jetzt.querySelector('.stage.play video');if(v){v.muted=!ton;if(ton&&v.paused)v.play()}};
 function auf(){if(fu.classList.contains('an'))return;fu.classList.add('an');D.body.style.overflow='hidden';zeig(0)}
 function raus(){location.href='../'}
 D.getElementById('fZur').onclick=function(){zeig(i-1)};

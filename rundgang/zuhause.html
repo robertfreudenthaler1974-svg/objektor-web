@@ -40,107 +40,19 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 .ffuss{display:flex;align-items:center;gap:10px;padding:12px 22px;border-top:1px solid var(--line)}
 .ffuss .fsp{flex:1;text-align:center;color:var(--mute);font-size:13px}
 .ffuss [hidden]{display:none!important}
-/* ---------- Kurzvideo-Buehne ---------- */
-.bild{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(120% 120% at 70% 20%,#3a2a1c,#141a21 60%);box-shadow:0 14px 40px rgba(20,40,30,.16)}
-.vzeit{position:absolute;left:0;bottom:0;height:3px;background:var(--k2);animation:vz 8s linear infinite;z-index:5}@keyframes vz{from{width:0}to{width:100%}}
-.tel{position:absolute;top:6%;bottom:6%;left:50%;transform:translateX(-50%);aspect-ratio:9/18.5;background:var(--bg);border:6px solid #05080b;border-radius:30px;overflow:hidden;color:var(--tx);font-size:11px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.tel .sb{display:flex;justify-content:space-between;padding:7px 14px 4px;font-size:9.5px;font-weight:700}
-.tel .hd{padding:2px 12px 8px;font-weight:800;font-size:15px}.tel .hd small{display:block;font-size:9px;font-weight:600;opacity:.6}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:11px;margin:0 9px 7px;padding:8px 10px}
-.row{display:flex;align-items:center;gap:8px;white-space:nowrap}.row .sp{flex:1}
-.sw{width:30px;height:17px;border-radius:9px;background:#3a4756;position:relative;flex:none;overflow:hidden}
-.sw:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#cfd8e1}
-.seite{position:absolute;width:30%;top:12%;font-size:13px;color:#f1e6da;line-height:1.35}
-.seite b{display:block;font-size:22px;color:#fff;margin-bottom:4px}
+/* ---------- Kurzvideo-Buehne: echte App-Ansichten der Webseite als Video (VON CLAUDE 01.12.2026) ---------- */
+.bild{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:radial-gradient(90% 120% at 50% 40%,#f3efe9,#e2dbd1);box-shadow:0 14px 40px rgba(20,40,30,.16)}
+.bild video{position:absolute;top:4%;bottom:4%;height:92%;left:50%;transform:translateX(-50%);display:block;background:#111}
+.bild video.hd{border-radius:13.9%/6.9%}.bild video.ap{border-radius:12%/5%}
+.seite{position:absolute;width:29%;top:12%;font-size:14px;color:#5b4a3a;line-height:1.4}
+.seite b{display:block;font-size:22px;color:#2b2119;margin-bottom:5px}
 .seite.l{left:4%}.seite.r{right:4%;text-align:right}
-.push{position:absolute;left:6px;right:6px;top:-80px;background:rgba(245,247,250,.97);color:#111;border-radius:12px;padding:8px 10px;font-size:10px;box-shadow:0 8px 20px rgba(0,0,0,.4);z-index:3}
-.push b{font-size:10.5px}.push .k{font-size:8.5px;opacity:.6;font-weight:700;letter-spacing:.04em}
-.tap{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;opacity:0;z-index:4;pointer-events:none}
-.wechsel{display:grid}.wechsel>span{grid-area:1/1}
-/* 01 Licht */
-.s1 .sw{animation:sw1 8s infinite}.s1 .sw:after{animation:sk1 8s infinite}
-.s1 .r2 .sw,.s1 .r2 .sw:after{animation-delay:.35s}.s1 .r3 .sw,.s1 .r3 .sw:after{animation-delay:.7s}.s1 .r4 .sw,.s1 .r4 .sw:after{animation-delay:1.05s}
-@keyframes sw1{0%,22%{background:#3a4756}28%,88%{background:var(--or)}94%,100%{background:#3a4756}}
-@keyframes sk1{0%,22%{left:2px;background:#cfd8e1}28%,88%{left:15px;background:#fff}94%,100%{left:2px}}
-.s1 .lamp{font-size:15px;filter:grayscale(1) brightness(.6);animation:lp 8s infinite}.s1 .r2 .lamp{animation-delay:.35s}.s1 .r3 .lamp{animation-delay:.7s}.s1 .r4 .lamp{animation-delay:1.05s}
-@keyframes lp{0%,22%{filter:grayscale(1) brightness(.6)}28%,88%{filter:none drop-shadow(0 0 6px #ffc861)}94%,100%{filter:grayscale(1) brightness(.6)}}
-.szb{display:flex;gap:5px;margin:0 9px 8px}.szb span{flex:1;text-align:center;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:6px 0;font-size:9.5px;font-weight:700}
-.s1 .abend{animation:ab 8s infinite}@keyframes ab{0%,18%{background:var(--card)}22%,88%{background:var(--k);border-color:var(--k)}94%{background:var(--card)}}
-.s1 .tap{left:44%;top:21%;animation:tp 8s infinite}
-@keyframes tp{0%,15%{opacity:0;transform:scale(1.6)}18%{opacity:1;transform:scale(1)}23%,100%{opacity:0;transform:scale(.6)}}
-.dim{height:6px;border-radius:3px;background:#2a3542;margin-top:6px;overflow:hidden}.dim i{display:block;height:100%;background:linear-gradient(90deg,#f39c12,#ffd27a);animation:dm 8s infinite}
-@keyframes dm{0%,40%{width:30%}60%,88%{width:80%}100%{width:30%}}
-.raum{position:absolute;inset:0;animation:rm 8s infinite}
-@keyframes rm{0%,22%{background:radial-gradient(60% 60% at 18% 40%,rgba(255,190,90,0),transparent)}30%,88%{background:radial-gradient(60% 60% at 18% 40%,rgba(255,190,90,.35),transparent)}}
-/* 02 Alarmanlage */
-.s2 .scharf{text-align:center;padding:14px 4px;font-weight:800;font-size:12px;border-radius:11px;animation:sc 8s infinite}
-@keyframes sc{0%,14%{background:#24313f;color:#cfd8e1}18%,100%{background:rgba(46,204,113,.18);color:var(--gr);box-shadow:inset 0 0 0 1px var(--gr)}}
-.s2 .scharf .u{animation:aus 8s infinite}.s2 .scharf .s{animation:an 8s infinite}
-@keyframes aus{0%,14%{opacity:1}16%,100%{opacity:0}}@keyframes an{0%,14%{opacity:0}18%,100%{opacity:1}}
-.s2 .tap{left:44%;top:22%;animation:tp2 8s infinite}
-@keyframes tp2{0%,10%{opacity:0;transform:scale(1.6)}13%{opacity:1;transform:scale(1)}18%,100%{opacity:0}}
-.mel{display:flex;align-items:center;gap:7px;padding:5px 0;border-top:1px solid var(--bd)}.mel:first-child{border:0}
-.mel i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
-.s2 .gm i{animation:gm 8s infinite}@keyframes gm{0%,40%{background:var(--gr)}44%,100%{background:var(--rt);box-shadow:0 0 0 4px rgba(231,76,60,.25)}}
-.s2 .push{animation:pu2 8s infinite}@keyframes pu2{0%,44%{top:-80px}50%,92%{top:8px}100%{top:-80px}}
-.s2 .ok{display:inline-block;margin-top:5px;background:var(--gr);color:#fff;border-radius:6px;padding:2px 8px;font-weight:700;animation:okk 8s infinite}
-@keyframes okk{0%,70%{background:#2a8f55;opacity:.6}74%,100%{opacity:1;background:var(--gr)}}
-.s2 .q{opacity:0;animation:qq 8s infinite}@keyframes qq{0%,74%{opacity:0}78%,95%{opacity:1}100%{opacity:0}}
-/* 03 Kameras */
-.kg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 9px 7px}
-.kb{aspect-ratio:16/10;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(160deg,#4b5d4a,#2b3a2c)}
-.kb:nth-child(2){background:linear-gradient(160deg,#5a5a62,#2e3036)}.kb:nth-child(3){background:linear-gradient(160deg,#3d5266,#1f2b38)}.kb:nth-child(4){background:linear-gradient(160deg,#5e5243,#2f2a22)}
-.kb span{position:absolute;left:4px;bottom:3px;font-size:8px;font-weight:700;text-shadow:0 1px 2px #000}
-.kb em{position:absolute;right:4px;top:3px;font-size:7px;color:#ff6b5e;font-weight:800;font-style:normal}
-.per{position:absolute;bottom:12%;width:9%;height:46%;background:#141414;border-radius:40% 40% 10% 10%;left:-12%;animation:pe 8s linear infinite}
-.per:before{content:"";position:absolute;top:-38%;left:10%;width:80%;aspect-ratio:1;border-radius:50%;background:#141414}
-@keyframes pe{0%{left:-12%}45%{left:46%}100%{left:46%}}
-.box{position:absolute;border:1.5px solid #ffd23f;left:40%;top:18%;width:22%;height:72%;opacity:0;animation:bx 8s infinite}
-@keyframes bx{0%,40%{opacity:0}45%,100%{opacity:1}}
-.s3 .push{animation:pu3 8s infinite}@keyframes pu3{0%,48%{top:-80px}54%,94%{top:8px}100%{top:-80px}}
-.zoom{position:absolute;inset:0;background:#000;opacity:0;z-index:2;animation:zm 8s infinite;display:grid;place-items:center}
-@keyframes zm{0%,70%{opacity:0}75%,95%{opacity:1}100%{opacity:0}}
-.zoom .kb{width:100%;border-radius:0;aspect-ratio:9/12}
-.zoom .per{left:46%;animation:none}.zoom .box{opacity:1;animation:none}
-/* 04 Heizung */
-@property --a{syntax:'<percentage>';inherits:false;initial-value:55%}
-.ring{width:64%;aspect-ratio:1;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;position:relative;
-background:conic-gradient(var(--k2) 0 var(--a),#2a3542 var(--a) 100%);animation:rg 8s infinite}
-.ring:after{content:"";position:absolute;inset:9%;border-radius:50%;background:var(--bg)}
-.ring>b{position:relative;z-index:1;font-size:22px;text-align:center}.ring>b small{display:block;font-size:9px;opacity:.6;font-weight:600}
-@keyframes rg{0%,25%{--a:55%}55%,90%{--a:72%}100%{--a:55%}}
-.grad>span{opacity:0;animation:8s infinite}
-.grad .g0{animation-name:g0}.grad .g1{animation-name:g1}.grad .g2{animation-name:g2}.grad .g3{animation-name:g3}
-@keyframes g0{0%,28%{opacity:1}30%,98%{opacity:0}100%{opacity:1}}
-@keyframes g1{0%,29%{opacity:0}30%,36%{opacity:1}38%,100%{opacity:0}}
-@keyframes g2{0%,37%{opacity:0}38%,44%{opacity:1}46%,100%{opacity:0}}
-@keyframes g3{0%,45%{opacity:0}46%,96%{opacity:1}98%,100%{opacity:0}}
-.s4 .tap{left:70%;top:41%;animation:tp4 8s infinite}
-@keyframes tp4{0%,26%{opacity:0}29%,31%{opacity:1}34%{opacity:0}37%,39%{opacity:1}42%{opacity:0}45%,47%{opacity:1}50%,100%{opacity:0}}
-.flam{animation:fl 8s infinite;filter:grayscale(1);opacity:.5}@keyframes fl{0%,30%{filter:grayscale(1);opacity:.5}36%,90%{filter:none;opacity:1}}
-.plan{display:flex;height:10px;border-radius:4px;overflow:hidden;margin-top:5px}.plan i{flex:1;background:#2a3542}.plan i.w{background:var(--k2)}
-/* 05 Bewaesserung */
-.zone{position:relative;overflow:hidden}
-.prg{height:6px;border-radius:3px;background:#2a3542;margin-top:5px;overflow:hidden}.prg i{display:block;height:100%;background:#3fa9f5;animation:pg 8s linear infinite}
-@keyframes pg{0%,15%{width:0}85%,100%{width:100%}}
-.tropf{position:absolute;top:-10px;width:3px;height:7px;border-radius:2px;background:#6cc3ff;animation:tr 1.1s linear infinite;opacity:.8}
-@keyframes tr{to{top:110%}}
-.regen{background:rgba(63,169,245,.14);border-color:#3fa9f5;color:#bfe3ff;opacity:0;animation:rgn 8s infinite;white-space:normal}
-@keyframes rgn{0%,55%{opacity:0;transform:translateY(8px)}62%,94%{opacity:1;transform:none}100%{opacity:0}}
-.wiese{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#2f6b35,#1c4320)}
-/* 06 Alles in einer App */
-.ic{position:absolute;background:#fff;color:#333;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.3);animation:ic 8s infinite;opacity:0;white-space:nowrap}
-@keyframes ic{0%{opacity:0;transform:scale(.6)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
-.pc{position:absolute;left:5%;top:16%;width:46%;aspect-ratio:16/10;background:var(--bg);border:5px solid #05080b;border-radius:10px;color:var(--tx);font-size:10px;padding:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.pc .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}.pc .gr div{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:6px;font-size:9px}
-.tel.s6{left:74%}
-.glow{animation:gl 8s infinite}@keyframes gl{0%,30%{box-shadow:none}35%,60%{box-shadow:0 0 0 2px var(--or)}65%{box-shadow:none}}
-@media (prefers-reduced-motion:reduce){.bild *,.bild{animation-duration:0s!important;animation-iteration-count:1!important}}
+.vzeit{display:none}
 @media(max-width:880px){
  .ftit,.ffuss .fsp{display:none}.ffuss{justify-content:space-between}.fmitte{align-items:flex-start}
  .station{grid-template-columns:1fr;gap:16px}.nr{font-size:42px}.station h3{font-size:26px}
- .seite,.pc,.ic{display:none}.tel.s6{left:50%}
- .bild{aspect-ratio:4/5}.tel{top:4%;bottom:4%}
+ .seite{display:none}
+ .bild{aspect-ratio:4/5}
 }
 </style>
 </head>
@@ -153,79 +65,44 @@ background:conic-gradient(var(--k2) 0 var(--a),#2a3542 var(--a) 100%);animation:
 
 <section class="station" data-ic="💡">
   <div class="txt"><div class="nr">01<small> / 06</small></div><h3>💡 Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
-    <ul><li>Szenen: Tag, Abend, Aus</li><li>dimmen stufenlos</li><li>Garten- und Außenlicht</li></ul></div>
-  <div class="bild"><div class="raum"></div>
-    <div class="seite l"><b>Abend</b>Ein Tipp – alle Lichter gehen an.</div><div class="seite r"><b>Dimmen</b>Helligkeit stufenlos.</div>
-    <div class="tel s1"><div class="sb"><span>19:12</span><span>5G ▮</span></div><div class="hd">Licht<small>Zuhause · 4 Räume</small></div>
-      <div class="szb"><span>☀ Tag</span><span class="abend">🌙 Abend</span><span>✕ Aus</span></div>
-      <div class="c row r1"><span class="lamp">💡</span>Wohnzimmer<span class="sp"></span><span class="sw"></span></div>
-      <div class="c row r2"><span class="lamp">💡</span>Küche<span class="sp"></span><span class="sw"></span></div>
-      <div class="c row r3"><span class="lamp">💡</span>Schlafzimmer<span class="sp"></span><span class="sw"></span></div>
-      <div class="c row r4"><span class="lamp">💡</span>Garten<span class="sp"></span><span class="sw"></span></div>
-      <div class="c">Wohnzimmer dimmen<div class="dim"><i></i></div></div><div class="tap"></div></div>
-    <div class="vzeit"></div></div>
+    <ul><li>Szenen ganz oben</li><li>Raumbild zeigt, was brennt</li><li>Dimmen und schalten – auch unterwegs</li></ul></div>
+  <div class="bild"><div class="seite l"><b>Szenen</b>Alles aus, Alles ein, 25 % – ein Tipp.</div><div class="seite r"><b>Raumbild</b>Sie sehen, welches Licht brennt – und wie hell.</div>
+    <video class="hd" data-v="licht" muted loop playsinline preload="auto"></video></div>
 </section>
 
 <section class="station" data-ic="🔒" hidden>
   <div class="txt"><div class="nr">02<small> / 06</small></div><h3>🔒 Alarmanlage</h3><p>Scharf schalten beim Weggehen – und sofort wissen, wenn etwas ist.</p>
-    <ul><li>Push mit Ort und Uhrzeit</li><li>alle Melder im Blick</li><li>Bestätigung mit Name im Verlauf</li></ul></div>
-  <div class="bild">
-    <div class="seite l"><b>Scharf schalten</b>Beim Weggehen ein Tipp am Handy.</div><div class="seite r"><b>Sofort Bescheid</b>Push mit Ort und Uhrzeit – bestätigt im Verlauf.</div>
-    <div class="tel s2"><div class="push"><div class="k">BDS · ALARM</div><b>🚨 Bewegung Garten</b><br>Alarmanlage scharf · 21:14<br><span class="ok">✓ Gesehen</span></div>
-      <div class="sb"><span>21:14</span><span>5G ▮</span></div><div class="hd">Alarmanlage<small>Zuhause</small></div>
-      <div class="c scharf wechsel"><span class="u">🔓 Unscharf – tippen zum Schärfen</span><span class="s">🔒 Scharf · Abwesend</span></div>
-      <div class="c"><div class="mel"><i></i>Haustür</div><div class="mel"><i></i>Terrassentür</div><div class="mel gm"><i></i>Bewegung Garten</div><div class="mel"><i></i>Garage</div></div>
-      <div class="c q">✓ Bestätigt · 21:15</div><div class="tap"></div></div>
-    <div class="vzeit"></div></div>
+    <ul><li>Unscharf, Zu Hause, Scharf</li><li>Jeder Melder als Raum</li><li>Push, bis der Alarm aus ist</li></ul></div>
+  <div class="bild"><div class="seite l"><b>Scharf schalten</b>Unscharf, Zu Hause, Scharf – ein Tipp.</div><div class="seite r"><b>Melder als Raum</b>Löst ein Melder aus, wird das Haus rot.</div>
+    <video class="hd" data-v="alarm" muted loop playsinline preload="none"></video></div>
 </section>
 
 <section class="station" data-ic="📷" hidden>
-  <div class="txt"><div class="nr">03<small> / 06</small></div><h3>📷 Kameras</h3><p>Live am Handy – und ein Bild, wenn jemand vor der Tür steht.</p>
-    <ul><li>alle Kameras auf einen Blick</li><li>Person erkannt → Push mit Bild</li><li>Aufzeichnung zum Nachsehen</li></ul></div>
-  <div class="bild">
-    <div class="seite l"><b>Live am Handy</b>Alle Kameras auf einen Blick.</div><div class="seite r"><b>Person erkannt</b>Push mit Bild – antippen, groß ansehen.</div>
-    <div class="tel s3"><div class="push"><div class="k">BDS · KAMERA</div><b>👤 Person an der Haustür</b><br>20:41 · Bild ansehen</div>
-      <div class="sb"><span>20:41</span><span>5G ▮</span></div><div class="hd">Kameras<small>4 Kameras · live</small></div>
-      <div class="kg"><div class="kb"><div class="per"></div><div class="box"></div><em>● LIVE</em><span>Haustür</span></div><div class="kb"><em>● LIVE</em><span>Garage</span></div><div class="kb"><em>● LIVE</em><span>Garten</span></div><div class="kb"><em>● LIVE</em><span>Terrasse</span></div></div>
-      <div class="c">Aufzeichnung · heute 3 Ereignisse</div>
-      <div class="zoom"><div class="kb"><div class="per"></div><div class="box"></div><span>Haustür</span></div></div></div>
-    <div class="vzeit"></div></div>
+  <div class="txt"><div class="nr">03<small> / 06</small></div><h3>📷 Kameras</h3><p>Live am Handy – Haustür, Garage und Einfahrt.</p>
+    <ul><li>Livebild mit LIVE-Marke</li><li>Vollbild ohne Wartezeit</li><li>Am Handy und im Browser</li></ul></div>
+  <div class="bild"><div class="seite l"><b>Live am Handy</b>Alle Kameras auf einen Blick.</div><div class="seite r"><b>Vollbild</b>Antippen – groß, ohne Wartezeit.</div>
+    <video class="ap" data-v="kamera" muted loop playsinline preload="none"></video></div>
 </section>
 
 <section class="station" data-ic="🔥" hidden>
-  <div class="txt"><div class="nr">04<small> / 06</small></div><h3>🔥 Heizung</h3><p>Warm, wenn Sie heimkommen – sparsam, wenn niemand da ist.</p>
-    <ul><li>jeden Raum einzeln</li><li>Zeitplan pro Tag</li><li>Ist- und Soll-Temperatur</li></ul></div>
-  <div class="bild">
-    <div class="seite l"><b>Wohlfühltemperatur</b>Jeden Raum einzeln regeln.</div><div class="seite r"><b>Zeitplan</b>Warm, wenn Sie heimkommen – sparsam, wenn niemand da ist.</div>
-    <div class="tel s4"><div class="sb"><span>17:30</span><span>5G ▮</span></div><div class="hd">Heizung<small>Wohnzimmer</small></div>
-      <div class="ring"><b><span class="wechsel grad"><span class="g0">20,5°</span><span class="g1">21,0°</span><span class="g2">21,5°</span><span class="g3">22,0°</span></span><small>Ist 20,1°</small></b></div>
-      <div class="c row"><span class="flam">🔥</span>Heizt<span class="sp"></span>− &nbsp; <b>+</b></div>
-      <div class="c row">Bad<span class="sp"></span>23,0°</div><div class="c row">Schlafzimmer<span class="sp"></span>18,5°</div>
-      <div class="c">Zeitplan Mo–Fr<div class="plan"><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i></div></div><div class="tap"></div></div>
-    <div class="vzeit"></div></div>
+  <div class="txt"><div class="nr">04<small> / 06</small></div><h3>🔥 Heizung</h3><p>Die Temperatur im Blick – neben Licht, Rollos und Alarmanlage.</p>
+    <ul><li>Temperatur auf einen Blick</li><li>über IP-Symcon eingebunden</li><li>im selben Überblick wie alles andere</li></ul></div>
+  <div class="bild"><div class="seite l"><b>Symcon</b>Alles, was im Haus hängt, in einer Übersicht.</div><div class="seite r"><b>Heizung</b>Die Temperatur auf einen Blick.</div>
+    <video class="ap" data-v="heizung" muted loop playsinline preload="none"></video></div>
 </section>
 
 <section class="station" data-ic="💧" hidden>
   <div class="txt"><div class="nr">05<small> / 06</small></div><h3>💧 Bewässerung</h3><p>Der Garten wird gegossen – auch im Urlaub.</p>
-    <ul><li>Zonen mit eigener Zeit</li><li>Regen erwartet → verschoben</li><li>läuft automatisch am Morgen</li></ul></div>
-  <div class="bild"><div class="wiese"></div>
-    <div class="seite l"><b>Zonen</b>Rasen, Beete, Hecke – jede Zone mit eigener Zeit.</div><div class="seite r"><b>Wetter</b>Regen erwartet? Gießen wird verschoben.</div>
-    <div class="tel s5"><div class="sb"><span>06:00</span><span>5G ▮</span></div><div class="hd">Bewässerung<small>Garten · 3 Zonen</small></div>
-      <div class="c zone">💧 Rasen · läuft<div class="prg"><i></i></div><span class="tropf" style="left:20%"></span><span class="tropf" style="left:55%;animation-delay:.4s"></span><span class="tropf" style="left:80%;animation-delay:.8s"></span></div>
-      <div class="c row">🌷 Beete<span class="sp"></span>06:20 · 8 Min</div><div class="c row">🌳 Hecke<span class="sp"></span>06:30 · 5 Min</div>
-      <div class="c regen">🌧 Morgen Regen erwartet – Bewässerung verschoben</div></div>
-    <div class="vzeit"></div></div>
+    <ul><li>Auto oder Hand</li><li>Restzeit je Zone</li><li>Wasser Stop mit einem Tipp</li></ul></div>
+  <div class="bild"><div class="seite l"><b>Zonen</b>Antippen startet die Zone – mit Restzeit.</div><div class="seite r"><b>Wasser Stop</b>Ein Tipp – alle Zonen aus.</div>
+    <video class="hd" data-v="bew" muted loop playsinline preload="none"></video></div>
 </section>
 
 <section class="station" data-ic="🏠" hidden>
   <div class="txt"><div class="nr">06<small> / 06</small></div><h3>🏠 Alles in einer App</h3><p>Garage, Rollos, Pool und Garten dazu – BDS passt sich an jedes Zuhause an.</p>
-    <ul><li>am Handy und am PC gleich</li><li>nur was Sie haben</li><li>später jederzeit erweiterbar</li></ul></div>
-  <div class="bild">
-    <div class="pc"><b>BDS · Zuhause</b><div class="gr"><div class="glow">💡 Licht<br><b>4 an</b></div><div>🔒 Alarm<br><b>scharf</b></div><div>🌡 21,5°</div><div>📷 4 live</div><div>💧 Garten</div><div>🚗 Garage zu</div></div></div>
-    <div class="tel s6"><div class="sb"><span>18:05</span><span>5G ▮</span></div><div class="hd">BDS<small>Zuhause</small></div>
-      <div class="c row glow">💡 Licht<span class="sp"></span>4 an</div><div class="c row">🔒 Alarm<span class="sp"></span>scharf</div><div class="c row">🪟 Rollos<span class="sp"></span>zu</div><div class="c row">🏊 Pool<span class="sp"></span>27°</div><div class="c row">🚗 Garage<span class="sp"></span>zu</div></div>
-    <span class="ic" style="left:44%;top:7%">🚗 Garage</span><span class="ic" style="left:46%;top:84%;animation-delay:.4s">🪟 Rollos</span><span class="ic" style="left:8%;top:84%;animation-delay:.8s">🏊 Pool</span><span class="ic" style="left:27%;top:84%;animation-delay:1.2s">🌳 Garten</span><span class="ic" style="left:30%;top:6%;animation-delay:1.6s">🌡 Temperatur</span>
-    <div class="vzeit"></div></div>
+    <ul><li>Start, Symcon, Kamera, Energie</li><li>nur was Sie haben</li><li>später jederzeit erweiterbar</li></ul></div>
+  <div class="bild"><div class="seite l"><b>Zu Hause</b>Alarm, Licht, Kameras und Wetter auf einen Blick.</div><div class="seite r"><b>Energie</b>Solar, Akku und Verbrauch – in derselben App.</div>
+    <video class="ap" data-v="app" muted loop playsinline preload="none"></video></div>
 </section>
 
 </div>
@@ -243,7 +120,14 @@ function zeig(k){if(k<0||k>=n)return;i=k;S.forEach(function(s,j){s.hidden=j!==k}
   pk.querySelectorAll('button').forEach(function(b,j){b.className=j===k?'on':j<k?'ok':''});
   var a=pk.children[k];pk.scrollLeft=a.offsetLeft-pk.clientWidth/2+a.offsetWidth/2;
   D.getElementById('fZur').disabled=k===0;D.getElementById('fWei').hidden=k===n-1;D.getElementById('fFertig').hidden=k!==n-1;
-  if(history.replaceState)history.replaceState(null,'','#'+(k+1));}
+  if(history.replaceState)history.replaceState(null,'','#'+(k+1));spiele();}
+/* Kurzvideo: echte App-Ansicht in der gewaehlten Sprache (VON CLAUDE 01.12.2026) */
+var SPR=['de','en','it','cs','hu','sr'];
+function spr(){var l=(D.documentElement.getAttribute('lang')||'de').slice(0,2);return SPR.indexOf(l)>=0?l:'de'}
+function spiele(){S.forEach(function(s,j){var v=s.querySelector('video');if(!v)return;if(j!==i){v.pause();return}
+  var src='../bilder/rundgang/zuhause/'+spr()+'/zh-'+v.dataset.v+'.mp4';if(v.getAttribute('src')!==src){v.setAttribute('src',src);v.load()}
+  v.muted=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})})}
+new MutationObserver(function(){spiele()}).observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
 D.getElementById('fZur').onclick=function(){zeig(i-1)};
 D.getElementById('fWei').onclick=function(){zeig(i+1)};
 D.addEventListener('keydown',function(e){if(e.key==='ArrowRight')zeig(i+1);else if(e.key==='ArrowLeft')zeig(i-1);else if(e.key==='Escape')location.href='../'});
