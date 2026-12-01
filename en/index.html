@@ -1381,13 +1381,13 @@ main:focus{outline:none}
 .rg-raster{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
 .rg-held .kicker{font-family:inherit;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--marke-hell)}
 .rg-held h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;margin:6px 0 18px;letter-spacing:-.02em}
-.rg-held h1>span{color:var(--rot)}
+.rg-held h1>span{color:var(--heim)}
 /* Startseite: Ueberschrift kommt Buchstabe fuer Buchstabe aus einer unsichtbaren Wand rechts (VON CLAUDE 30.11.2026).
    Der echte Text bleibt stehen (fuer Uebersetzung und Google); waehrend der Animation liegt eine Kopie darueber. */
 .wandschrift{position:relative;clip-path:inset(-.4em 0 -.4em -2em)}
 .wandschrift.laeuft,.rg-held .wandschrift.laeuft>span{color:transparent}
 .ws-film{position:absolute;left:0;top:0;width:100%;color:var(--text);pointer-events:none}
-.ws-film .ws-rot{color:var(--rot)}
+.ws-film .ws-rot{color:var(--heim)} /* nur die aktuelle Farbe, kein Rot mehr waehrend der Animation (VON CLAUDE 30.11.2026) */
 .ws-film .wort{display:inline-block;white-space:nowrap}
 .ws-film .bu{display:inline-block;transform:translateX(var(--weg,0));animation:buAusWand .8s cubic-bezier(.25,.8,.25,1) both}
 /* Knoepfe Fuer Firmen / Fuer Zuhause in den Farben der zwei Welten (VON CLAUDE 30.11.2026) */
