@@ -1408,6 +1408,8 @@ html[data-modus="dunkel"] .nx-firma,html[data-modus="dunkel"] .nx-heim{color:#10
 /* Text fuer Firmen in Firmenfarbe, Text fuer Zuhause in Zuhause-Farbe (VON CLAUDE 30.11.2026) */
 .rg-held p.t-firma{color:var(--firma);margin-bottom:12px}
 .rg-held p.t-heim{color:var(--heim)}
+/* Satz über ganze Breite, größer, Verlauf Petrol→Kupfer (VON CLAUDE 30.11.2026) */
+.rg-held p.rg-satz{max-width:none;margin:30px 0 0;font-size:clamp(22px,2.5vw,34px);line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--firma);background:linear-gradient(90deg,var(--firma),var(--heim));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 /* Knopf jeweils direkt ueber seinem Text (VON CLAUDE 30.11.2026) */
 .rg-held .nx-knopf{margin:0 0 10px}
 .rg-held p.t-firma{margin-bottom:22px}
@@ -1569,7 +1571,9 @@ html[data-modus="dunkel"] .nx-voll{background:var(--marke-hell);color:#04342C}
   var rw,bw=A.clientWidth;window.addEventListener('resize',function(){clearTimeout(rw);rw=setTimeout(function(){if((A.clientWidth<520)!==(bw<520)){bw=A.clientWidth;zeigen(satz)}else bw=A.clientWidth},250)});
   })();
   </script>
-</div></section>
+</div>
+<div class="mitte"><p class="rg-satz">Individually customisable and perfectly coordinated – that saves you time and money.</p></div><!-- Satz über ganze Breite (VON CLAUDE 30.11.2026) -->
+</section>
 
 <div class="held">
 <div class="mitte held-raster">
