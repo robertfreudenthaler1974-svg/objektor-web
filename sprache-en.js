@@ -51,7 +51,7 @@ window.objektorSprache.en={t:{
 "📷 Kameras": "📷 Cameras",
 "🔥 Heizung": "🔥 Heating",
 "💧 Bewässerung": "💧 Irrigation",
-"🏠 Alles in einer App": "🏠 Everything in one app",
+"🏠 Alles in einer App": "🏠 Everything in one app", "Alles in einer App": "Everything in one app",
 "Jeder Raum, jede Szene – ein Tipp am Handy.": "Every room, every scene – one tap on your phone.",
 "Szenen: Tag, Abend, Aus": "Scenes: day, evening, off",
 "dimmen stufenlos": "smooth dimming",

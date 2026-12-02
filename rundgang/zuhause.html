@@ -71,6 +71,22 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 @media(max-width:880px){.bild:has(video.voll){aspect-ratio:16/9;height:auto}}
 /* Abspielleiste unten: Stopp, vor/zurueck spulen, Zeit (VON CLAUDE 02.12.2026) */
 .bild video[controls]{border-radius:10px}
+
+/* Symbole in den Ueberschriften bewegen sich (VON CLAUDE 02.12.2026) */
+.station h3 .sym{display:inline-block;transform-origin:50% 60%;will-change:transform,filter}
+.station[data-ic="💡"] .sym{animation:symBirne 2.4s ease-in-out infinite}
+@keyframes symBirne{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,40,0)) brightness(1)}8%{filter:drop-shadow(0 0 2px rgba(255,200,40,.6)) brightness(1.15)}10%{filter:brightness(.8)}12%,55%{filter:drop-shadow(0 0 14px rgba(255,200,40,.95)) brightness(1.25)}}
+.station[data-ic="🔒"] .sym{animation:symSchloss 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes symSchloss{0%,60%,100%{transform:rotate(0) translateY(0)}64%{transform:rotate(-14deg)}68%{transform:rotate(12deg)}72%{transform:rotate(-9deg)}76%{transform:rotate(6deg)}80%{transform:rotate(0) translateY(-3px)}84%{transform:translateY(0) scale(1.12)}88%{transform:scale(1)}}
+.station[data-ic="📷"] .sym{animation:symKamera 2.8s ease-in-out infinite}
+@keyframes symKamera{0%,70%,100%{transform:rotate(0);filter:none}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}74%{transform:scale(1.15);filter:drop-shadow(0 0 12px #fff) brightness(1.8)}80%{transform:scale(1);filter:none}}
+.station[data-ic="🔥"] .sym{animation:symFlamme .55s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes symFlamme{0%{transform:scaleY(.9) skewX(-5deg);filter:drop-shadow(0 0 3px rgba(255,120,0,.5))}100%{transform:scaleY(1.12) skewX(5deg);filter:drop-shadow(0 0 10px rgba(255,90,0,.9))}}
+.station[data-ic="💧"] .sym{animation:symTropfen 1.6s cubic-bezier(.5,0,.5,1) infinite;transform-origin:50% 100%}
+@keyframes symTropfen{0%{transform:translateY(-8px) scale(.9);opacity:.5}45%{transform:translateY(2px) scale(1);opacity:1}55%{transform:translateY(3px) scale(1.18,.82)}65%{transform:translateY(0) scale(.95,1.05)}100%{transform:translateY(-8px) scale(.9);opacity:.5}}
+.station[data-ic="🏠"] .sym{animation:symHaus 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes symHaus{0%,50%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(-7px) scale(1.04)}28%{transform:translateY(0) scale(1.08,.92)}36%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.station h3 .sym{animation:none!important}}
 </style>
 </head>
 <body>
@@ -81,42 +97,42 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 <div class="fmitte" id="fMitte">
 
 <section class="station" data-ic="💡">
-  <div class="txt"><div class="nr">01<small> / 06</small></div><h3>💡 Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
+  <div class="txt"><div class="nr">01<small> / 06</small></div><h3><span class="sym" aria-hidden="true">💡</span> Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
     <ul><li>Szenen für jeden Raum</li><li>Raumbild zeigt Farbe und Helligkeit</li><li>Dimmen und schalten – auch unterwegs</li></ul></div>
   <div class="bild">
-    <video class="voll" data-v="licht" data-ver="20261202-tablet" muted playsinline preload="metadata"></video></div>
+    <video class="voll" data-v="licht" data-ver="20261202-symbole" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔒" hidden>
-  <div class="txt"><div class="nr">02<small> / 06</small></div><h3>🔒 Alarmanlage</h3><p>Scharf schalten beim Weggehen – und sofort wissen, wenn etwas ist.</p>
+  <div class="txt"><div class="nr">02<small> / 06</small></div><h3><span class="sym" aria-hidden="true">🔒</span> Alarmanlage</h3><p>Scharf schalten beim Weggehen – und sofort wissen, wenn etwas ist.</p>
     <ul><li>Unscharf, Zu Hause, Scharf</li><li>Jeder Melder als Raum</li><li>Push, bis der Alarm aus ist</li></ul></div>
   <div class="bild">
-    <video class="voll" data-v="alarm" data-ver="20261202-tablet" muted playsinline preload="metadata"></video></div>
+    <video class="voll" data-v="alarm" data-ver="20261202-symbole" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="📷" hidden>
-  <div class="txt"><div class="nr">03<small> / 06</small></div><h3>📷 Kameras</h3><p>Live am Handy – Haustür, Garage und Einfahrt.</p>
+  <div class="txt"><div class="nr">03<small> / 06</small></div><h3><span class="sym" aria-hidden="true">📷</span> Kameras</h3><p>Live am Handy – Haustür, Garage und Einfahrt.</p>
     <ul><li>Livebild mit LIVE-Marke</li><li>Vollbild ohne Wartezeit</li><li>Am Handy und im Browser</li></ul></div>
   <div class="bild">
     <video class="voll" data-v="kamera" data-ver="20261202-tablet" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔥" hidden>
-  <div class="txt"><div class="nr">04<small> / 06</small></div><h3>🔥 Heizung</h3><p>Die Temperatur im Blick – neben Licht, Rollos und Alarmanlage.</p>
+  <div class="txt"><div class="nr">04<small> / 06</small></div><h3><span class="sym" aria-hidden="true">🔥</span> Heizung</h3><p>Die Temperatur im Blick – neben Licht, Rollos und Alarmanlage.</p>
     <ul><li>Temperatur auf einen Blick</li><li>über IP-Symcon eingebunden</li><li>im selben Überblick wie alles andere</li></ul></div>
   <div class="bild"><div class="seite l"><b>Symcon</b>Alles, was im Haus hängt, in einer Übersicht.</div><div class="seite r"><b>Heizung</b>Die Temperatur auf einen Blick.</div>
     <video class="ap" data-v="heizung" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="💧" hidden>
-  <div class="txt"><div class="nr">05<small> / 06</small></div><h3>💧 Bewässerung</h3><p>Der Garten wird gegossen – auch im Urlaub.</p>
+  <div class="txt"><div class="nr">05<small> / 06</small></div><h3><span class="sym" aria-hidden="true">💧</span> Bewässerung</h3><p>Der Garten wird gegossen – auch im Urlaub.</p>
     <ul><li>Auto oder Hand</li><li>Restzeit je Zone</li><li>Wasser Stop mit einem Tipp</li></ul></div>
   <div class="bild"><div class="seite l"><b>Zonen</b>Antippen startet die Zone – mit Restzeit.</div><div class="seite r"><b>Wasser Stop</b>Ein Tipp – alle Zonen aus.</div>
     <video class="hd" data-v="bew" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🏠" hidden>
-  <div class="txt"><div class="nr">06<small> / 06</small></div><h3>🏠 Alles in einer App</h3><p>Garage, Rollos, Pool und Garten dazu – BDS passt sich an jedes Zuhause an.</p>
+  <div class="txt"><div class="nr">06<small> / 06</small></div><h3><span class="sym" aria-hidden="true">🏠</span> Alles in einer App</h3><p>Garage, Rollos, Pool und Garten dazu – BDS passt sich an jedes Zuhause an.</p>
     <ul><li>Start, Symcon, Kamera, Energie</li><li>nur was Sie haben</li><li>später jederzeit erweiterbar</li></ul></div>
   <div class="bild"><div class="seite l"><b>Zu Hause</b>Alarm, Licht, Kameras und Wetter auf einen Blick.</div><div class="seite r"><b>Energie</b>Solar, Akku und Verbrauch – in derselben App.</div>
     <video class="ap" data-v="app" muted playsinline preload="metadata"></video></div>

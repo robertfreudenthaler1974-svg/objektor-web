@@ -51,7 +51,7 @@ window.objektorSprache.it={t:{
 "📷 Kameras": "📷 Telecamere",
 "🔥 Heizung": "🔥 Riscaldamento",
 "💧 Bewässerung": "💧 Irrigazione",
-"🏠 Alles in einer App": "🏠 Tutto in un'app",
+"🏠 Alles in einer App": "🏠 Tutto in un'app", "Alles in einer App": "Tutto in un'app",
 "Jeder Raum, jede Szene – ein Tipp am Handy.": "Ogni stanza, ogni scena – un tocco sul telefono.",
 "Szenen: Tag, Abend, Aus": "Scene: giorno, sera, spento",
 "dimmen stufenlos": "dimmerazione continua",

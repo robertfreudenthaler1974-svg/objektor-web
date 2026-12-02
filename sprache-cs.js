@@ -51,7 +51,7 @@ window.objektorSprache.cs={t:{
 "📷 Kameras": "📷 Kamery",
 "🔥 Heizung": "🔥 Topení",
 "💧 Bewässerung": "💧 Zavlažování",
-"🏠 Alles in einer App": "🏠 Vše v jedné aplikaci",
+"🏠 Alles in einer App": "🏠 Vše v jedné aplikaci", "Alles in einer App": "Vše v jedné aplikaci",
 "Jeder Raum, jede Szene – ein Tipp am Handy.": "Každá místnost, každá scéna – jedno klepnutí v mobilu.",
 "Szenen: Tag, Abend, Aus": "Scény: den, večer, vypnuto",
 "dimmen stufenlos": "plynulé stmívání",

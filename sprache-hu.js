@@ -51,7 +51,7 @@ window.objektorSprache.hu={t:{
 "📷 Kameras": "📷 Kamerák",
 "🔥 Heizung": "🔥 Fűtés",
 "💧 Bewässerung": "💧 Öntözés",
-"🏠 Alles in einer App": "🏠 Minden egy appban",
+"🏠 Alles in einer App": "🏠 Minden egy appban", "Alles in einer App": "Minden egy appban",
 "Jeder Raum, jede Szene – ein Tipp am Handy.": "Minden szoba, minden jelenet – egy érintés a telefonon.",
 "Szenen: Tag, Abend, Aus": "Jelenetek: nappal, este, ki",
 "dimmen stufenlos": "fokozatmentes fényerő",

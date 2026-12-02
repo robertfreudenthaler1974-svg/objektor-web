@@ -51,7 +51,7 @@ window.objektorSprache.sr={t:{
 "📷 Kameras": "📷 Kamere",
 "🔥 Heizung": "🔥 Grejanje",
 "💧 Bewässerung": "💧 Navodnjavanje",
-"🏠 Alles in einer App": "🏠 Sve u jednoj aplikaciji",
+"🏠 Alles in einer App": "🏠 Sve u jednoj aplikaciji", "Alles in einer App": "Sve u jednoj aplikaciji",
 "Jeder Raum, jede Szene – ein Tipp am Handy.": "Svaka prostorija, svaka scena – jedan dodir na telefonu.",
 "Szenen: Tag, Abend, Aus": "Scene: dan, veče, isključeno",
 "dimmen stufenlos": "kontinualno prigušivanje",
