@@ -66,6 +66,9 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
  .seite{display:none}
  .bild{height:auto;aspect-ratio:4/5;min-height:0}
 }
+/* Licht: Handy und Tablet nebeneinander, Video fuellt das ganze Bild (VON CLAUDE 02.12.2026) */
+.bild video.voll{top:0;bottom:0;left:0;width:100%;height:100%;transform:none;object-fit:contain;border-radius:0;background:transparent}
+@media(max-width:880px){.bild:has(video.voll){aspect-ratio:16/9;height:auto}}
 </style>
 </head>
 <body>
@@ -78,8 +81,8 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 <section class="station" data-ic="💡">
   <div class="txt"><div class="nr">01<small> / 06</small></div><h3>💡 Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
     <ul><li>Szenen für jeden Raum</li><li>Raumbild zeigt Farbe und Helligkeit</li><li>Dimmen und schalten – auch unterwegs</li></ul></div>
-  <div class="bild"><div class="seite l"><b>Szenen</b>Abend, Kino, Party – ein Tipp.</div><div class="seite r"><b>Raumbild</b>Jeder Raum mit eigenem Bild – Farbe und Helligkeit auf einen Blick.</div>
-    <video class="hd" data-v="licht" muted playsinline preload="metadata"></video></div>
+  <div class="bild">
+    <video class="voll" data-v="licht" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔒" hidden>
