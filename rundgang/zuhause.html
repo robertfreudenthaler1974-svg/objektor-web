@@ -94,13 +94,13 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 @keyframes sGlanz{0%,58%{transform:translateX(-46px)}78%,100%{transform:translateX(46px)}}
 @keyframes sKlick{0%,54%{opacity:0;transform:scale(.6)}57%{opacity:.8}75%,100%{opacity:0;transform:scale(1.35)}}
 
-/* ---------- 3 Kamera: schwenkt, Linse spiegelt, REC blinkt ---------- */
-.kamera .kopf{animation:kSchwenk 6s ease-in-out infinite;transform-origin:47px 20px;transform-box:view-box}
-.kamera .led{animation:kLed 1.2s steps(1) infinite}
-.kamera .reflex{animation:kReflex 6s ease-in-out infinite}
-@keyframes kSchwenk{0%,100%{transform:rotate(-7deg)}45%,55%{transform:rotate(9deg)}}
-@keyframes kLed{0%{opacity:1}50%{opacity:.12}}
-@keyframes kReflex{0%,100%{opacity:.25;transform:translate(0,0)}50%{opacity:.95;transform:translate(1.5px,-1px)}}
+/* ---------- 3 Kamera: Fotokamera – Objektiv zoomt, Auslöser, Blitz ---------- */
+.c3 .obj{animation:c3z 3.2s ease-in-out infinite;transform-origin:32px 38px;transform-box:view-box}
+@keyframes c3z{0%,100%{transform:scale(1)}40%,60%{transform:scale(1.12)}}
+.c3 .blitz{animation:c3b 3.2s ease-out infinite;transform-origin:47px 18px;transform-box:view-box}
+@keyframes c3b{0%,64%{opacity:0;transform:scale(.4)}67%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:scale(1.6)}}
+.c3 .ausl{animation:c3a 3.2s ease-in-out infinite;transform-box:view-box}
+@keyframes c3a{0%,60%,100%{transform:translateY(0)}64%{transform:translateY(1.5px)}}
 
 /* ---------- 4 Flamme: echtes Flackern ---------- */
 .flamme .aussen{animation:fA .23s ease-in-out infinite alternate;transform-origin:32px 58px;transform-box:view-box}
@@ -181,21 +181,21 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
    </g>
   </symbol>
 
-  <symbol id="iKamera" viewBox="0 0 64 64">
-   <g class="kamera">
-    <rect x="48" y="10" width="8" height="22" rx="2" fill="url(#gGehaeuse)" stroke="#9aa3ab" stroke-width=".8"/>
-    <rect x="43" y="17" width="7" height="6" rx="1.5" fill="#c9d0d6"/>
-    <g class="kopf">
-     <path d="M8 14h34a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H8z" fill="url(#gGehaeuse)" stroke="#9aa3ab" stroke-width=".8"/>
-     <path d="M6 12h36l-3 3H6z" fill="#cfd5db"/>
-     <ellipse cx="9" cy="22" rx="4" ry="7" fill="#2a333c"/>
-     <ellipse cx="8.4" cy="22" rx="3.2" ry="5.8" fill="url(#gLinse)"/>
-     <ellipse class="reflex" cx="7.6" cy="19.6" rx="1.1" ry="1.8" fill="#fff"/>
-     <circle class="led" cx="37" cy="26.5" r="1.5" fill="#ff3b30"/>
-     <path d="M14 17h22" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-    </g>
-   </g>
-  </symbol>
+  <linearGradient id="kSchwarz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f56"/><stop offset=".5" stop-color="#26292e"/><stop offset="1" stop-color="#111316"/></linearGradient>
+  <linearGradient id="kChrom" x1="0" x2="1"><stop offset="0" stop-color="#5d636a"/><stop offset=".3" stop-color="#f1f3f5"/><stop offset=".6" stop-color="#9aa1a9"/><stop offset="1" stop-color="#4d5259"/></linearGradient>
+  <radialGradient id="kLinse" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#6fa0d0"/><stop offset=".35" stop-color="#1d3350"/><stop offset=".75" stop-color="#070b10"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <radialGradient id="kBlitz" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fffbe6" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <symbol id="iKamera" viewBox="0 0 64 64"><g class="c3">
+  <circle class="blitz" cx="47" cy="18" r="16" fill="url(#kBlitz)" opacity="0"/>
+  <path d="M8 22h12l3-5h18l3 5h12v28c0 2-1 4-4 4H12c-3 0-4-2-4-4z" fill="url(#kSchwarz)" stroke="#0c0d0f" stroke-width=".8"/>
+  <rect x="8" y="22" width="48" height="4" fill="#3b3f45"/>
+  <rect class="ausl" x="12" y="18" width="7" height="3" rx="1" fill="url(#kChrom)"/>
+  <rect x="42" y="15" width="9" height="5" rx="1" fill="#eef1f4" stroke="#9aa1a9" stroke-width=".6"/>
+  <g class="obj">
+   <circle cx="32" cy="38" r="13" fill="url(#kChrom)"/><circle cx="32" cy="38" r="10.5" fill="#15181c"/>
+   <circle cx="32" cy="38" r="7.5" fill="url(#kLinse)"/><circle cx="29.5" cy="35.5" r="2" fill="#e6f2ff" opacity=".9"/><circle cx="35" cy="41" r=".9" fill="#9cc8ff" opacity=".7"/>
+  </g>
+ </g></symbol>
 
   <symbol id="iFlamme" viewBox="0 0 64 64">
    <g class="flamme">
