@@ -1,6 +1,26 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Firma-Handy wie die Zuhause-Videos (02.12.2026) */
+"Foto + Punkt": "Photo + pin",
+"Team": "Team",
+"Objekt": "Building",
+"Alles OK": "All OK",
+"Alle Anlagen in Betrieb": "All systems running",
+"Rolltreppe R2": "Escalator R2",
+"Punkt am Plan": "Pin on the plan",
+"Alle in Betrieb": "All running",
+"Eine Störung": "One fault",
+"Ereignisse": "Events",
+"Tagesticket erledigt": "Daily ticket done",
+"Rolltreppe R2 steht": "Escalator R2 has stopped",
+"Foto + Punkt am Plan": "Photo + pin on the plan",
+"Rolltreppe R2 läuft wieder": "Escalator R2 is running again",
+"Bin in 5 Minuten bei R2": "At R2 in 5 minutes",
+"OK geprüft": "Checked OK",
+"Lüftung L-04 erkannt": "Ventilation L-04 recognised",
+"Wartung Donnerstag": "Maintenance on Thursday",
+"Hell / Dunkel": "Light / Dark",
 /* Obere Leiste (02.12.2026) */
 "Funktionen": "Features",
 "Fragen": "FAQ",

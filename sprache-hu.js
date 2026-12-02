@@ -1,6 +1,26 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Firma-Handy wie die Zuhause-Videos (02.12.2026) */
+"Foto + Punkt": "Fotó + pont",
+"Team": "Csapat",
+"Objekt": "Épület",
+"Alles OK": "Minden rendben",
+"Alle Anlagen in Betrieb": "Minden berendezés üzemel",
+"Rolltreppe R2": "R2 mozgólépcső",
+"Punkt am Plan": "Pont a tervrajzon",
+"Alle in Betrieb": "Minden üzemel",
+"Eine Störung": "Egy hiba",
+"Ereignisse": "Események",
+"Tagesticket erledigt": "Napi jegy kész",
+"Rolltreppe R2 steht": "Az R2 mozgólépcső áll",
+"Foto + Punkt am Plan": "Fotó + pont a tervrajzon",
+"Rolltreppe R2 läuft wieder": "Az R2 mozgólépcső újra megy",
+"Bin in 5 Minuten bei R2": "5 perc múlva az R2-nél vagyok",
+"OK geprüft": "Ellenőrizve, OK",
+"Lüftung L-04 erkannt": "L-04 szellőzés felismerve",
+"Wartung Donnerstag": "Karbantartás csütörtökön",
+"Hell / Dunkel": "Világos / Sötét",
 /* Obere Leiste (02.12.2026) */
 "Funktionen": "Funkciók",
 "Fragen": "Kérdések",

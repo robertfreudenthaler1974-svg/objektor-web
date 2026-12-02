@@ -1,6 +1,26 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Firma-Handy wie die Zuhause-Videos (02.12.2026) */
+"Foto + Punkt": "Foto + punto",
+"Team": "Team",
+"Objekt": "Edificio",
+"Alles OK": "Tutto OK",
+"Alle Anlagen in Betrieb": "Tutti gli impianti in funzione",
+"Rolltreppe R2": "Scala mobile R2",
+"Punkt am Plan": "Punto sulla pianta",
+"Alle in Betrieb": "Tutti in funzione",
+"Eine Störung": "Un guasto",
+"Ereignisse": "Eventi",
+"Tagesticket erledigt": "Ticket giornaliero completato",
+"Rolltreppe R2 steht": "Scala mobile R2 ferma",
+"Foto + Punkt am Plan": "Foto + punto sulla pianta",
+"Rolltreppe R2 läuft wieder": "La scala mobile R2 funziona di nuovo",
+"Bin in 5 Minuten bei R2": "Tra 5 minuti sono alla R2",
+"OK geprüft": "Verificato OK",
+"Lüftung L-04 erkannt": "Ventilazione L-04 riconosciuta",
+"Wartung Donnerstag": "Manutenzione giovedì",
+"Hell / Dunkel": "Chiaro / Scuro",
 /* Obere Leiste (02.12.2026) */
 "Funktionen": "Funzioni",
 "Fragen": "Domande",

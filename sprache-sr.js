@@ -1,6 +1,26 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Firma-Handy wie die Zuhause-Videos (02.12.2026) */
+"Foto + Punkt": "Foto + tačka",
+"Team": "Tim",
+"Objekt": "Objekat",
+"Alles OK": "Sve OK",
+"Alle Anlagen in Betrieb": "Svi sistemi rade",
+"Rolltreppe R2": "Pokretne stepenice R2",
+"Punkt am Plan": "Tačka na planu",
+"Alle in Betrieb": "Sve radi",
+"Eine Störung": "Jedan kvar",
+"Ereignisse": "Događaji",
+"Tagesticket erledigt": "Dnevni tiket završen",
+"Rolltreppe R2 steht": "Pokretne stepenice R2 stoje",
+"Foto + Punkt am Plan": "Foto + tačka na planu",
+"Rolltreppe R2 läuft wieder": "Pokretne stepenice R2 ponovo rade",
+"Bin in 5 Minuten bei R2": "Za 5 minuta sam kod R2",
+"OK geprüft": "Provereno OK",
+"Lüftung L-04 erkannt": "Ventilacija L-04 prepoznata",
+"Wartung Donnerstag": "Održavanje u četvrtak",
+"Hell / Dunkel": "Svetlo / Tamno",
 /* Obere Leiste (02.12.2026) */
 "Funktionen": "Funkcije",
 "Fragen": "Pitanja",

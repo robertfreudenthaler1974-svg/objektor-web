@@ -1,6 +1,26 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Firma-Handy wie die Zuhause-Videos (02.12.2026) */
+"Foto + Punkt": "Foto + bod",
+"Team": "Tým",
+"Objekt": "Objekt",
+"Alles OK": "Vše OK",
+"Alle Anlagen in Betrieb": "Všechna zařízení v provozu",
+"Rolltreppe R2": "Eskalátor R2",
+"Punkt am Plan": "Bod v plánu",
+"Alle in Betrieb": "Vše v provozu",
+"Eine Störung": "Jedna porucha",
+"Ereignisse": "Události",
+"Tagesticket erledigt": "Denní tiket vyřízen",
+"Rolltreppe R2 steht": "Eskalátor R2 stojí",
+"Foto + Punkt am Plan": "Foto + bod v plánu",
+"Rolltreppe R2 läuft wieder": "Eskalátor R2 opět jede",
+"Bin in 5 Minuten bei R2": "Za 5 minut jsem u R2",
+"OK geprüft": "Zkontrolováno OK",
+"Lüftung L-04 erkannt": "Vzduchotechnika L-04 rozpoznána",
+"Wartung Donnerstag": "Údržba ve čtvrtek",
+"Hell / Dunkel": "Světlý / Tmavý",
 /* Obere Leiste (02.12.2026) */
 "Funktionen": "Funkce",
 "Fragen": "Otázky",
