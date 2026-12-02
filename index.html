@@ -376,6 +376,7 @@ html[data-modus="dunkel"] .sk-marke,html[data-modus="dunkel"] .sk-zahl{color:#ff
 #hausDemo[data-z="bew"] figcaption span[data-z="bew"]{display:inline}
 .haus-demo .app-schalter{margin-top:18px}
 /* Anmerkung 9: Modul-Beispiele aus dem Code (Pages/*.cshtml, wwwroot/visu-sammlung V1700) */
+.nur-quelle{position:absolute!important;left:-10000px!important;top:0!important;width:1200px!important;height:1px!important;overflow:hidden!important;margin:0!important;pointer-events:none}
 .beispiele{background:var(--karte);border:1px solid var(--rand);border-radius:16px;padding:24px;margin-top:18px}
 .beispiele.f{border-top:4px solid var(--firma)}.beispiele.h{border-top:4px solid var(--heim)}
 .bsp-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:16px}
@@ -1941,7 +1942,7 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
   </div>
 
   <!-- Schaufenster: Kameras, zum Ausprobieren (Bild 1 vom 08.11.2026, Ablauf aus Pages/KameraLive.cshtml + wwwroot/visu-livebild.js, Mitteilung 2026-10-24-kameras) -->
-  <div class="schau voll">
+  <div class="schau voll nur-quelle" aria-hidden="true" inert><!-- 02.12.2026: auf der Seite ausgeblendet (Martin, Webbank) – bleibt als Bildquelle fuer die Kamerabilder in den anderen Vorfuehrungen -->
     <div>
       <span class="etikett f">KAMERAS</span>
       <h3>Alle freigegebenen Kameras auf einer Seite</h3>
