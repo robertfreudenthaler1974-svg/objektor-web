@@ -1524,6 +1524,29 @@ html[data-modus="dunkel"] .nx-voll{background:var(--marke-hell);color:#04342C}
 @media(max-width:900px){.nx-drei{grid-template-columns:1fr}}
 </style>
 
+<style id="vorteile-schlagzeile">
+/* Vorteile ueber die ganze Breite, versetzt; Handys darunter; jeder Vorteil kommt als ferner Punkt an seinem Platz und fliegt nach vorne (VON CLAUDE 02.12.2026) */
+.held:has(.vt-reihe){padding-top:0}
+.vt-reihe{margin:-46px auto 110px}
+.vt-reihe .vorteile{max-width:none;margin:0}
+.vt-reihe .vorteile small{margin-bottom:14px}
+.vt-reihe .vorteile ul{grid-template-columns:1.1fr .9fr 1.2fr;gap:18px 44px}
+.vt-reihe .vorteile li{font-size:14.5px;padding-left:28px;max-width:330px;transform-origin:center}
+.vt-reihe .vorteile li:before{width:19px;height:19px;background-size:19px}
+.vt-reihe .vorteile b{font-size:16px;margin-bottom:2px}
+.vt-reihe li:nth-child(2){margin-top:34px}
+.vt-reihe li:nth-child(3){margin-top:10px;justify-self:end}
+.vt-reihe li:nth-child(4){margin-left:40px}
+.vt-reihe li:nth-child(5){margin-top:30px;margin-left:-30px}
+.vt-reihe li:nth-child(6){margin-top:-6px;justify-self:center}
+.held-raster{align-items:start}
+.vt-reihe.warte li{opacity:0}
+.vt-reihe.los li{animation:vtFern 1.6s cubic-bezier(.65,0,.35,1) both;animation-delay:var(--d,0s)}
+@keyframes vtFern{0%{opacity:0;transform:scale(.02)}3%{opacity:1}70%{transform:scale(1.4)}100%{opacity:1;transform:none}}
+@media(max-width:960px){.vt-reihe{margin:0 auto 60px}.vt-reihe .vorteile ul{grid-template-columns:1fr 1fr;gap:16px 24px}.vt-reihe li{margin:0!important;justify-self:stretch!important;max-width:none}.vt-reihe li:nth-child(even){margin-top:24px!important}}
+@media(max-width:760px){.vt-reihe .vorteile ul{grid-template-columns:1fr}.vt-reihe li:nth-child(even){margin:0 0 0 28px!important}}
+@media(prefers-reduced-motion:reduce){.vt-reihe.warte li{opacity:1}.vt-reihe.los li{animation:none}}
+</style>
 </head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -1606,9 +1629,8 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
 </section>
 
 <div class="held">
-<div class="mitte held-raster">
-  <div>
-    <div class="vorteile"><small>VORTEILE</small><ul>
+<div class="mitte vt-reihe">
+  <div class="vorteile"><small>VORTEILE</small><ul>
       <li><b>Lizenzkosten sparen</b><span>eine App statt vieler Programme, Lizenzen und Zettel</span></li>
       <li><b>Weniger Arbeitszeit</b><span>Foto und Punkt am Plan: kein Suchen, kein Nachfragen</span></li>
       <li><b>Weniger Leerfahrten</b><span>Störungsmail sagt der Firma vorab, worum es geht</span></li>
@@ -1616,6 +1638,9 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
       <li><b>Weniger Büroarbeit</b><span>Wochenbericht als PDF und Prüfnachweise ohne Abtippen</span></li>
       <li><b>Energiekosten senken</b><span>Verbrauch und Betriebsstunden zeigen, wo Geld verloren geht</span></li>
     </ul></div>
+</div><!-- Vorteile ueber ganze Breite (VON CLAUDE 02.12.2026) -->
+<div class="mitte held-raster">
+  <div>
     <div class="nx-knoepfe"><a class="nx-knopf nx-voll" href="#kontakt">Demo-Termin vereinbaren</a><a class="nx-knopf nx-rand" href="#trennung">Selbst ausprobieren</a><a class="nx-knopf nx-rand" href="rundgang/">▶ BDS-Rundgang ansehen</a></div>
     <p class="nx-herkunft">Nicht am Schreibtisch erdacht: BDS ist im täglichen Betrieb eines großen Einkaufszentrums gewachsen – und jede Funktion musste sich dort bewähren.</p>
     <ul class="kann">
@@ -3725,6 +3750,11 @@ if(window.MutationObserver)new MutationObserver(function(ms){if(ms.some(function
 var start=function(){(D.fonts&&D.fonts.ready?D.fonts.ready:Promise.resolve()).then(los)};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
 })();
+</script>
+<script>/* Vorteile: jeder kommt aus der Ferne nach vorne, einmal beim Hinsehen (VON CLAUDE 02.12.2026) */
+(function(){var r=document.querySelector('.vt-reihe');if(!r||!('IntersectionObserver'in window))return;
+var li=r.querySelectorAll('li'),f=[0,3,1,4,2,5];for(var i=0;i<li.length;i++)li[i].style.setProperty('--d',(.15+(f[i]||i)*.45)+'s');
+r.classList.add('warte');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){r.classList.add('los');r.classList.remove('warte');io.disconnect()}},{threshold:.3});io.observe(r)})();
 </script>
 </body>
 </html>
