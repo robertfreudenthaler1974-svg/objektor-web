@@ -72,24 +72,172 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 /* Abspielleiste unten: Stopp, vor/zurueck spulen, Zeit (VON CLAUDE 02.12.2026) */
 .bild video[controls]{border-radius:10px}
 
-/* Symbole in den Ueberschriften bewegen sich (VON CLAUDE 02.12.2026) */
-.station h3 .sym{display:inline-block;transform-origin:50% 60%;will-change:transform,filter}
-.station[data-ic="💡"] .sym{animation:symBirne 2.4s ease-in-out infinite}
-@keyframes symBirne{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,40,0)) brightness(1)}8%{filter:drop-shadow(0 0 2px rgba(255,200,40,.6)) brightness(1.15)}10%{filter:brightness(.8)}12%,55%{filter:drop-shadow(0 0 14px rgba(255,200,40,.95)) brightness(1.25)}}
-.station[data-ic="🔒"] .sym{animation:symSchloss 2.6s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes symSchloss{0%,60%,100%{transform:rotate(0) translateY(0)}64%{transform:rotate(-14deg)}68%{transform:rotate(12deg)}72%{transform:rotate(-9deg)}76%{transform:rotate(6deg)}80%{transform:rotate(0) translateY(-3px)}84%{transform:translateY(0) scale(1.12)}88%{transform:scale(1)}}
-.station[data-ic="📷"] .sym{animation:symKamera 2.8s ease-in-out infinite}
-@keyframes symKamera{0%,70%,100%{transform:rotate(0);filter:none}20%{transform:rotate(-8deg)}45%{transform:rotate(8deg)}74%{transform:scale(1.15);filter:drop-shadow(0 0 12px #fff) brightness(1.8)}80%{transform:scale(1);filter:none}}
-.station[data-ic="🔥"] .sym{animation:symFlamme .55s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes symFlamme{0%{transform:scaleY(.9) skewX(-5deg);filter:drop-shadow(0 0 3px rgba(255,120,0,.5))}100%{transform:scaleY(1.12) skewX(5deg);filter:drop-shadow(0 0 10px rgba(255,90,0,.9))}}
-.station[data-ic="💧"] .sym{animation:symTropfen 1.6s cubic-bezier(.5,0,.5,1) infinite;transform-origin:50% 100%}
-@keyframes symTropfen{0%{transform:translateY(-8px) scale(.9);opacity:.5}45%{transform:translateY(2px) scale(1);opacity:1}55%{transform:translateY(3px) scale(1.18,.82)}65%{transform:translateY(0) scale(.95,1.05)}100%{transform:translateY(-8px) scale(.9);opacity:.5}}
-.station[data-ic="🏠"] .sym{animation:symHaus 2.2s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes symHaus{0%,50%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(-7px) scale(1.04)}28%{transform:translateY(0) scale(1.08,.92)}36%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.station h3 .sym{animation:none!important}}
+/* Symbole in den Ueberschriften: eigene, realistische Symbole mit echter Bewegung (VON CLAUDE 02.12.2026) */
+.station h3 .sym{width:1.3em;height:1.3em;vertical-align:-.22em;overflow:visible;margin-right:.08em}
+.fpunkte button .sym{width:1.35em;height:1.35em;vertical-align:-.35em;margin-right:4px;overflow:visible}
+.fpunkte button .sym *{animation:none!important}
+/* ---------- 1 Gluehbirne: geht an, Glühfaden glüht, Licht strahlt ---------- */
+.birne .schein{animation:bSchein 5s ease-in-out infinite;transform-origin:32px 26px}
+.birne .glas-an{animation:bGlas 5s ease-in-out infinite}
+.birne .faden{animation:bFaden 5s ease-in-out infinite}
+@keyframes bSchein{0%,18%{opacity:0;transform:scale(.6)}20%{opacity:.5}21%{opacity:0}23%{opacity:.7}24%{opacity:.15}28%,78%{opacity:1;transform:scale(1)}50%{opacity:.92;transform:scale(1.04)}88%,100%{opacity:0;transform:scale(.7)}}
+@keyframes bGlas{0%,18%{opacity:0}20%{opacity:.6}21%{opacity:.05}23%{opacity:.8}24%{opacity:.2}28%,78%{opacity:1}52%{opacity:.93}88%,100%{opacity:0}}
+@keyframes bFaden{0%,18%{stroke:#7a6a58}20%{stroke:#ffd27a}21%{stroke:#8a6a48}23%{stroke:#fff3c4}28%,78%{stroke:#fffbe6}88%,100%{stroke:#7a6a58}}
+
+/* ---------- 2 Schloss: Bügel schwenkt ein und rastet hörbar ein ---------- */
+.schloss .buegel{animation:sBuegel 4s cubic-bezier(.5,0,.3,1) infinite;transform-origin:41px 30px;transform-box:view-box}
+.schloss .koerper{animation:sKoerper 4s ease-out infinite;transform-origin:32px 46px;transform-box:view-box}
+.schloss .glanz{animation:sGlanz 4s ease-in-out infinite}
+.schloss .klick{animation:sKlick 4s ease-out infinite;transform-origin:32px 40px;transform-box:view-box}
+@keyframes sBuegel{0%,12%{transform:translateY(-9px) rotate(-38deg)}38%{transform:translateY(-9px) rotate(0)}48%{transform:translateY(-9px) rotate(0)}54%{transform:translateY(1px)}58%,90%{transform:translateY(0)}100%{transform:translateY(-9px) rotate(-38deg)}}
+@keyframes sKoerper{0%,53%{transform:translateY(0)}56%{transform:translateY(1.6px) scaleY(.97)}60%,100%{transform:translateY(0)}}
+@keyframes sGlanz{0%,58%{transform:translateX(-46px)}78%,100%{transform:translateX(46px)}}
+@keyframes sKlick{0%,54%{opacity:0;transform:scale(.6)}57%{opacity:.8}75%,100%{opacity:0;transform:scale(1.35)}}
+
+/* ---------- 3 Kamera: schwenkt, Linse spiegelt, REC blinkt ---------- */
+.kamera .kopf{animation:kSchwenk 6s ease-in-out infinite;transform-origin:47px 20px;transform-box:view-box}
+.kamera .led{animation:kLed 1.2s steps(1) infinite}
+.kamera .reflex{animation:kReflex 6s ease-in-out infinite}
+@keyframes kSchwenk{0%,100%{transform:rotate(-7deg)}45%,55%{transform:rotate(9deg)}}
+@keyframes kLed{0%{opacity:1}50%{opacity:.12}}
+@keyframes kReflex{0%,100%{opacity:.25;transform:translate(0,0)}50%{opacity:.95;transform:translate(1.5px,-1px)}}
+
+/* ---------- 4 Flamme: echtes Flackern ---------- */
+.flamme .aussen{animation:fA .23s ease-in-out infinite alternate;transform-origin:32px 58px;transform-box:view-box}
+.flamme .mitte{animation:fM .19s ease-in-out infinite alternate;transform-origin:32px 58px;transform-box:view-box}
+.flamme .kern{animation:fK .3s ease-in-out infinite alternate;transform-origin:32px 58px;transform-box:view-box}
+.flamme .glut{animation:fG 1.7s ease-in-out infinite}
+@keyframes fA{0%{transform:scale(.96,1) skewX(-3deg)}100%{transform:scale(1.03,1.07) skewX(3deg)}}
+@keyframes fM{0%{transform:scale(1.02,.95) skewX(4deg)}100%{transform:scale(.97,1.08) skewX(-3deg)}}
+@keyframes fK{0%{transform:scale(1,.92)}100%{transform:scale(.95,1.06)}}
+@keyframes fG{0%,100%{opacity:.55}50%{opacity:.9}}
+
+/* ---------- 5 Wassertropfen: fällt, spritzt, Wellen ---------- */
+.tropfen .t{animation:tFall 1.7s cubic-bezier(.55,0,.9,.55) infinite}
+.tropfen .spritz{animation:tSpritz 1.7s ease-out infinite;transform-origin:32px 54px;transform-box:view-box}
+.tropfen .welle{animation:tWelle 1.7s ease-out infinite;transform-origin:32px 56px;transform-box:view-box}
+.tropfen .welle2{animation-delay:.18s}
+@keyframes tFall{0%{transform:translateY(-12px) scale(.7,.8);opacity:0}10%{opacity:1;transform:translateY(-10px) scale(.92,1)}22%{transform:translateY(-9px) scale(1)}60%{transform:translateY(17px) scale(.9,1.12);opacity:1}63%{transform:translateY(20px) scale(1.5,.25);opacity:.6}66%,100%{transform:translateY(20px) scale(.2);opacity:0}}
+@keyframes tSpritz{0%,61%{opacity:0;transform:scale(.3,.2)}67%{opacity:1;transform:scale(1,1)}88%,100%{opacity:0;transform:scale(1.25,.6) translateY(3px)}}
+@keyframes tWelle{0%,61%{opacity:0;transform:scale(.2)}66%{opacity:.9}100%{opacity:0;transform:scale(1.6)}}
+
+/* ---------- 6 Haus: Abend – Fenster gehen an, Rauch steigt ---------- */
+.haus .f1{animation:hF 6s ease-in-out infinite}.haus .f2{animation:hF 6s ease-in-out .5s infinite}.haus .f3{animation:hF 6s ease-in-out 1s infinite}
+@keyframes hF{0%,15%{opacity:0}20%,80%{opacity:1}90%,100%{opacity:0}}
+.haus .r1,.haus .r2,.haus .r3{animation:hR 3s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.haus .r2{animation-delay:1s}.haus .r3{animation-delay:2s}
+@keyframes hR{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.75}100%{opacity:0;transform:translate(6px,-18px) scale(1.6)}}
+.haus .licht{animation:hL 6s ease-in-out infinite}
+@keyframes hL{0%,15%{opacity:0}25%,80%{opacity:.85}90%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sym *{animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <radialGradient id="gSchein" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd36b" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gGlasAus" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e9edf1"/><stop offset="1" stop-color="#c9d1d8"/></radialGradient>
+  <radialGradient id="gGlasAn" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fffdf2"/><stop offset=".45" stop-color="#ffe58a"/><stop offset="1" stop-color="#ffb938"/></radialGradient>
+  <linearGradient id="gSockel" x1="0" x2="1"><stop offset="0" stop-color="#8a8f96"/><stop offset=".35" stop-color="#eef1f4"/><stop offset=".6" stop-color="#b9bec4"/><stop offset="1" stop-color="#6d7279"/></linearGradient>
+  <linearGradient id="gMessing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d77c"/><stop offset=".45" stop-color="#d9a332"/><stop offset="1" stop-color="#8a5f12"/></linearGradient>
+  <linearGradient id="gStahl" x1="0" x2="1"><stop offset="0" stop-color="#6e757d"/><stop offset=".3" stop-color="#f4f6f8"/><stop offset=".55" stop-color="#a9b0b8"/><stop offset="1" stop-color="#5d636a"/></linearGradient>
+  <linearGradient id="gGlanz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gGehaeuse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3e7eb"/><stop offset="1" stop-color="#a9b1b9"/></linearGradient>
+  <radialGradient id="gLinse" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#4a6a8a"/><stop offset=".5" stop-color="#16222e"/><stop offset="1" stop-color="#05080b"/></radialGradient>
+  <radialGradient id="gFlA" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#ffcf3a"/><stop offset=".55" stop-color="#ff7a12"/><stop offset="1" stop-color="#d9310a"/></radialGradient>
+  <radialGradient id="gFlM" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#fff6c2"/><stop offset=".6" stop-color="#ffc030"/><stop offset="1" stop-color="#ff8a10"/></radialGradient>
+  <radialGradient id="gFlK" cx="50%" cy="80%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#bfe3ff"/><stop offset="1" stop-color="#4f9bff"/></radialGradient>
+  <radialGradient id="gGlut" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a2e" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gWasser" cx="38%" cy="55%" r="70%"><stop offset="0" stop-color="#e9f6ff"/><stop offset=".35" stop-color="#7cc4ff"/><stop offset="1" stop-color="#1f6fd1"/></radialGradient>
+  <linearGradient id="gDach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8603a"/><stop offset="1" stop-color="#8e3a1f"/></linearGradient>
+  <linearGradient id="gWand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf4ea"/><stop offset="1" stop-color="#d9cbb7"/></linearGradient>
+  <radialGradient id="gFenster" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff3bf"/><stop offset="1" stop-color="#ffb43a"/></radialGradient>
+  <radialGradient id="gHausLicht" cx="50%" cy="60%" r="50%"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
+  <clipPath id="cKoerper"><rect x="16" y="30" width="32" height="27" rx="5"/></clipPath>
+
+  <symbol id="iBirne" viewBox="0 0 64 64">
+   <g class="birne">
+    <circle class="schein" cx="32" cy="26" r="31" fill="url(#gSchein)"/>
+    <path d="M32 4C21 4 13 12 13 23c0 7 4 11 7 15 2 3 3 5 3 8h18c0-3 1-5 3-8 3-4 7-8 7-15C51 12 43 4 32 4Z" fill="url(#gGlasAus)" stroke="#aab3bc" stroke-width="1"/>
+    <path class="glas-an" d="M32 4C21 4 13 12 13 23c0 7 4 11 7 15 2 3 3 5 3 8h18c0-3 1-5 3-8 3-4 7-8 7-15C51 12 43 4 32 4Z" fill="url(#gGlasAn)"/>
+    <path class="faden" d="M26 44V33l2-6 2 4 2-4 2 4 2-4 2 6v11" fill="none" stroke="#7a6a58" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M20 14c3-5 8-7 12-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+    <rect x="22" y="46" width="20" height="12" rx="2" fill="url(#gSockel)"/>
+    <path d="M22 50h20M22 54h20" stroke="#6d7279" stroke-width="1.2"/>
+    <path d="M26 58h12l-2 4h-8z" fill="#4b4f55"/>
+   </g>
+  </symbol>
+
+  <symbol id="iSchloss" viewBox="0 0 64 64">
+   <g class="schloss">
+    <path class="buegel" d="M23 34V21a9 9 0 0 1 18 0v13" fill="none" stroke="url(#gStahl)" stroke-width="5.5" stroke-linecap="round"/>
+    <g class="koerper">
+     <rect x="16" y="30" width="32" height="27" rx="5" fill="url(#gMessing)" stroke="#7a520f" stroke-width="1"/>
+     <rect x="18.5" y="32.5" width="27" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+     <g clip-path="url(#cKoerper)"><rect class="glanz" x="22" y="26" width="12" height="36" fill="url(#gGlanz)" transform="skewX(-20)"/></g>
+     <circle cx="32" cy="42" r="3.6" fill="#3b2a08"/><path d="M30.6 44h2.8l1 6h-4.8z" fill="#3b2a08"/>
+    </g>
+    <circle class="klick" cx="32" cy="40" r="22" fill="none" stroke="#d9a332" stroke-width="1.6"/>
+   </g>
+  </symbol>
+
+  <symbol id="iKamera" viewBox="0 0 64 64">
+   <g class="kamera">
+    <rect x="48" y="10" width="8" height="22" rx="2" fill="url(#gGehaeuse)" stroke="#9aa3ab" stroke-width=".8"/>
+    <rect x="43" y="17" width="7" height="6" rx="1.5" fill="#c9d0d6"/>
+    <g class="kopf">
+     <path d="M8 14h34a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H8z" fill="url(#gGehaeuse)" stroke="#9aa3ab" stroke-width=".8"/>
+     <path d="M6 12h36l-3 3H6z" fill="#cfd5db"/>
+     <ellipse cx="9" cy="22" rx="4" ry="7" fill="#2a333c"/>
+     <ellipse cx="8.4" cy="22" rx="3.2" ry="5.8" fill="url(#gLinse)"/>
+     <ellipse class="reflex" cx="7.6" cy="19.6" rx="1.1" ry="1.8" fill="#fff"/>
+     <circle class="led" cx="37" cy="26.5" r="1.5" fill="#ff3b30"/>
+     <path d="M14 17h22" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+    </g>
+   </g>
+  </symbol>
+
+  <symbol id="iFlamme" viewBox="0 0 64 64">
+   <g class="flamme">
+    <ellipse class="glut" cx="32" cy="48" rx="26" ry="18" fill="url(#gGlut)"/>
+    <path class="aussen" d="M32 3c3 9 15 15 15 31 0 13-7 24-15 24S17 47 17 34c0-8 4-13 7-17 0 6 2 9 5 10-1-9 1-17 3-24Z" fill="url(#gFlA)"/>
+    <path class="mitte" d="M32 19c2 6 9 11 9 20 0 9-4 16-9 16s-9-7-9-16c0-5 2-8 4-10 0 4 1 6 3 7 0-6 1-12 2-17Z" fill="url(#gFlM)"/>
+    <path class="kern" d="M32 36c2 4 5 7 5 12 0 4-2 7-5 7s-5-3-5-7c0-5 3-8 5-12Z" fill="url(#gFlK)"/>
+   </g>
+  </symbol>
+
+  <symbol id="iTropfen" viewBox="0 0 64 64">
+   <g class="tropfen">
+    <ellipse class="welle" cx="32" cy="56" rx="14" ry="3.2" fill="none" stroke="#4aa3ff" stroke-width="1.6"/>
+    <ellipse class="welle welle2" cx="32" cy="56" rx="9" ry="2.2" fill="none" stroke="#7cc4ff" stroke-width="1.3"/>
+    <g class="spritz" fill="#5fb2ff">
+     <circle cx="22" cy="47" r="1.8"/><circle cx="27" cy="43" r="1.4"/><circle cx="37" cy="43" r="1.4"/><circle cx="42" cy="47" r="1.8"/><circle cx="32" cy="41" r="1.2"/>
+    </g>
+    <g class="t">
+     <path d="M32 6C28 15 20 23 20 31a12 12 0 0 0 24 0c0-8-8-16-12-25Z" fill="url(#gWasser)" stroke="#1f6fd1" stroke-width=".6" stroke-opacity=".5"/>
+     <path d="M26 30c0-4 2-7 4-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+     <circle cx="27" cy="35" r="1.6" fill="#fff" opacity=".8"/>
+    </g>
+   </g>
+  </symbol>
+
+  <symbol id="iHaus" viewBox="0 0 64 64">
+   <g class="haus">
+    <ellipse class="licht" cx="32" cy="44" rx="30" ry="18" fill="url(#gHausLicht)"/>
+    <circle class="r1" cx="44" cy="10" r="3" fill="#c9ced3"/><circle class="r2" cx="44" cy="10" r="3" fill="#d8dce0"/><circle class="r3" cx="44" cy="10" r="3" fill="#c9ced3"/>
+    <rect x="41" y="12" width="6" height="12" fill="#8e3a1f"/>
+    <path d="M12 32h40v26H12z" fill="url(#gWand)" stroke="#b8a48a" stroke-width=".8"/>
+    <path d="M6 33 32 10l26 23" fill="url(#gDach)" stroke="#6e2a14" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M11 30 32 12l21 18" fill="none" stroke="#e08a5e" stroke-width="1" opacity=".6"/>
+    <rect x="17" y="38" width="9" height="8" rx="1" fill="#3a4654"/><rect class="f1" x="17" y="38" width="9" height="8" rx="1" fill="url(#gFenster)"/>
+    <rect x="38" y="38" width="9" height="8" rx="1" fill="#3a4654"/><rect class="f2" x="38" y="38" width="9" height="8" rx="1" fill="url(#gFenster)"/>
+    <path d="M21.5 38v8M17 42h9M42.5 38v8M38 42h9" stroke="#f3ead9" stroke-width="1"/>
+    <rect x="28" y="44" width="8" height="14" rx="1" fill="#7a4a2a"/><rect class="f3" x="29.5" y="46" width="5" height="4" rx=".8" fill="url(#gFenster)"/>
+    <circle cx="34" cy="52" r=".9" fill="#e7c27a"/>
+   </g>
+  </symbol>
+ </defs>
+</svg>
 
 <div class="fkopf"><a class="logo" href="../"><i></i>Objektor</a><span class="ftit">BDS-Rundgang · Für Zuhause</span><span class="fzahl"><b id="fNr">01</b> / 06</span><a class="fraus" href="../">✕ Rundgang verlassen</a></div>
 <div class="fbal"><i id="fBal"></i></div>
@@ -97,42 +245,42 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 <div class="fmitte" id="fMitte">
 
 <section class="station" data-ic="💡">
-  <div class="txt"><div class="nr">01<small> / 06</small></div><h3><span class="sym" aria-hidden="true">💡</span> Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
+  <div class="txt"><div class="nr">01<small> / 06</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#iBirne"/></svg> Licht</h3><p>Jeder Raum, jede Szene – ein Tipp am Handy.</p>
     <ul><li>Szenen für jeden Raum</li><li>Raumbild zeigt Farbe und Helligkeit</li><li>Dimmen und schalten – auch unterwegs</li></ul></div>
   <div class="bild">
     <video class="voll" data-v="licht" data-ver="20261202-symbole" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔒" hidden>
-  <div class="txt"><div class="nr">02<small> / 06</small></div><h3><span class="sym" aria-hidden="true">🔒</span> Alarmanlage</h3><p>Scharf schalten beim Weggehen – und sofort wissen, wenn etwas ist.</p>
+  <div class="txt"><div class="nr">02<small> / 06</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#iSchloss"/></svg> Alarmanlage</h3><p>Scharf schalten beim Weggehen – und sofort wissen, wenn etwas ist.</p>
     <ul><li>Unscharf, Zu Hause, Scharf</li><li>Jeder Melder als Raum</li><li>Push, bis der Alarm aus ist</li></ul></div>
   <div class="bild">
     <video class="voll" data-v="alarm" data-ver="20261202-symbole" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="📷" hidden>
-  <div class="txt"><div class="nr">03<small> / 06</small></div><h3><span class="sym" aria-hidden="true">📷</span> Kameras</h3><p>Live am Handy – Haustür, Garage und Einfahrt.</p>
+  <div class="txt"><div class="nr">03<small> / 06</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#iKamera"/></svg> Kameras</h3><p>Live am Handy – Haustür, Garage und Einfahrt.</p>
     <ul><li>Livebild mit LIVE-Marke</li><li>Vollbild ohne Wartezeit</li><li>Am Handy und im Browser</li></ul></div>
   <div class="bild">
     <video class="voll" data-v="kamera" data-ver="20261202-tablet" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🔥" hidden>
-  <div class="txt"><div class="nr">04<small> / 06</small></div><h3><span class="sym" aria-hidden="true">🔥</span> Heizung</h3><p>Die Temperatur im Blick – neben Licht, Rollos und Alarmanlage.</p>
+  <div class="txt"><div class="nr">04<small> / 06</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#iFlamme"/></svg> Heizung</h3><p>Die Temperatur im Blick – neben Licht, Rollos und Alarmanlage.</p>
     <ul><li>Temperatur auf einen Blick</li><li>über IP-Symcon eingebunden</li><li>im selben Überblick wie alles andere</li></ul></div>
   <div class="bild"><div class="seite l"><b>Symcon</b>Alles, was im Haus hängt, in einer Übersicht.</div><div class="seite r"><b>Heizung</b>Die Temperatur auf einen Blick.</div>
     <video class="ap" data-v="heizung" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="💧" hidden>
-  <div class="txt"><div class="nr">05<small> / 06</small></div><h3><span class="sym" aria-hidden="true">💧</span> Bewässerung</h3><p>Der Garten wird gegossen – auch im Urlaub.</p>
+  <div class="txt"><div class="nr">05<small> / 06</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#iTropfen"/></svg> Bewässerung</h3><p>Der Garten wird gegossen – auch im Urlaub.</p>
     <ul><li>Auto oder Hand</li><li>Restzeit je Zone</li><li>Wasser Stop mit einem Tipp</li></ul></div>
   <div class="bild"><div class="seite l"><b>Zonen</b>Antippen startet die Zone – mit Restzeit.</div><div class="seite r"><b>Wasser Stop</b>Ein Tipp – alle Zonen aus.</div>
     <video class="hd" data-v="bew" muted playsinline preload="metadata"></video></div>
 </section>
 
 <section class="station" data-ic="🏠" hidden>
-  <div class="txt"><div class="nr">06<small> / 06</small></div><h3><span class="sym" aria-hidden="true">🏠</span> Alles in einer App</h3><p>Garage, Rollos, Pool und Garten dazu – BDS passt sich an jedes Zuhause an.</p>
+  <div class="txt"><div class="nr">06<small> / 06</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#iHaus"/></svg> Alles in einer App</h3><p>Garage, Rollos, Pool und Garten dazu – BDS passt sich an jedes Zuhause an.</p>
     <ul><li>Start, Symcon, Kamera, Energie</li><li>nur was Sie haben</li><li>später jederzeit erweiterbar</li></ul></div>
   <div class="bild"><div class="seite l"><b>Zu Hause</b>Alarm, Licht, Kameras und Wetter auf einen Blick.</div><div class="seite r"><b>Energie</b>Solar, Akku und Verbrauch – in derselben App.</div>
     <video class="ap" data-v="app" muted playsinline preload="metadata"></video></div>
@@ -146,7 +294,7 @@ body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink)
 (function(){
 var D=document,S=D.querySelectorAll('#fMitte .station'),pk=D.getElementById('fPunkte'),n=S.length,i=0;
 S.forEach(function(s,k){var b=D.createElement('button');b.type='button';
-  b.innerHTML='<small>0'+(k+1)+'</small>';b.appendChild(D.createTextNode(s.querySelector('h3').textContent));
+  b.innerHTML='<small>0'+(k+1)+'</small>';var sy=s.querySelector('h3 .sym');if(sy)b.appendChild(sy.cloneNode(true));b.appendChild(D.createTextNode(s.querySelector('h3').textContent));
   b.onclick=function(){zeig(k)};pk.appendChild(b)});
 function zeig(k){if(k<0||k>=n)return;i=k;S.forEach(function(s,j){s.hidden=j!==k});D.getElementById('fMitte').scrollTop=0;
   D.getElementById('fNr').textContent='0'+(k+1);D.getElementById('fBal').style.width=((k+1)/n*100)+'%';
