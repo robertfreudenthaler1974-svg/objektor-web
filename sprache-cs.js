@@ -1,6 +1,12 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Obere Leiste (02.12.2026) */
+"Funktionen": "Funkce",
+"Fragen": "Otázky",
+"Demo anfragen": "Požádat o demo",
+"Tickets am Plan": "Tikety v plánu",
+"Was BDS löst": "Co BDS řeší",
 /* Rundgänge: Abspiel-Knopf (01.12.2026) */
 "Abspielen": "Přehrát",
 "Nochmal": "Znovu",

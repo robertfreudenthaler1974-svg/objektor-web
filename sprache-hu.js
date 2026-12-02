@@ -1,6 +1,12 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Obere Leiste (02.12.2026) */
+"Funktionen": "Funkciók",
+"Fragen": "Kérdések",
+"Demo anfragen": "Demó kérése",
+"Tickets am Plan": "Jegyek az alaprajzon",
+"Was BDS löst": "Mit old meg a BDS",
 /* Rundgänge: Abspiel-Knopf (01.12.2026) */
 "Abspielen": "Lejátszás",
 "Nochmal": "Újra",

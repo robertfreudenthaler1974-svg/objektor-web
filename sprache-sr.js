@@ -1,6 +1,12 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Obere Leiste (02.12.2026) */
+"Funktionen": "Funkcije",
+"Fragen": "Pitanja",
+"Demo anfragen": "Zatraži demo",
+"Tickets am Plan": "Tiketi na planu",
+"Was BDS löst": "Šta BDS rešava",
 /* Rundgänge: Abspiel-Knopf (01.12.2026) */
 "Abspielen": "Pusti",
 "Nochmal": "Ponovo",

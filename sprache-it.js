@@ -1,6 +1,12 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Obere Leiste (02.12.2026) */
+"Funktionen": "Funzioni",
+"Fragen": "Domande",
+"Demo anfragen": "Richiedi una demo",
+"Tickets am Plan": "Ticket sulla planimetria",
+"Was BDS löst": "Cosa risolve BDS",
 /* Rundgänge: Abspiel-Knopf (01.12.2026) */
 "Abspielen": "Riproduci",
 "Nochmal": "Di nuovo",
