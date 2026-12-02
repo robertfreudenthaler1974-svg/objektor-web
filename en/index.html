@@ -2297,31 +2297,6 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
 </div>
 </section>
 
-<!-- DARSTELLUNG -->
-<section class="trennung" id="darstellung">
-<div class="mitte darst">
-  <div>
-    <div class="kicker">APPEARANCE</div>
-    <h2>Appearance to suit each customer</h2>
-    <p style="color:var(--leise);font-size:17px;margin-bottom:12px">We adapt the look individually to each customer's wishes.</p>
-    <p style="color:var(--leise);font-size:15px">The whole app is available in several languages, individually for each user:</p>
-    <div class="sprachen"><span>🇦🇹 Deutsch</span><span>🇭🇺 Magyar</span><span>🇷🇴 Română</span><span>🇭🇷 Hrvatski</span><span>🇷🇸 Srpski</span><span>🇵🇱 Polski</span></div>
-    <p style="color:var(--leise);font-size:15px;margin-top:16px">Plus two-factor login per user: email link, authenticator or both.</p>
-  </div>
-  <div class="wahl">
-    <div class="wahl-modus"><button id="dmH">☼ Light</button><button id="dmD" class="an">☾ Dark</button></div>
-    <div class="wahl-stufen" id="stufen"></div>
-    <div class="muster" id="muster">
-      <div class="muster-kopf"><span>Daily tickets</span><small id="musterName">Dark 4 · anthracite</small></div>
-      <div class="muster-raster">
-        <div>Open<small style="color:#EF5C5C">3 new</small></div><div>In progress<small style="color:#D78A00">2</small></div><div>Done<small style="color:#2CC78F">today 14</small></div>
-      </div>
-    </div>
-    <p style="font-size:12.5px;color:var(--still);margin-top:10px">Tap to try it — values as in the app.</p>
-  </div>
-</div>
-</section>
-
 <!-- VOR ORT ODER CLOUD -->
 <section id="betrieb">
 <div class="mitte">
@@ -2480,7 +2455,7 @@ var S={
  dunkel:[['Graphit hell','#26292E','#30343A','#565D67'],['Graphit','#1F2226','#282B30','#4B5159'],['Graphit dunkel','#1B1D21','#24272B','#464B53'],['Anthrazit','#1A1C1F','#2A2D32','#4E535C'],['Schiefer','#17191C','#202326','#41454C']],
  hell:[['Weiß','#EEF1F4','#FFFFFF','#B9C3CE'],['Hellgrau','#D9DFE6','#FFFFFF','#9EABB9'],['Grau mittel','#C9D0D8','#EEF1F4','#8E9AA8'],['Grau kräftig','#B8C1CB','#E5E9ED','#7E8B99'],['Grau dunkel','#A7B1BC','#D8DDE3','#6E7B89']]
 };
-var modus='dunkel',stufe=4,box=document.getElementById('stufen'),mu=document.getElementById('muster');
+var modus='dunkel',stufe=4,box=document.getElementById('stufen'),mu=document.getElementById('muster');if(!box||!mu)return;
 function zeichne(){
   box.innerHTML='';
   S[modus].forEach(function(s,i){var b=document.createElement('button');b.innerHTML='<i style="background:'+s[1]+'"></i>'+(i+1);if(i+1===stufe)b.className='an';b.onclick=function(){stufe=i+1;zeichne()};box.appendChild(b)});
