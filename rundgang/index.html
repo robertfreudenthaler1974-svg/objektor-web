@@ -227,6 +227,15 @@ html.fu-start body{overflow:hidden}
 @keyframes nutS{0%{transform:scale(0) rotate(-60deg);opacity:0}18%,86%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.06) rotate(0)}100%{transform:scale(.9);opacity:0}}
 @keyframes nutG{0%,30%{transform:translateX(-50px)}65%,100%{transform:translateX(50px)}}
 @media (prefers-reduced-motion:reduce){.sym *{animation:none!important}}
+/* Haken nacheinander abhaken – genau wie bei Zu Hause: zuerst leerer Kreis, dann ploppt der Haken hinein – bei jedem Oeffnen der Folie (VON CLAUDE 03.12.2026) */
+.station li:after{content:"";position:absolute;left:0;top:4px;width:19px;height:19px;border-radius:50%;box-sizing:border-box;border:2px solid #b7d1c6;z-index:0}
+.station li:before{z-index:1;animation:hak .45s cubic-bezier(.3,1.7,.5,1) both}
+.station li:nth-child(1):before{animation-delay:.5s}
+.station li:nth-child(2):before{animation-delay:1.1s}
+.station li:nth-child(3):before{animation-delay:1.7s}
+.station li:nth-child(4):before{animation-delay:2.3s}
+@keyframes hak{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.station li:before{animation:none!important}}
 </style>
 </head>
 <body>

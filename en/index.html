@@ -1784,6 +1784,8 @@ nav a.nav-demo:hover{color:#fff;filter:brightness(1.1)}
 
 /* Zuhause-Handy mit den Oberflaechen aus den Zuhause-Videos (VON CLAUDE 02.12.2026) */
 #appBild .zv-tel .schirm.fv{height:612px}
+/* Handy-Bild am Handy nicht mehr in die Laenge gezogen: gleiche Breite wie am PC, passt zur festen Hoehe 612 px (VON CLAUDE 03.12.2026) */
+@media(max-width:760px){#appBild figure.telefon{width:250px;flex-basis:250px}}
 #appBild .zv-body{position:absolute;left:0;right:0;top:34px;bottom:0;padding:0 9px 70px;overflow-y:auto;scrollbar-width:none}
 #appBild .zv-body::-webkit-scrollbar{display:none}
 #appBild .zv-kopf{display:flex;align-items:center;justify-content:center;position:relative;padding:4px 0 9px}
