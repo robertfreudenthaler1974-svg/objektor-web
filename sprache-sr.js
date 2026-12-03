@@ -430,7 +430,7 @@ window.objektorSprache.sr={t:{
 "HÄUFIGE FRAGEN": "ČESTA PITANJA",
 "Was Kunden vorher wissen wollen": "Šta kupci žele da znaju unapred",
 "Kann ich meine bestehenden Anlagen anbinden?": "Mogu li da povežem postojeće sisteme?",
-"Ja, über IP-Symcon: KNX, HomeMatic und viele weitere Bussysteme. Was Symcon kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne Symcon.": "Da, preko IP-Symcon-a: KNX, HomeMatic i mnogi drugi bus sistemi. Ono što Symcon poznaje, upravljate i nadzirete u BDS-u. Kamere rade i bez Symcon-a.",
+"Ja, über BDS-Core: KNX, HomeMatic und viele weitere Bussysteme. Was BDS-Core kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne BDS-Core.": "Da, preko BDS-Core-a: KNX, HomeMatic i mnogi drugi bus sistemi. Ono što BDS-Core poznaje, upravljate i nadzirete u BDS-u. Kamere rade i bez BDS-Core-a.",
 "Brauche ich einen eigenen Server?": "Da li mi treba sopstveni server?",
 "Nicht unbedingt. Große Objekte nehmen meist den Server im eigenen Haus, Dienstleister und kleinere Objekte die Cloud in Deutschland. Bedient wird beides gleich.": "Ne obavezno. Veliki objekti obično biraju server u sopstvenoj zgradi, pružaoci usluga i manji objekti cloud u Nemačkoj. Oba se koriste isto.",
 "Müssen alle Mitarbeiter die App installieren?": "Da li svi zaposleni moraju da instaliraju aplikaciju?",

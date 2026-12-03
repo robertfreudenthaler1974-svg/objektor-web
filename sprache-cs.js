@@ -430,7 +430,7 @@ window.objektorSprache.cs={t:{
 "HÄUFIGE FRAGEN": "ČASTÉ OTÁZKY",
 "Was Kunden vorher wissen wollen": "Co chtějí zákazníci vědět předem",
 "Kann ich meine bestehenden Anlagen anbinden?": "Mohu připojit svá stávající zařízení?",
-"Ja, über IP-Symcon: KNX, HomeMatic und viele weitere Bussysteme. Was Symcon kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne Symcon.": "Ano, přes IP-Symcon: KNX, HomeMatic a mnoho dalších sběrnicových systémů. Co Symcon zná, ovládáte a sledujete v BDS. Kamery fungují i bez Symconu.",
+"Ja, über BDS-Core: KNX, HomeMatic und viele weitere Bussysteme. Was BDS-Core kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne BDS-Core.": "Ano, přes BDS-Core: KNX, HomeMatic a mnoho dalších sběrnicových systémů. Co BDS-Core zná, ovládáte a sledujete v BDS. Kamery fungují i bez BDS-Core.",
 "Brauche ich einen eigenen Server?": "Potřebuji vlastní server?",
 "Nicht unbedingt. Große Objekte nehmen meist den Server im eigenen Haus, Dienstleister und kleinere Objekte die Cloud in Deutschland. Bedient wird beides gleich.": "Ne nutně. Velké objekty obvykle volí server ve vlastní budově, poskytovatelé služeb a menší objekty cloud v Německu. Ovládá se obojí stejně.",
 "Müssen alle Mitarbeiter die App installieren?": "Musí si aplikaci nainstalovat všichni zaměstnanci?",
