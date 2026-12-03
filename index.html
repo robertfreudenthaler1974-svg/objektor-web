@@ -1368,6 +1368,106 @@ footer a{color:var(--leise);text-decoration:none;margin-left:20px}
 @media(max-width:900px){.si-raster{grid-template-columns:1fr 1fr}.si-reihe{grid-template-columns:1fr}.si-pfeil{flex-direction:row;justify-content:center;gap:6px;margin:2px 0}.si-pfeil svg{width:28px;transform:rotate(90deg)}}
 @media(max-width:620px){.si-raster,.si-takt{grid-template-columns:1fr}}
 
+/* Sicherheit ausführlich mit Bildern (VON CLAUDE 03.12.2026) */
+:root{--marke-zart:rgba(15,87,87,.08)}
+html[data-modus="dunkel"]{--marke-zart:rgba(47,158,134,.12)}
+#sicherheit .sx-bild{background:var(--karte);border:1px solid var(--rand);border-radius:18px;padding:22px 22px 18px;box-shadow:var(--schatten)}
+#sicherheit .sx-bild svg{width:100%;height:auto;display:block}
+#sicherheit .sx-bild .sx-unter{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px;text-align:center;font-size:13.5px;color:var(--leise)}
+#sicherheit .sx-unter b{display:block;color:var(--text);font-size:15px}
+#sicherheit .sx-fuss{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rand2);display:flex;gap:10px;align-items:center;justify-content:center;font-size:14.5px;color:var(--leise)}
+#sicherheit .sx-fuss i{font-style:normal;color:var(--gruen);font-weight:700}
+
+/* Sprungleiste */
+#sicherheit .sx-sprung{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px}
+#sicherheit .sx-sprung a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;border:1px solid var(--rand2);background:var(--karte);border-radius:999px;padding:8px 14px;color:var(--text)}
+#sicherheit .sx-sprung a:hover{border-color:var(--marke);color:var(--marke)}
+#sicherheit .sx-sprung a span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--marke);color:#fff;font-size:11px}
+
+/* Detailzeilen */
+#sicherheit .sx-zeile{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:46px 0;border-bottom:1px solid var(--rand)}
+#sicherheit .sx-zeile:nth-of-type(even) .sx-pic{order:2}
+#sicherheit .sx-pic{background:var(--karte);border:1px solid var(--rand);border-radius:18px;padding:18px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+#sicherheit .sx-pic svg{width:100%;height:100%}
+#sicherheit .sx-nr{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:2px;color:var(--marke);margin-bottom:8px}
+#sicherheit .sx-text h3{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+#sicherheit .sx-text>p{color:var(--leise);font-size:16px;margin-bottom:16px}
+#sicherheit .sx-haken{list-style:none;display:grid;gap:9px}
+#sicherheit .sx-haken li{display:flex;gap:10px;font-size:15px}
+#sicherheit .sx-haken li::before{content:"";flex:0 0 20px;height:20px;margin-top:2px;border-radius:50%;background:var(--marke-zart) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%232F9E86' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+#sicherheit .sx-merk{margin-top:16px;font-size:14px;color:var(--leise);border-left:3px solid var(--marke);padding:4px 0 4px 12px}
+
+/* Sicherheitsbank */
+#sicherheit .sx-wache{margin-top:56px;background:var(--karte);border:1px solid var(--rand);border-top:5px solid var(--marke);border-radius:18px;padding:30px}
+#sicherheit .sx-wache-raster{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+#sicherheit .sx-wache small{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;letter-spacing:2px;color:var(--marke);margin-bottom:6px}
+#sicherheit .sx-wache h3{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+#sicherheit .sx-wache p{color:var(--leise)}
+#sicherheit .sx-woche{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:22px 0 8px}
+#sicherheit .sx-tag{border:1px solid var(--rand);border-radius:12px;background:var(--bg);text-align:center;padding:10px 4px 12px;font-size:12.5px;color:var(--leise)}
+#sicherheit .sx-tag b{display:block;font-size:14px;color:var(--text)}
+#sicherheit .sx-tag .pkt{width:14px;height:14px;border-radius:50%;background:var(--marke-hell);margin:8px auto 0;box-shadow:0 0 0 0 rgba(47,158,134,.5);animation:sxPuls 2.4s infinite}
+#sicherheit .sx-tag.so{border:2px solid var(--marke);background:var(--karte)}
+#sicherheit .sx-tag.so b{color:var(--marke)}
+#sicherheit .sx-tag.so .pkt{width:26px;height:26px;margin-top:2px;background:var(--marke)}
+@keyframes sxPuls{0%{box-shadow:0 0 0 0 rgba(47,158,134,.5)}70%{box-shadow:0 0 0 10px rgba(47,158,134,0)}100%{box-shadow:0 0 0 0 rgba(47,158,134,0)}}
+#sicherheit .sx-legende{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--leise)}
+#sicherheit .sx-pruef{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+#sicherheit .sx-pruef div{border:1px solid var(--rand);border-radius:12px;padding:14px;background:var(--bg);font-size:14px;color:var(--leise)}
+#sicherheit .sx-pruef b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+#sicherheit .sx-ablauf{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;position:relative}
+#sicherheit .sx-ablauf::before{content:"";position:absolute;left:12%;right:12%;top:21px;height:2px;background:linear-gradient(90deg,var(--rot),var(--gelb),var(--marke-hell),var(--gruen))}
+#sicherheit .sx-schritt{text-align:center;position:relative;padding:0 8px}
+#sicherheit .sx-schritt i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin:0 auto 10px;font-style:normal;font-weight:700;color:#fff;font-size:18px;border:4px solid var(--karte)}
+#sicherheit .sx-schritt b{display:block;font-size:15px}
+#sicherheit .sx-schritt span{font-size:13.5px;color:var(--leise)}
+#sicherheit .sx-beleg{margin-top:20px;font-size:14.5px;font-style:italic;color:var(--leise);text-align:center}
+
+
+/* SVG-Farben */
+#sicherheit .s-l{stroke:var(--rand2);fill:none;stroke-width:2}
+#sicherheit .s-m{stroke:var(--marke);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sicherheit .s-mh{stroke:var(--marke-hell);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sicherheit .f-k{fill:var(--karte)}
+#sicherheit .f-b{fill:var(--bg)}
+#sicherheit .f-b2{fill:var(--bg2)}
+#sicherheit .f-m{fill:var(--marke)}
+#sicherheit .f-mh{fill:var(--marke-hell)}
+#sicherheit .f-mz{fill:var(--marke-zart)}
+#sicherheit .f-t{fill:var(--text)}
+#sicherheit .f-le{fill:var(--leise)}
+#sicherheit .f-r{fill:var(--rot)}
+#sicherheit .f-g{fill:var(--gruen)}
+#sicherheit .s-r{stroke:var(--rot);fill:none;stroke-width:2.6;stroke-linecap:round}
+#sicherheit .s-g{stroke:var(--gruen);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#sicherheit .s-t{stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sicherheit .s-le{stroke:var(--still);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sicherheit .s-h{stroke:var(--heim);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#sicherheit .f-h{fill:var(--heim)}
+#sicherheit .txt{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--text)}
+#sicherheit .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:1.6px;fill:var(--still)}
+#sicherheit .strich{stroke-dasharray:6 8;animation:sxFluss 1.2s linear infinite}
+@keyframes sxFluss{to{stroke-dashoffset:-28}}
+#sicherheit .blink{animation:sxBlink 1.6s ease-in-out infinite}
+@keyframes sxBlink{50%{opacity:.25}}
+#sicherheit .sx-radar{transform-origin:150px 150px;animation:sxDreh 4s linear infinite}
+@keyframes sxDreh{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#sicherheit .strich,#sicherheit .blink,#sicherheit .sx-radar,#sicherheit .sx-tag .pkt{animation:none}}
+
+
+@media(max-width:900px){
+  #sicherheit .sx-zeile{grid-template-columns:1fr;gap:20px}
+  #sicherheit .sx-zeile:nth-of-type(even) .sx-pic{order:0}
+  #sicherheit .sx-wache-raster,#sicherheit .sx-pruef{grid-template-columns:1fr}
+  #sicherheit .sx-bild .sx-unter{grid-template-columns:1fr}
+  #sicherheit .sx-bild>svg{min-width:720px}
+  #sicherheit .sx-bild{overflow-x:auto}
+  #sicherheit .sx-ablauf{grid-template-columns:1fr 1fr;row-gap:20px}
+  #sicherheit .sx-ablauf::before{display:none}
+}
+@media(max-width:560px){.sx-woche{gap:4px}.sx-tag{font-size:10px;padding:8px 2px}}
+
+
 /* Zum Inhalt springen (08.11.2026) */
 .zum-inhalt{position:absolute;left:-9999px;top:8px;z-index:10000;background:#0F5757;color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
 .zum-inhalt:focus{left:16px}
@@ -2538,44 +2638,405 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
 </div>
 </section>
 
-<!-- SICHERHEIT (08.11.2026) -->
+<!-- SICHERHEIT ausführlich mit Bildern (VON CLAUDE 03.12.2026) -->
 <section id="sicherheit">
 <div class="mitte">
   <div class="kopfzeile">
     <div class="kicker">SICHERHEIT</div>
     <h2>Ihre Daten bleiben bei Ihnen.</h2>
-    <p>Bei der Vor-Ort-Anlage liegen Tickets, Pläne, Fotos und Benutzerkonten nur auf dem BDS-Rechner in Ihrem Haus. Der Zugriff von unterwegs ist durchgehend verschlüsselt und wird erst bei Ihnen geöffnet.</p>
+    <p>Bei der Vor-Ort-Anlage liegen Tickets, Pläne, Fotos und Benutzerkonten nur auf dem BDS-Rechner in Ihrem Haus. Der Zugriff von unterwegs ist durchgehend verschlüsselt und wird erst bei Ihnen geöffnet. So funktioniert das, Schritt für Schritt.</p>
   </div>
-  <div class="si-weg">
-    <div class="si-reihe">
-      <div class="si-station"><small>UNTERWEGS</small><b>App oder Browser</b><span>Anmeldung mit zweitem Faktor</span></div>
-      <div class="si-pfeil"><svg viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h56M52 3l6 5-6 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>verschlüsselt</span></div>
-      <div class="si-station"><small>RECHENZENTRUM DE</small><b>Nur Durchgang</b><span>reicht weiter, kann nicht mitlesen</span></div>
-      <div class="si-pfeil"><svg viewBox="0 0 64 16" aria-hidden="true"><path d="M2 8h56M52 3l6 5-6 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>zweifach verschlüsselt</span></div>
-      <div class="si-station haus"><small>IHR HAUS</small><b>BDS-Rechner</b><span>erst hier wird entschlüsselt</span></div>
+
+  <!-- BILD 1: Der Weg Ihrer Daten (animiert) -->
+  <div class="sx-bild">
+    <svg viewBox="0 0 1100 300" role="img" aria-label="Weg der Daten: vom Handy verschlüsselt durch das Rechenzentrum in Deutschland bis zum BDS-Rechner in Ihrem Haus">
+      <!-- Linien -->
+      <path id="sxWeg1" d="M200 150 H440" class="s-m strich"/>
+      <path d="M640 140 H850" class="s-m strich"/>
+      <path d="M640 160 H850" class="s-mh strich"/>
+      <path id="sxWeg2" d="M640 150 H850" stroke="none" fill="none"/>
+      <text x="320" y="132" text-anchor="middle" class="txt" font-size="14" font-weight="700" fill="var(--marke)">verschlüsselt</text>
+      <text x="745" y="125" text-anchor="middle" class="txt" font-size="14" font-weight="700" fill="var(--marke)">zweifach verschlüsselt</text>
+
+      <!-- Pakete mit Schloss -->
+      <g><rect x="-13" y="-11" width="26" height="22" rx="5" class="f-m"/><path d="M-5 -2v-3a5 5 0 0 1 10 0v3" stroke="#fff" stroke-width="2" fill="none"/><rect x="-6" y="-2" width="12" height="8" rx="1.5" fill="#fff"/>
+        <animateMotion dur="3.2s" repeatCount="indefinite" path="M200 150 H440"/></g>
+      <g><rect x="-15" y="-13" width="30" height="26" rx="6" class="f-mh"/><rect x="-11" y="-9" width="22" height="18" rx="4" class="f-m"/><rect x="-5" y="-1" width="10" height="7" rx="1.5" fill="#fff"/><path d="M-3.5 -1v-2.5a3.5 3.5 0 0 1 7 0V-1" stroke="#fff" stroke-width="1.8" fill="none"/>
+        <animateMotion dur="3.2s" repeatCount="indefinite" path="M640 150 H850"/></g>
+
+      <!-- Handy -->
+      <g transform="translate(95 55)">
+        <rect x="0" y="0" width="96" height="176" rx="16" class="f-k" stroke="var(--text)" stroke-width="2.4"/>
+        <rect x="8" y="16" width="80" height="140" rx="6" class="f-b"/>
+        <rect x="36" y="6" width="24" height="4" rx="2" class="f-le"/>
+        <text x="48" y="48" text-anchor="middle" class="mono" font-size="9">ANMELDUNG</text>
+        <g transform="translate(16 62)">
+          <rect width="14" height="20" rx="3" class="f-k" stroke="var(--rand2)"/><rect x="16" width="14" height="20" rx="3" class="f-k" stroke="var(--rand2)"/><rect x="32" width="14" height="20" rx="3" class="f-k" stroke="var(--rand2)"/><rect x="48" width="14" height="20" rx="3" class="f-k" stroke="var(--rand2)"/>
+          <text x="7" y="15" text-anchor="middle" class="txt" font-size="12" font-weight="700">4</text><text x="23" y="15" text-anchor="middle" class="txt" font-size="12" font-weight="700">8</text><text x="39" y="15" text-anchor="middle" class="txt" font-size="12" font-weight="700">2</text><text x="55" y="15" text-anchor="middle" class="txt" font-size="12" font-weight="700">9</text>
+        </g>
+        <rect x="16" y="98" width="64" height="22" rx="6" class="f-m"/><text x="48" y="113" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" font-family="Segoe UI,Arial">Anmelden</text>
+        <path d="M38 136l7 7 13-13" class="s-g"/>
+      </g>
+
+      <!-- Rechenzentrum -->
+      <g transform="translate(450 60)">
+        <rect x="0" y="0" width="180" height="170" rx="16" class="f-b" stroke="var(--rand2)" stroke-width="2"/>
+        <text x="90" y="26" text-anchor="middle" class="mono" font-size="11">RECHENZENTRUM DE</text>
+        <g transform="translate(40 40)">
+          <rect width="100" height="24" rx="5" class="f-k" stroke="var(--rand2)"/><circle cx="14" cy="12" r="3.5" class="f-mh blink"/><rect x="26" y="9" width="58" height="6" rx="3" class="f-b2"/>
+          <rect y="30" width="100" height="24" rx="5" class="f-k" stroke="var(--rand2)"/><circle cx="14" cy="42" r="3.5" class="f-mh blink" style="animation-delay:.5s"/><rect x="26" y="39" width="58" height="6" rx="3" class="f-b2"/>
+          <rect y="60" width="100" height="24" rx="5" class="f-k" stroke="var(--rand2)"/><circle cx="14" cy="72" r="3.5" class="f-mh blink" style="animation-delay:1s"/><rect x="26" y="69" width="58" height="6" rx="3" class="f-b2"/>
+        </g>
+        <!-- Auge durchgestrichen -->
+        <g transform="translate(74 132)"><path d="M0 12c6-9 26-9 32 0-6 9-26 9-32 0z" class="s-le"/><circle cx="16" cy="12" r="4" class="f-le"/><path d="M2 24L30 0" class="s-r"/></g>
+      </g>
+
+      <!-- Haus -->
+      <g transform="translate(860 30)">
+        <path d="M10 110 L105 30 L200 110" class="s-t" stroke-width="3"/>
+        <rect x="26" y="104" width="158" height="140" rx="6" class="f-k" stroke="var(--marke)" stroke-width="3"/>
+        <!-- Firewall-Wand links -->
+        <g transform="translate(-6 128)">
+          <rect width="14" height="96" rx="3" class="f-h" opacity=".9"/>
+          <path d="M0 24h14M0 48h14M0 72h14" stroke="var(--karte)" stroke-width="2"/>
+        </g>
+        <!-- Server -->
+        <g transform="translate(70 128)">
+          <rect width="70" height="94" rx="7" class="f-mz" stroke="var(--marke)" stroke-width="2"/>
+          <rect x="10" y="12" width="50" height="16" rx="3" class="f-k"/><circle cx="18" cy="20" r="3" class="f-g blink"/>
+          <rect x="10" y="34" width="50" height="16" rx="3" class="f-k"/><circle cx="18" cy="42" r="3" class="f-g blink" style="animation-delay:.7s"/>
+          <rect x="22" y="60" width="26" height="22" rx="4" class="f-m"/><path d="M28 60v-5a7 7 0 0 1 14 0v5" stroke="var(--marke)" stroke-width="2.4" fill="none"/>
+          <path d="M30 70l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </g>
+        <text x="105" y="270" text-anchor="middle" class="mono" font-size="11" fill="var(--marke)">IHR HAUS</text>
+      </g>
+      <!-- Verbindungsaufbau von innen -->
+      <path d="M846 214 C 800 250, 700 250, 650 214" class="s-h" stroke-dasharray="4 6"/>
+      <path d="M658 208l-9 6 10 4" class="s-h"/>
+      <text x="745" y="275" text-anchor="middle" class="txt" font-size="12.5" fill="var(--heim)" font-weight="600">Ihre Anlage wählt sich selbst nach außen</text>
+    </svg>
+    <div class="sx-unter">
+      <div><b>Unterwegs</b>App oder Browser, Anmeldung mit zweitem Faktor</div>
+      <div><b>Rechenzentrum Deutschland</b>reicht nur weiter, kann nicht mitlesen</div>
+      <div><b>BDS-Rechner in Ihrem Haus</b>erst hier wird entschlüsselt</div>
     </div>
-    <p class="si-fuss">Ihre Anlage baut die Verbindung selbst nach außen auf. In Ihrer Firewall muss kein Port geöffnet werden.</p>
+    <div class="sx-fuss"><i>✓</i> Ihre Anlage baut die Verbindung selbst nach außen auf. In Ihrer Firewall muss kein Port geöffnet werden.</div>
   </div>
-  <div class="si-raster">
-    <div class="si-karte"><div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div><h3>Daten nur im Haus</h3><p>Auch die Sicherungen bleiben bei Ihnen. Im Rechenzentrum liegen keine Inhalte Ihrer Anlage.</p></div>
-    <div class="si-karte"><div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Verschlüsselt bis zu Ihnen</h3><p>Eigenes Zertifikat für Ihre Anlage, darunter ein eigener verschlüsselter Tunnel. Ihre Anlage erreicht bei SSL Labs die Bestnote A+.</p></div>
-    <div class="si-karte"><div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Zweiter Faktor für jedes Konto</h3><p>Anmeldung mit Code aus der Authenticator-App oder Link per E-Mail. Nach mehreren Fehlversuchen wird gesperrt.</p></div>
-    <div class="si-karte"><div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l2-6 4 12 2-6h4"/></svg></div><h3>Gebäudetechnik abgeschottet</h3><p>Die Schnittstellen zu IP-Symcon sind von außen gesperrt. Schalten geht nur nach Anmeldung und mit dem passenden Recht.</p></div>
-    <div class="si-karte"><div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>Nur unterschriebene Updates</h3><p>Ihre Anlage nimmt nur digital unterschriebene Programmstände an, keine älteren, und spielt sie erst auf Knopfdruck ein.</p></div>
-    <div class="si-karte"><div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 14 0"/><path d="M12 12v8"/><circle cx="12" cy="12" r="1.5"/></svg></div><h3>Läuft auch ohne Internet</h3><p>Fällt die Leitung aus, arbeitet BDS im Haus weiter. Es fehlt nur der Zugriff von unterwegs.</p></div>
+
+  <div class="sx-sprung">
+    <a href="#sx-1"><span>1</span>Daten im Haus</a>
+    <a href="#sx-2"><span>2</span>Verschlüsselung</a>
+    <a href="#sx-3"><span>3</span>Zweiter Faktor</a>
+    <a href="#sx-4"><span>4</span>Gebäudetechnik</a>
+    <a href="#sx-5"><span>5</span>Updates</a>
+    <a href="#sx-6"><span>6</span>Ohne Internet</a>
+    <a href="#sx-7"><span>7</span>Sicherheitsbank</a>
   </div>
-  <div class="si-wache">
-    <div class="si-wache-kopf">
-      <div class="si-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 11l1.8 1.8 3.4-3.4"/></svg></div>
-      <div><small>BDS-SICHERHEITSBANK</small><h3>Wir suchen selbst nach Schwachstellen, jeden Tag.</h3></div>
+
+  <!-- 1 Daten im Haus -->
+  <div class="sx-zeile" id="sx-1">
+    <div class="sx-pic">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <!-- Haus -->
+        <path d="M30 130 L140 50 L250 130" class="s-t" stroke-width="3"/>
+        <rect x="48" y="124" width="184" height="156" rx="8" class="f-k" stroke="var(--marke)" stroke-width="3"/>
+        <!-- Ordner im Haus -->
+        <g transform="translate(66 140)">
+          <g><path d="M0 8h18l6 6h30v34H0z" class="f-mz" stroke="var(--marke)" stroke-width="2"/><text x="27" y="40" text-anchor="middle" class="txt" font-size="10">Tickets</text></g>
+          <g transform="translate(90 0)"><path d="M0 8h18l6 6h30v34H0z" class="f-mz" stroke="var(--marke)" stroke-width="2"/><text x="27" y="40" text-anchor="middle" class="txt" font-size="10">Pläne</text></g>
+          <g transform="translate(0 54)"><path d="M0 8h18l6 6h30v34H0z" class="f-mz" stroke="var(--marke)" stroke-width="2"/><text x="27" y="40" text-anchor="middle" class="txt" font-size="10">Fotos</text></g>
+          <g transform="translate(90 54)"><path d="M0 8h18l6 6h30v34H0z" class="f-mz" stroke="var(--marke)" stroke-width="2"/><text x="27" y="40" text-anchor="middle" class="txt" font-size="10">Konten</text></g>
+        </g>
+        <!-- Sicherung -->
+        <g transform="translate(110 240)"><rect width="60" height="26" rx="6" class="f-m"/><text x="30" y="17" text-anchor="middle" font-size="10" fill="#fff" font-family="Segoe UI,Arial" font-weight="700">Sicherung</text></g>
+        <!-- Wolke leer -->
+        <g transform="translate(270 70)">
+          <path d="M20 70a26 26 0 0 1 4-51 34 34 0 0 1 64 6 22 22 0 0 1 8 45z" class="f-b" stroke="var(--rand2)" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <text x="56" y="52" text-anchor="middle" class="txt" font-size="13" font-weight="700" fill="var(--leise)">leer</text>
+          <text x="56" y="100" text-anchor="middle" class="mono" font-size="9">RECHENZENTRUM</text>
+        </g>
+        <path d="M250 200 C280 200 300 190 318 176" class="s-le" stroke-dasharray="4 6"/>
+        <g transform="translate(296 196)"><circle r="16" class="f-k" stroke="var(--rot)" stroke-width="2.4"/><path d="M-6 -6l12 12M6 -6l-12 12" class="s-r"/></g>
+      </svg>
     </div>
-    <p>Unsere Sicherheitsbank prüft das System automatisch von außen, so wie ein Angreifer es sehen würde. Jeder Lauf wird protokolliert. Was sie findet, wird innerhalb fester Fristen behoben.</p>
-    <div class="si-takt">
-      <div><b>Täglich</b><span>Suche nach Schwachstellen: offene Zugänge, Zertifikate und Verschlüsselung, bekannte Lücken in den verwendeten Programmbibliotheken</span></div>
-      <div class="gross"><b>Jeden Sonntag</b><span>Großer Scan des gesamten Systems</span></div>
+    <div class="sx-text">
+      <div class="sx-nr">SCHUTZ 1 · DATEN</div>
+      <h3>Alles bleibt in Ihrem Haus.</h3>
+      <p>Bei der Vor-Ort-Anlage liegt alles auf dem BDS-Rechner in Ihrem Gebäude. Auch die Sicherungen bleiben bei Ihnen.</p>
+      <ul class="sx-haken">
+        <li>Tickets, Pläne, Fotos und Benutzerkonten nur auf Ihrem BDS-Rechner</li>
+        <li>Sicherungen bleiben ebenfalls im Haus</li>
+        <li>Im Rechenzentrum liegen keine Inhalte Ihrer Anlage</li>
+      </ul>
     </div>
-    <p class="si-beleg">Ein Beispiel aus der Praxis: Die Sicherheitsbank hat eine öffentlich bekannte Lücke in einer Programmbibliothek gefunden. Wir haben sie behoben, bevor sie zum Problem werden konnte.</p>
   </div>
+
+  <!-- 2 Verschlüsselung -->
+  <div class="sx-zeile" id="sx-2">
+    <div class="sx-pic">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <!-- äußerer Tunnel -->
+        <rect x="30" y="96" width="340" height="108" rx="54" class="f-mz" stroke="var(--marke-hell)" stroke-width="3"/>
+        <text x="34" y="90" class="mono" font-size="9" fill="var(--marke-hell)">EIGENES ZERTIFIKAT IHRER ANLAGE</text>
+        <!-- innerer Tunnel -->
+        <rect x="62" y="124" width="276" height="52" rx="26" class="f-k" stroke="var(--marke)" stroke-width="3"/>
+        <text x="200" y="222" text-anchor="middle" class="mono" font-size="10" fill="var(--marke)">DARUNTER: EIGENER VERSCHLÜSSELTER TUNNEL</text>
+        <path d="M90 150 H310" class="s-m strich"/>
+        <g><rect x="-12" y="-10" width="24" height="20" rx="4" class="f-m"/><rect x="-5" y="-2" width="10" height="7" rx="1.5" fill="#fff"/><path d="M-3.5 -2v-2.5a3.5 3.5 0 0 1 7 0V-2" stroke="#fff" stroke-width="1.8" fill="none"/>
+          <animateMotion dur="2.8s" repeatCount="indefinite" path="M90 150 H310"/></g>
+        <!-- A+ Plakette -->
+        <g transform="translate(330 34)">
+          <circle r="30" class="f-g"/><circle r="25" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          <text y="10" text-anchor="middle" font-size="28" font-weight="800" fill="#fff" font-family="Segoe UI,Arial">A+</text>
+        </g>
+        <text x="330" y="76" text-anchor="middle" class="mono" font-size="8.5">SSL LABS</text>
+        <!-- Lauscher -->
+        <text x="200" y="262" text-anchor="middle" class="txt" font-size="11.5" fill="var(--leise)">Wer mitliest, sieht nur Zeichensalat: #8f$Q…</text>
+      </svg>
+    </div>
+    <div class="sx-text">
+      <div class="sx-nr">SCHUTZ 2 · VERSCHLÜSSELUNG</div>
+      <h3>Verschlüsselt bis zu Ihnen, sogar doppelt.</h3>
+      <p>Ihre Anlage hat ein eigenes Zertifikat. Darunter läuft zusätzlich ein eigener verschlüsselter Tunnel. Geöffnet wird erst auf dem BDS-Rechner in Ihrem Haus.</p>
+      <ul class="sx-haken">
+        <li>Eigenes Zertifikat für jede Anlage</li>
+        <li>Zweite Schicht: eigener verschlüsselter Tunnel</li>
+        <li>Bestnote A+ bei SSL Labs</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3 Zweiter Faktor -->
+  <div class="sx-zeile" id="sx-3">
+    <div class="sx-pic">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <!-- Handy mit Code -->
+        <g transform="translate(40 30)">
+          <rect width="130" height="240" rx="20" class="f-k" stroke="var(--text)" stroke-width="2.6"/>
+          <rect x="10" y="22" width="110" height="196" rx="8" class="f-b"/>
+          <rect x="52" y="9" width="26" height="5" rx="2.5" class="f-le"/>
+          <text x="65" y="56" text-anchor="middle" class="mono" font-size="9">AUTHENTICATOR</text>
+          <text x="65" y="74" text-anchor="middle" class="txt" font-size="11" fill="var(--leise)">BDS · Ihre Anlage</text>
+          <text x="65" y="118" text-anchor="middle" class="txt" font-size="28" font-weight="800" letter-spacing="2" fill="var(--marke)">482 913</text>
+          <circle cx="65" cy="160" r="16" class="f-k" stroke="var(--rand2)" stroke-width="4"/>
+          <circle cx="65" cy="160" r="16" fill="none" stroke="var(--marke-hell)" stroke-width="4" stroke-dasharray="100" stroke-dashoffset="0" transform="rotate(-90 65 160)">
+            <animate attributeName="stroke-dashoffset" from="0" to="100" dur="30s" repeatCount="indefinite"/></circle>
+          <text x="65" y="198" text-anchor="middle" class="txt" font-size="10" fill="var(--leise)">neuer Code alle 30 s</text>
+        </g>
+        <!-- oder E-Mail -->
+        <text x="236" y="70" text-anchor="end" class="txt" font-size="12" font-weight="700" fill="var(--leise)">oder</text>
+        <g transform="translate(244 42)"><rect width="110" height="70" rx="8" class="f-k" stroke="var(--marke)" stroke-width="2.2"/><path d="M4 6l51 34 51-34" class="s-m"/><text x="55" y="88" text-anchor="middle" class="txt" font-size="11" fill="var(--leise)">Link per E-Mail</text></g>
+        <!-- Fehlversuche -->
+        <g transform="translate(214 170)">
+          <text x="0" y="0" class="mono" font-size="9" style="letter-spacing:.6px">FEHLVERSUCHE</text>
+          <g transform="translate(14 26)"><circle r="12" class="f-k" stroke="var(--rot)" stroke-width="2.2"/><path d="M-4.5 -4.5l9 9M4.5 -4.5l-9 9" class="s-r"/></g>
+          <g transform="translate(46 26)"><circle r="12" class="f-k" stroke="var(--rot)" stroke-width="2.2"/><path d="M-4.5 -4.5l9 9M4.5 -4.5l-9 9" class="s-r"/></g>
+          <g transform="translate(78 26)"><circle r="12" class="f-k" stroke="var(--rot)" stroke-width="2.2"/><path d="M-4.5 -4.5l9 9M4.5 -4.5l-9 9" class="s-r"/></g>
+          <path d="M98 26h18" class="s-le"/><path d="M112 21l6 5-6 5" class="s-le"/>
+          <g transform="translate(132 8)"><rect width="34" height="30" rx="5" class="f-r"/><path d="M8 0v-7a9 9 0 0 1 18 0v7" stroke="var(--rot)" stroke-width="3" fill="none"/></g>
+          <text x="149" y="62" text-anchor="middle" class="txt" font-size="12" font-weight="700" fill="var(--rot)">gesperrt</text>
+        </g>
+      </svg>
+    </div>
+    <div class="sx-text">
+      <div class="sx-nr">SCHUTZ 3 · ANMELDUNG</div>
+      <h3>Ein Passwort allein reicht nicht.</h3>
+      <p>Jedes Konto meldet sich mit einem zweiten Faktor an. Wer nur das Passwort kennt, kommt nicht hinein.</p>
+      <ul class="sx-haken">
+        <li>Code aus der Authenticator-App</li>
+        <li>oder Anmelde-Link per E-Mail</li>
+        <li>Nach mehreren Fehlversuchen wird gesperrt</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4 Gebäudetechnik -->
+  <div class="sx-zeile" id="sx-4">
+    <div class="sx-pic">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <!-- Angriff von außen -->
+        <text x="46" y="40" class="mono" font-size="10">VON AUSSEN</text>
+        <path d="M20 90 H110" class="s-r" stroke-dasharray="6 6"/><path d="M100 82l12 8-12 8" class="s-r"/>
+        <g transform="translate(128 90)"><circle r="15" class="f-k" stroke="var(--rot)" stroke-width="2.4"/><path d="M-10 10L10 -10" class="s-r"/></g>
+        <!-- Wand -->
+        <rect x="150" y="30" width="18" height="240" rx="4" class="f-h"/>
+        <path d="M150 70h18M150 110h18M150 150h18M150 190h18M150 230h18" stroke="var(--karte)" stroke-width="2"/>
+        <!-- erlaubter Weg -->
+        <g transform="translate(20 176)"><rect width="84" height="62" rx="10" class="f-k" stroke="var(--marke)" stroke-width="2.2"/>
+          <circle cx="24" cy="24" r="9" class="s-m"/><path d="M11 52c2-10 24-10 26 0" class="s-m"/>
+          <path d="M50 22h20M50 34h14" class="s-le"/><path d="M50 46l4 4 8-8" class="s-g"/></g>
+        <text x="62" y="262" text-anchor="middle" class="txt" font-size="10.5" fill="var(--leise)">angemeldet + Recht</text>
+        <path d="M108 206 H150" class="s-m strich"/>
+        <path d="M168 206 H200" class="s-m strich"/>
+        <!-- BDS -->
+        <g transform="translate(200 180)"><rect width="66" height="52" rx="10" class="f-m"/><text x="33" y="32" text-anchor="middle" font-size="15" fill="#fff" font-weight="800" font-family="Segoe UI,Arial">BDS</text></g>
+        <path d="M266 206 H286" class="s-m"/>
+        <!-- Symcon -->
+        <g transform="translate(286 150)"><rect width="96" height="112" rx="10" class="f-b" stroke="var(--rand2)" stroke-width="2"/>
+          <text x="48" y="20" text-anchor="middle" class="mono" font-size="8.5">IP-SYMCON</text>
+          <!-- Licht -->
+          <g transform="translate(16 32)"><circle cx="10" cy="10" r="8" class="s-h"/><path d="M6 22h8" class="s-h"/></g>
+          <!-- Heizung -->
+          <g transform="translate(56 32)"><path d="M2 4v18M9 4v18M16 4v18M2 22h14" class="s-h"/></g>
+          <!-- Rollo -->
+          <g transform="translate(16 68)"><rect width="22" height="24" rx="2" class="s-h"/><path d="M0 8h22M0 14h22" class="s-h"/></g>
+          <!-- Schloss -->
+          <g transform="translate(58 70)"><rect width="18" height="16" rx="3" class="f-h"/><path d="M4 0v-4a5 5 0 0 1 10 0v4" class="s-h"/></g>
+        </g>
+        <text x="270" y="50" class="txt" font-size="13" font-weight="700" fill="var(--rot)">Schnittstellen von</text>
+        <text x="270" y="68" class="txt" font-size="13" font-weight="700" fill="var(--rot)">außen gesperrt</text>
+      </svg>
+    </div>
+    <div class="sx-text">
+      <div class="sx-nr">SCHUTZ 4 · GEBÄUDETECHNIK</div>
+      <h3>Ihre Gebäudetechnik ist abgeschottet.</h3>
+      <p>Die Schnittstellen zu IP-Symcon sind von außen gesperrt. Geschaltet wird nur über BDS, nach Anmeldung und mit dem passenden Recht.</p>
+      <ul class="sx-haken">
+        <li>Kein direkter Zugriff von außen auf die Gebäudetechnik</li>
+        <li>Schalten nur nach Anmeldung</li>
+        <li>und nur mit dem passenden Recht</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5 Updates -->
+  <div class="sx-zeile" id="sx-5">
+    <div class="sx-pic">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <!-- Paket mit Siegel -->
+        <g transform="translate(30 40)">
+          <path d="M0 24 L50 0 L100 24 L100 84 L50 108 L0 84Z" class="f-mz" stroke="var(--marke)" stroke-width="2.4"/>
+          <path d="M0 24 L50 48 L100 24 M50 48 V108" class="s-m"/>
+          <g transform="translate(84 80)"><circle r="18" class="f-g"/><path d="M-7 0l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+          <text x="50" y="140" text-anchor="middle" class="txt" font-size="12" font-weight="700">unterschrieben</text>
+          <text x="50" y="156" text-anchor="middle" class="txt" font-size="11" fill="var(--gruen)">wird angenommen</text>
+        </g>
+        <!-- Paket ohne Siegel -->
+        <g transform="translate(160 40)">
+          <path d="M0 24 L50 0 L100 24 L100 84 L50 108 L0 84Z" class="f-b" stroke="var(--rand2)" stroke-width="2.4"/>
+          <path d="M0 24 L50 48 L100 24 M50 48 V108" class="s-le"/>
+          <g transform="translate(84 80)"><circle r="18" class="f-r"/><path d="M-6 -6l12 12M6 -6l-12 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+          <text x="50" y="140" text-anchor="middle" class="txt" font-size="12" font-weight="700">ohne Unterschrift</text>
+          <text x="50" y="156" text-anchor="middle" class="txt" font-size="11" fill="var(--rot)">abgelehnt</text>
+        </g>
+        <!-- Ältere Version -->
+        <g transform="translate(290 54)">
+          <rect width="84" height="80" rx="10" class="f-b" stroke="var(--rand2)" stroke-width="2"/>
+          <text x="42" y="36" text-anchor="middle" class="txt" font-size="13" font-weight="700" fill="var(--leise)">ältere</text>
+          <text x="42" y="54" text-anchor="middle" class="txt" font-size="13" font-weight="700" fill="var(--leise)">Version</text>
+          <path d="M6 74L78 6" class="s-r"/>
+          <text x="42" y="112" text-anchor="middle" class="txt" font-size="11" fill="var(--rot)">abgelehnt</text>
+        </g>
+        <!-- Knopf -->
+        <g transform="translate(110 220)">
+          <rect width="180" height="46" rx="12" class="f-m"/>
+          <text x="90" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Segoe UI,Arial">Jetzt einspielen</text>
+          <path d="M150 50 l6 -14 l6 14 l-6 -4z" class="f-t" transform="translate(0 4)"/>
+        </g>
+        <text x="200" y="292" text-anchor="middle" class="txt" font-size="11" fill="var(--leise)">erst wenn Sie es wollen</text>
+      </svg>
+    </div>
+    <div class="sx-text">
+      <div class="sx-nr">SCHUTZ 5 · UPDATES</div>
+      <h3>Nur echte Updates, und nur auf Knopfdruck.</h3>
+      <p>Ihre Anlage prüft jeden neuen Programmstand, bevor sie ihn annimmt. Ein untergeschobenes oder veraltetes Paket hat keine Chance.</p>
+      <ul class="sx-haken">
+        <li>Nur digital unterschriebene Programmstände</li>
+        <li>Keine älteren Stände, kein Zurückspielen alter Lücken</li>
+        <li>Eingespielt wird erst, wenn Sie den Knopf drücken</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6 Ohne Internet -->
+  <div class="sx-zeile" id="sx-6">
+    <div class="sx-pic">
+      <svg viewBox="0 0 400 300" aria-hidden="true">
+        <!-- Handy grau -->
+        <g transform="translate(26 70)" opacity=".55">
+          <rect width="70" height="128" rx="12" class="f-k" stroke="var(--still)" stroke-width="2.2"/>
+          <rect x="7" y="14" width="56" height="100" rx="5" class="f-b2"/>
+          <text x="35" y="70" text-anchor="middle" class="txt" font-size="10" fill="var(--leise)">offline</text>
+        </g>
+        <!-- Leitung unterbrochen -->
+        <path d="M100 134 H150" class="s-le"/><path d="M178 134 H224" class="s-le"/>
+        <g transform="translate(164 134)"><path d="M-10 -14l6 12-8 4 12 12" stroke="var(--gelb)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="164" y="112" text-anchor="middle" class="txt" font-size="11" font-weight="700" fill="var(--gelb)">Internet weg</text>
+        <!-- Haus läuft -->
+        <path d="M222 130 L306 64 L390 130" class="s-t" stroke-width="3"/>
+        <rect x="236" y="124" width="140" height="146" rx="8" class="f-k" stroke="var(--marke)" stroke-width="3"/>
+        <!-- Licht an -->
+        <g transform="translate(262 150)"><circle cx="12" cy="12" r="11" fill="#F5C542"/><circle cx="12" cy="12" r="18" fill="#F5C542" opacity=".25" class="blink"/></g>
+        <!-- Ticket -->
+        <g transform="translate(312 146)"><rect width="44" height="30" rx="5" class="f-mz" stroke="var(--marke)" stroke-width="2"/><path d="M8 11h28M8 19h18" class="s-m" stroke-width="2"/></g>
+        <!-- Melder/Alarm -->
+        <g transform="translate(250 200)"><rect width="120" height="48" rx="8" class="f-b" stroke="var(--rand2)"/><circle cx="20" cy="24" r="6" class="f-g blink"/><text x="34" y="20" class="txt" font-size="10" font-weight="700">BDS läuft</text><text x="34" y="34" class="txt" font-size="9.5" fill="var(--leise)">im Haus weiter</text></g>
+      </svg>
+    </div>
+    <div class="sx-text">
+      <div class="sx-nr">SCHUTZ 6 · AUSFALL</div>
+      <h3>Fällt das Internet aus, läuft das Haus weiter.</h3>
+      <p>BDS braucht für den Betrieb im Gebäude keine Verbindung nach außen. Es fehlt dann nur der Zugriff von unterwegs.</p>
+      <ul class="sx-haken">
+        <li>Tickets, Alarme und Steuerung arbeiten im Haus weiter</li>
+        <li>Keine Abhängigkeit von einer Cloud im Alltag</li>
+        <li>Sobald die Leitung zurück ist, geht auch der Zugriff von unterwegs wieder</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7 Sicherheitsbank -->
+  <div class="sx-wache" id="sx-7">
+    <div class="sx-wache-raster">
+      <div>
+        <small>SCHUTZ 7 · BDS-SICHERHEITSBANK</small>
+        <h3>Wir suchen selbst nach Schwachstellen, jeden Tag.</h3>
+        <p>Unsere Sicherheitsbank prüft das System automatisch von außen, so wie ein Angreifer es sehen würde. Jeder Lauf wird protokolliert. Was sie findet, wird innerhalb fester Fristen behoben.</p>
+        <div class="sx-woche" aria-label="Prüftakt einer Woche">
+          <div class="sx-tag"><b>Mo</b>Suche<div class="pkt"></div></div>
+          <div class="sx-tag"><b>Di</b>Suche<div class="pkt" style="animation-delay:.3s"></div></div>
+          <div class="sx-tag"><b>Mi</b>Suche<div class="pkt" style="animation-delay:.6s"></div></div>
+          <div class="sx-tag"><b>Do</b>Suche<div class="pkt" style="animation-delay:.9s"></div></div>
+          <div class="sx-tag"><b>Fr</b>Suche<div class="pkt" style="animation-delay:1.2s"></div></div>
+          <div class="sx-tag"><b>Sa</b>Suche<div class="pkt" style="animation-delay:1.5s"></div></div>
+          <div class="sx-tag so"><b>So</b>Großer Scan<div class="pkt" style="animation-delay:1.8s"></div></div>
+        </div>
+        <div class="sx-legende"><span>● Täglich: Suche nach Schwachstellen</span><span>⬤ Jeden Sonntag: großer Scan des gesamten Systems</span></div>
+      </div>
+      <div>
+        <svg viewBox="0 0 300 300" aria-hidden="true" style="width:100%;max-width:340px;display:block;margin:0 auto">
+          <circle cx="150" cy="150" r="128" class="f-b" stroke="var(--rand2)" stroke-width="2"/>
+          <circle cx="150" cy="150" r="92" fill="none" stroke="var(--rand2)" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="56" fill="none" stroke="var(--rand2)" stroke-width="1.5"/>
+          <path d="M150 22V278M22 150H278" stroke="var(--rand)" stroke-width="1.2"/>
+          <g class="sx-radar"><path d="M150 150 L150 22 A128 128 0 0 1 240 59 Z" fill="var(--marke-hell)" opacity=".28"/><path d="M150 150 L150 22" stroke="var(--marke-hell)" stroke-width="2.5"/></g>
+          <!-- Schild in der Mitte -->
+          <path d="M150 118l26 10v20c0 17-11 27-26 31-15-4-26-14-26-31v-20z" class="f-m"/>
+          <path d="M139 149l8 8 14-15" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Prüfpunkte -->
+          <circle cx="214" cy="84" r="6" class="f-g blink"/>
+          <circle cx="84" cy="200" r="6" class="f-g blink" style="animation-delay:.6s"/>
+          <circle cx="228" cy="204" r="6" class="f-g blink" style="animation-delay:1.1s"/>
+          <text x="150" y="296" text-anchor="middle" class="mono" font-size="8.5" style="letter-spacing:.5px">PRÜFUNG VON AUSSEN, WIE EIN ANGREIFER</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sx-pruef">
+      <div><b>Offene Zugänge</b>Ist irgendwo eine Tür offen, die zu sein sollte?</div>
+      <div><b>Zertifikate &amp; Verschlüsselung</b>Ist alles gültig und auf dem neuesten Stand?</div>
+      <div><b>Bekannte Lücken</b>Ist eine der verwendeten Programmbibliotheken betroffen?</div>
+    </div>
+
+    <div class="sx-ablauf">
+      <div class="sx-schritt"><i style="background:var(--rot)">!</i><b>Gefunden</b><span>Die Sicherheitsbank meldet den Fund</span></div>
+      <div class="sx-schritt"><i style="background:var(--gelb)">✎</i><b>Protokolliert</b><span>Jeder Lauf und jeder Fund wird festgehalten</span></div>
+      <div class="sx-schritt"><i style="background:var(--marke-hell)">⚙</i><b>Behoben</b><span>innerhalb fester Fristen</span></div>
+      <div class="sx-schritt"><i style="background:var(--gruen)">✓</i><b>Weiter geprüft</b><span>täglich, sonntags im großen Scan</span></div>
+    </div>
+    <p class="sx-beleg">Ein Beispiel aus der Praxis: Die Sicherheitsbank hat eine öffentlich bekannte Lücke in einer Programmbibliothek gefunden. Wir haben sie behoben, bevor sie zum Problem werden konnte.</p>
+  </div>
+
   <div class="si-bericht">
     <div><b>Für Ihre IT: der ausführliche Prüfbericht</b><span>Aufbau, Verbindungen und Schutzmaßnahmen mit Beleg zu jedem Punkt, auch den bekannten Grenzen. Auf Anfrage und vertraulich.</span></div>
     <a class="si-knopf" href="#kontakt">Prüfbericht anfragen</a>
