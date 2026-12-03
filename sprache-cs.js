@@ -271,7 +271,7 @@ window.objektorSprache.cs={t:{
 "✉ Berichte": "✉ Zprávy",
 "📊 Geschäftsführung": "📊 Vedení",
 "🔒 Sicherheit": "🔒 Bezpečnost",
-"✓ Nutzen": "✓ Přínosy",
+"✓ Nutzen": "✓ Přínosy", "Nutzen": "Přínosy",
 "Der Rundgang durch BDS": "Prohlídka BDS",
 "Jede Station mit Standbild zum Antippen. Mit dem Knopf läuft die Szene aus der Präsentation, mit Ton.": "Každá zastávka má obrázek, na který lze klepnout. Tlačítkem spustíte scénu z prezentace se zvukem.",
 "Besucherzählung": "Počítání návštěvníků",

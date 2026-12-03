@@ -133,9 +133,261 @@ html.fu-start body{overflow:hidden}
 .fmitte .station h3{font-size:28px}.fmitte .nr{font-size:50px}
 @media(max-width:880px){.fmitte .station,.fmitte .station:nth-of-type(even){grid-template-columns:1fr;gap:14px}.fmitte .station .stage{width:100%}.ftit,.ffuss .fsp{display:none}.ffuss{justify-content:space-between}.fmitte{align-items:flex-start}}
 @media(max-width:880px){.hero,.station,.station:nth-of-type(even){grid-template-columns:1fr}.station:nth-of-type(even) .txt{order:0}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.top .links{display:none}.pop{width:200px;font-size:13px}}
+/* Firmen-Symbole: eigene, realistische Symbole mit echter Bewegung wie bei Zuhause – in der Leiste und in den Ueberschriften (VON CLAUDE 03.12.2026) */
+.chip .sym,.fpunkte button .sym{width:1.45em;height:1.45em;vertical-align:-.4em;margin-right:4px;overflow:visible}
+.station h3:has(.sym){display:flex;align-items:center;gap:.28em}
+.station h3 .sym{flex:none;width:1.15em;height:1.15em;overflow:visible}
+/* ================= SYMBOLE FIRMEN – echte Bewegung wie bei Zuhause ================= */
+/* 01 Besucher: zweite Person kommt herein, +1 springt hoch */
+.bes .p2{animation:besP 3.6s cubic-bezier(.3,.7,.3,1) infinite}
+.bes .p1{animation:besW 3.6s ease-in-out infinite;transform-origin:26px 58px;transform-box:view-box}
+.bes .plus{animation:besPlus 3.6s ease-out infinite;transform-origin:52px 14px;transform-box:view-box}
+@keyframes besP{0%,8%{transform:translateX(22px);opacity:0}30%,82%{transform:translateX(0);opacity:1}96%,100%{transform:translateX(0);opacity:0}}
+@keyframes besW{0%,100%{transform:translateY(0)}15%{transform:translateY(-1.2px)}30%{transform:translateY(0)}}
+@keyframes besPlus{0%,30%{opacity:0;transform:translateY(8px) scale(.4)}38%{opacity:1;transform:translateY(0) scale(1.15)}44%,70%{opacity:1;transform:translateY(0) scale(1)}85%,100%{opacity:0;transform:translateY(-8px) scale(.9)}}
+/* 02 Parken: Auto rollt ein, Bremslicht leuchtet */
+.prk .auto{animation:prkA 4s cubic-bezier(.2,.6,.3,1) infinite}
+.prk .rad{animation:prkR 4s cubic-bezier(.2,.6,.3,1) infinite;transform-box:fill-box;transform-origin:center}
+.prk .brems{animation:prkB 4s ease-in-out infinite}
+@keyframes prkA{0%{transform:translateX(44px);opacity:0}8%{opacity:1}42%,84%{transform:translateX(0);opacity:1}96%,100%{transform:translateX(0);opacity:0}}
+@keyframes prkR{0%{transform:rotate(0)}42%,100%{transform:rotate(-540deg)}}
+@keyframes prkB{0%,36%{opacity:0}42%,62%{opacity:1}74%,100%{opacity:0}}
+/* 03 Solar: Sonne dreht, Lichtreflex fährt über das Modul */
+.sol .str{animation:solD 9s linear infinite;transform-origin:50px 13px;transform-box:view-box}
+.sol .kern{animation:solK 2.6s ease-in-out infinite}
+.sol .glanz{animation:solG 3.2s ease-in-out infinite}
+@keyframes solD{to{transform:rotate(360deg)}}
+@keyframes solK{0%,100%{opacity:0}50%{opacity:1}}
+@keyframes solG{0%,35%{transform:translateX(-50px)}75%,100%{transform:translateX(50px)}}
+/* 04 WC & Reinigung: Funkeln, Glanz */
+.wc .fu{animation:wcF 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.wc .fu2{animation-delay:.6s}.wc .fu3{animation-delay:1.2s}
+.wc .glanz{animation:solG 3.2s ease-in-out infinite}
+@keyframes wcF{0%,100%{opacity:0;transform:scale(.2) rotate(0)}40%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.3) rotate(90deg)}}
+/* 05 Tickets: Ticket gleitet ein, Stempel drückt drauf */
+.tik .karte-t{animation:tikK 3.8s cubic-bezier(.2,.7,.3,1) infinite}
+.tik .stempel{animation:tikS 3.8s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:42px 36px;transform-box:view-box}
+@keyframes tikK{0%{transform:translateX(-30px) rotate(-12deg);opacity:0}25%,85%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateX(0);opacity:0}}
+@keyframes tikS{0%,38%{opacity:0;transform:scale(1.8)}46%{opacity:1;transform:scale(.92)}52%,85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* 06 Alarme: Glocke schwingt, Klöppel, Schallwellen */
+.glo .koerper{animation:gloS 1.6s ease-in-out infinite;transform-origin:32px 8px;transform-box:view-box}
+.glo .kl{animation:gloK 1.6s ease-in-out infinite;transform-origin:32px 46px;transform-box:view-box}
+.glo .w{animation:gloW 1.6s ease-out infinite;transform-box:view-box;transform-origin:32px 30px}
+.glo .w2{animation-delay:.8s}
+@keyframes gloS{0%,100%{transform:rotate(0)}15%{transform:rotate(16deg)}35%{transform:rotate(-14deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+@keyframes gloK{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}}
+@keyframes gloW{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.25)}}
+/* 07 Steuern: Schieberegler bewegen sich, Lämpchen blinkt */
+.reg .k1{animation:regA 3s ease-in-out infinite}.reg .k2{animation:regB 3s ease-in-out infinite}.reg .k3{animation:regC 3s ease-in-out infinite}
+.reg .led{animation:regL 1s steps(1) infinite}
+@keyframes regA{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes regB{0%,100%{transform:translateY(-14px)}50%{transform:translateY(4px)}}
+@keyframes regC{0%,100%{transform:translateY(-6px)}35%{transform:translateY(-20px)}70%{transform:translateY(2px)}}
+@keyframes regL{0%{opacity:1}50%{opacity:.2}}
+/* 08 Energie & Wasser: Blitz zuckt, Tropfen fällt */
+.ene .blitz{animation:eneB 2.2s linear infinite}
+.ene .schein{animation:eneS 2.2s linear infinite;transform-origin:24px 30px;transform-box:view-box}
+.ene .tr{animation:eneT 2.2s cubic-bezier(.55,0,.9,.55) infinite}
+.ene .welle{animation:eneW 2.2s ease-out infinite;transform-origin:48px 57px;transform-box:view-box}
+@keyframes eneB{0%,100%{opacity:.75}8%{opacity:1}10%{opacity:.35}12%{opacity:1}14%{opacity:.5}18%{opacity:1}}
+@keyframes eneS{0%,100%{opacity:.15;transform:scale(.8)}8%,18%{opacity:.85;transform:scale(1.1)}10%,14%{opacity:.2}40%{opacity:.3;transform:scale(.9)}}
+@keyframes eneT{0%{transform:translateY(-10px);opacity:0}12%{opacity:1}62%{transform:translateY(14px);opacity:1}66%,100%{transform:translateY(16px) scale(.3);opacity:0}}
+@keyframes eneW{0%,62%{opacity:0;transform:scale(.2)}68%{opacity:.9}100%{opacity:0;transform:scale(1.6)}}
+/* 09 Wartungsmatrix: Zahnrad dreht, Schlüssel zieht an */
+.war .zr{animation:warZ 6s linear infinite;transform-origin:42px 22px;transform-box:view-box}
+.war .sl{animation:warS 2s ease-in-out infinite;transform-origin:22px 44px;transform-box:view-box}
+@keyframes warZ{to{transform:rotate(360deg)}}
+@keyframes warS{0%,100%{transform:rotate(0)}45%,55%{transform:rotate(-34deg)}}
+/* 10 Berichte: Bericht kommt aus dem Kuvert, Balken wachsen */
+.ber .blatt{animation:berB 4s cubic-bezier(.3,.7,.3,1) infinite}
+.ber .bal{animation:berBal 4s ease-out infinite;transform-box:fill-box;transform-origin:bottom}
+.ber .bal2{animation-delay:.12s}.ber .bal3{animation-delay:.24s}
+@keyframes berB{0%,10%{transform:translateY(18px)}38%,85%{transform:translateY(0)}100%{transform:translateY(18px)}}
+@keyframes berBal{0%,32%{transform:scaleY(0)}50%,88%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+/* 11 Geschäftsführung: Balken wachsen, Trendlinie zeichnet sich, Pfeil */
+.gf .b{animation:gfB 4.2s cubic-bezier(.3,.8,.3,1) infinite;transform-box:fill-box;transform-origin:bottom}
+.gf .b2{animation-delay:.15s}.gf .b3{animation-delay:.3s}.gf .b4{animation-delay:.45s}
+.gf .linie{stroke-dasharray:60;animation:gfL 4.2s ease-in-out infinite}
+.gf .pfeil{animation:gfP 4.2s ease-out infinite;transform-origin:54px 12px;transform-box:view-box}
+@keyframes gfB{0%,5%{transform:scaleY(0)}30%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes gfL{0%,30%{stroke-dashoffset:60}60%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:60}}
+@keyframes gfP{0%,57%{opacity:0;transform:scale(.3)}64%{opacity:1;transform:scale(1.25)}70%,85%{opacity:1;transform:scale(1)}100%{opacity:0}}
+/* 12 Sicherheit: Schild, Haken zeichnet sich, Glanz, Ring */
+.sch .haken{stroke-dasharray:40;animation:schH 3.6s ease-in-out infinite}
+.sch .glanz{animation:schG 3.6s ease-in-out infinite}
+.sch .ring{animation:schR 3.6s ease-out infinite;transform-origin:32px 32px;transform-box:view-box}
+@keyframes schH{0%,15%{stroke-dashoffset:40}40%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:40}}
+@keyframes schG{0%,42%{transform:translateX(-50px)}70%,100%{transform:translateX(50px)}}
+@keyframes schR{0%,38%{opacity:0;transform:scale(.7)}44%{opacity:.8}70%,100%{opacity:0;transform:scale(1.3)}}
+/* 13 Nutzen: Stern springt hinein, glänzt, Funken */
+.nut .stern{animation:nutS 3.4s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:32px 34px;transform-box:view-box}
+.nut .glanz{animation:nutG 3.4s ease-in-out infinite}
+.nut .fu{animation:wcF 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.nut .fu2{animation-delay:.6s}.nut .fu3{animation-delay:1.2s}
+@keyframes nutS{0%{transform:scale(0) rotate(-60deg);opacity:0}18%,86%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.06) rotate(0)}100%{transform:scale(.9);opacity:0}}
+@keyframes nutG{0%,30%{transform:translateX(-50px)}65%,100%{transform:translateX(50px)}}
+@media (prefers-reduced-motion:reduce){.sym *{animation:none!important}}
 </style>
 </head>
 <body>
+<!-- Firmen-Symbole mit echter Bewegung (VON CLAUDE 03.12.2026) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <linearGradient id="fPetrol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a9c"/><stop offset=".55" stop-color="#16606f"/><stop offset="1" stop-color="#0b3d4a"/></linearGradient>
+ <linearGradient id="fGrau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3d8"/><stop offset="1" stop-color="#7d8b92"/></linearGradient>
+ <radialGradient id="fHaut" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe2c6"/><stop offset="1" stop-color="#d9a37a"/></radialGradient>
+ <linearGradient id="fBlau" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9bff"/><stop offset="1" stop-color="#1450a8"/></linearGradient>
+ <linearGradient id="fAuto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a6a"/><stop offset=".5" stop-color="#d92d1f"/><stop offset="1" stop-color="#8e160d"/></linearGradient>
+ <linearGradient id="fChrom" x1="0" x2="1"><stop offset="0" stop-color="#5d636a"/><stop offset=".3" stop-color="#f1f3f5"/><stop offset=".6" stop-color="#9aa1a9"/><stop offset="1" stop-color="#4d5259"/></linearGradient>
+ <linearGradient id="fZelle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6fc0"/><stop offset="1" stop-color="#0e2a5c"/></linearGradient>
+ <linearGradient id="fGlanz" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".45" stop-color="#e3a92e"/><stop offset="1" stop-color="#9a6a10"/></linearGradient>
+ <linearGradient id="fTicketG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f08a24"/></linearGradient>
+ <linearGradient id="fPult" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f56"/><stop offset="1" stop-color="#16181b"/></linearGradient>
+ <linearGradient id="fBlitz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7b0"/><stop offset=".5" stop-color="#ffd21f"/><stop offset="1" stop-color="#f29a00"/></linearGradient>
+ <radialGradient id="fSchein" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe36b" stop-opacity=".9"/><stop offset="1" stop-color="#ffd21f" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fWasser" cx="38%" cy="55%" r="70%"><stop offset="0" stop-color="#e9f6ff"/><stop offset=".35" stop-color="#7cc4ff"/><stop offset="1" stop-color="#1f6fd1"/></radialGradient>
+ <linearGradient id="fStahl" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#a9b0b8"/><stop offset="1" stop-color="#5d636a"/></linearGradient>
+ <linearGradient id="fPapier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ebee"/></linearGradient>
+ <linearGradient id="fKuvert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3c4"/><stop offset="1" stop-color="#d2b98c"/></linearGradient>
+ <linearGradient id="fGruen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd39a"/><stop offset="1" stop-color="#1f8a4c"/></linearGradient>
+ <clipPath id="fcPanel"><path d="M8 40 18 24h40L48 40z"/></clipPath>
+ <clipPath id="fcPlatte"><rect x="8" y="10" width="48" height="44" rx="8"/></clipPath>
+ <clipPath id="fcSchild"><path d="M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12z"/></clipPath>
+ <clipPath id="fcKuvert"><rect x="0" y="0" width="64" height="44"/></clipPath>
+
+ <symbol id="fBesucher" viewBox="0 0 64 64"><g class="bes">
+  <g class="p2"><circle cx="42" cy="19" r="7" fill="url(#fHaut)"/><path d="M29 52c0-10 6-17 13-17s13 7 13 17z" fill="url(#fGrau)"/></g>
+  <g class="p1"><circle cx="25" cy="23" r="8.5" fill="url(#fHaut)"/><path d="M20 17c2-4 9-5 12 0-3-1-8-1-12 0z" fill="#5b3a22"/><path d="M8 58c0-12 7-20 17-20s17 8 17 20z" fill="url(#fPetrol)"/></g>
+  <g class="plus"><circle cx="52" cy="14" r="9" fill="url(#fGruen)" stroke="#fff" stroke-width="1.5"/><path d="M46.5 14h5M49 11.5v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="54.5" y="18" font-size="10" font-weight="800" fill="#fff" font-family="Segoe UI,Arial" text-anchor="middle">1</text></g>
+ </g></symbol>
+
+ <symbol id="fParken" viewBox="0 0 64 64"><g class="prk">
+  <rect x="11" y="24" width="3" height="34" fill="url(#fChrom)"/>
+  <rect x="2" y="4" width="22" height="22" rx="4" fill="url(#fBlau)" stroke="#fff" stroke-width="1.5"/>
+  <path d="M9 21V9h5a3.6 3.6 0 0 1 0 7.2H9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/>
+  <rect x="2" y="57" width="62" height="2" rx="1" fill="#9aa5ab"/>
+  <g class="auto">
+   <path d="M22 50v-6c0-2 1-3 3-3l5-6c1-1 2-2 4-2h14c2 0 3 1 4 2l5 6h2c2 0 3 1 3 3v6z" fill="url(#fAuto)"/>
+   <path d="M31 40l4-5h6v5zM43 40v-5h5l4 5z" fill="#cfe6f7" opacity=".9"/>
+   <rect class="brems" x="58" y="43" width="4" height="3" rx="1" fill="#ff2b2b"/>
+   <circle class="brems" cx="60" cy="44.5" r="5" fill="#ff3b3b" opacity=".35"/>
+   <rect x="22" y="43" width="3" height="2.4" rx="1" fill="#fff3bf"/>
+   <g class="rad"><circle cx="30" cy="51" r="5" fill="#1b1d20"/><circle cx="30" cy="51" r="2.6" fill="url(#fChrom)"/><path d="M30 48.4v5.2M27.4 51h5.2" stroke="#4d5259" stroke-width=".8"/></g>
+   <g class="rad"><circle cx="52" cy="51" r="5" fill="#1b1d20"/><circle cx="52" cy="51" r="2.6" fill="url(#fChrom)"/><path d="M52 48.4v5.2M49.4 51h5.2" stroke="#4d5259" stroke-width=".8"/></g>
+  </g>
+ </g></symbol>
+
+ <symbol id="fSolar" viewBox="0 0 64 64"><g class="sol">
+  <g class="str" stroke="#f0a400" stroke-width="3" stroke-linecap="round"><path d="M50 1v4M50 21v4M38 13h4M58 13h4M41.5 4.5l2.8 2.8M55.7 18.7l2.8 2.8M41.5 21.5l2.8-2.8M55.7 7.3l2.8-2.8"/></g>
+  <circle cx="50" cy="13" r="6.5" fill="#f5b301"/><circle class="kern" cx="50" cy="13" r="6.5" fill="#ffe066"/>
+  <path d="M8 40 18 24h40L48 40z" fill="url(#fZelle)" stroke="#c7ced6" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M11.3 34.7h39.4M14.7 29.3h39.4M21.3 24 18 40M31.3 24 28 40M41.3 24 38 40M51.3 24 48 40" stroke="#9fb9df" stroke-width=".8" opacity=".8"/>
+  <g clip-path="url(#fcPanel)"><rect class="glanz" x="24" y="18" width="12" height="28" fill="url(#fGlanz)" transform="skewX(-25)"/></g>
+  <path d="M27 40v14M39 40v14" stroke="url(#fChrom)" stroke-width="3"/><rect x="20" y="54" width="26" height="3" rx="1.5" fill="#8a949a"/>
+ </g></symbol>
+
+ <symbol id="fWC" viewBox="0 0 64 64"><g class="wc">
+  <rect x="8" y="10" width="48" height="44" rx="8" fill="url(#fBlau)" stroke="#0e3d82" stroke-width="1"/>
+  <circle cx="21" cy="21" r="3.6" fill="#fff"/><path d="M16 27h10v12h-2.5v8h-5v-8H16z" fill="#fff"/>
+  <path d="M32 16v32" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+  <circle cx="43" cy="21" r="3.6" fill="#fff"/><path d="M40 27h6l4 13h-4v7h-6v-7h-4z" fill="#fff"/>
+  <g clip-path="url(#fcPlatte)"><rect class="glanz" x="24" y="4" width="12" height="56" fill="url(#fGlanz)" transform="skewX(-20)"/></g>
+  <path class="fu" d="M56 4l1.6 4.4L62 10l-4.4 1.6L56 16l-1.6-4.4L50 10l4.4-1.6z" fill="#fff6b0" stroke="#f0c000" stroke-width=".6"/>
+  <path class="fu fu2" d="M8 46l1.3 3.4L12.7 51l-3.4 1.3L8 55.7l-1.3-3.4L3.3 51l3.4-1.6z" fill="#fff6b0" stroke="#f0c000" stroke-width=".6"/>
+  <path class="fu fu3" d="M58 44l1 2.6 2.6 1-2.6 1L58 51l-1-2.4-2.6-1 2.6-1z" fill="#fff6b0" stroke="#f0c000" stroke-width=".6"/>
+ </g></symbol>
+
+ <symbol id="fTicket" viewBox="0 0 64 64"><g class="tik">
+  <g class="karte-t">
+   <path d="M6 18h52v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0-10z" fill="url(#fTicketG)" stroke="#b85d0c" stroke-width="1"/>
+   <path d="M20 19v26" stroke="#b85d0c" stroke-width="1.4" stroke-dasharray="2.5 2.5"/>
+   <path d="M26 25h20M26 30h14" stroke="#8a4507" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+   <path d="M10 26h6M10 31h6M10 36h6" stroke="#8a4507" stroke-width="1.4" opacity=".5"/>
+  </g>
+  <g class="stempel"><circle cx="42" cy="36" r="11" fill="#1f8a4c" opacity=".14" stroke="#1f8a4c" stroke-width="2.2"/><path d="M36.5 36.5l3.8 3.8 7.4-8" fill="none" stroke="#1f8a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+ </g></symbol>
+
+ <symbol id="fGlocke" viewBox="0 0 64 64"><g class="glo">
+  <path class="w" d="M10 22a24 24 0 0 0 0 20M54 22a24 24 0 0 1 0 20" fill="none" stroke="#e3a92e" stroke-width="2.4" stroke-linecap="round"/>
+  <path class="w w2" d="M5 18a30 30 0 0 0 0 28M59 18a30 30 0 0 1 0 28" fill="none" stroke="#e3a92e" stroke-width="2" stroke-linecap="round"/>
+  <g class="kl"><circle cx="32" cy="50" r="4.5" fill="url(#fChrom)"/></g>
+  <g class="koerper">
+   <circle cx="32" cy="8" r="3.4" fill="none" stroke="url(#fGold)" stroke-width="2.4"/>
+   <path d="M32 11c-10 0-15 8-15 18v8l-5 7h40l-5-7v-8c0-10-5-18-15-18z" fill="url(#fGold)" stroke="#8a5f12" stroke-width="1"/>
+   <path d="M23 26c1-5 4-9 8-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+   <rect x="11" y="43" width="42" height="4" rx="2" fill="#c99020"/>
+  </g>
+ </g></symbol>
+
+ <symbol id="fRegler" viewBox="0 0 64 64"><g class="reg">
+  <rect x="6" y="6" width="52" height="52" rx="8" fill="url(#fPult)" stroke="#0c0d0f"/>
+  <circle class="led" cx="50" cy="13" r="2.6" fill="#3bff7a"/>
+  <path d="M18 16v36M32 16v36M46 22v30" stroke="#0a0b0d" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M18 16v36M32 16v36M46 22v30" stroke="#5d636a" stroke-width="1" stroke-linecap="round"/>
+  <rect class="k1" x="12" y="40" width="12" height="7" rx="2" fill="url(#fChrom)"/>
+  <rect class="k2" x="26" y="34" width="12" height="7" rx="2" fill="#4fd1e0" stroke="#0f7d8c"/>
+  <rect class="k3" x="40" y="42" width="12" height="7" rx="2" fill="url(#fChrom)"/>
+ </g></symbol>
+
+ <symbol id="fEnergie" viewBox="0 0 64 64"><g class="ene">
+  <circle class="schein" cx="24" cy="30" r="24" fill="url(#fSchein)"/>
+  <path class="blitz" d="M30 3 9 35h13l-5 26 23-35H27z" fill="url(#fBlitz)" stroke="#c07a00" stroke-width="1.2" stroke-linejoin="round"/>
+  <ellipse class="welle" cx="48" cy="57" rx="10" ry="2.6" fill="none" stroke="#4aa3ff" stroke-width="1.6"/>
+  <g class="tr"><path d="M48 28c-3 6-8 11-8 16a8 8 0 0 0 16 0c0-5-5-10-8-16z" fill="url(#fWasser)" stroke="#1f6fd1" stroke-width=".6"/><path d="M44 43c0-3 1-5 3-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>
+ </g></symbol>
+
+ <symbol id="fWartung" viewBox="0 0 64 64"><g class="war">
+  <g class="zr"><circle cx="42" cy="22" r="15" fill="none" stroke="url(#fStahl)" stroke-width="7" stroke-dasharray="5.9 5.9"/><circle cx="42" cy="22" r="12" fill="url(#fStahl)" stroke="#5d636a"/><circle cx="42" cy="22" r="4.5" fill="#2b2f34"/></g>
+  <g class="sl">
+   <path d="M22 44 52 14" stroke="#5d636a" stroke-width="8.5" stroke-linecap="round"/>
+   <path d="M22 44 52 14" stroke="url(#fChrom)" stroke-width="6.5" stroke-linecap="round"/>
+   <circle cx="16" cy="50" r="11" fill="url(#fChrom)" stroke="#4d5259"/>
+   <path d="M9 45l6 6-3 6-6-1z" fill="#eef1f0"/>
+   <circle cx="16" cy="50" r="2" fill="#4d5259"/>
+  </g>
+ </g></symbol>
+
+ <symbol id="fBericht" viewBox="0 0 64 64"><g class="ber">
+  <rect x="6" y="28" width="52" height="30" rx="3" fill="#c7ad7e"/>
+  <g clip-path="url(#fcKuvert)"><g class="blatt">
+   <rect x="13" y="8" width="38" height="40" rx="2" fill="url(#fPapier)" stroke="#b8c2c8"/>
+   <path d="M18 14h20M18 19h14" stroke="#16606f" stroke-width="2.2" stroke-linecap="round"/>
+   <rect class="bal" x="19" y="30" width="6" height="12" fill="#16606f"/><rect class="bal bal2" x="29" y="25" width="6" height="17" fill="#3f8a9c"/><rect class="bal bal3" x="39" y="22" width="6" height="20" fill="#e3a92e"/>
+  </g></g>
+  <path d="M6 32l26 16 26-16v24c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="url(#fKuvert)" stroke="#a88b5a" stroke-width="1"/>
+  <path d="M6 56l20-14M58 56 38 42" stroke="#a88b5a" stroke-width="1"/>
+ </g></symbol>
+
+ <symbol id="fChart" viewBox="0 0 64 64"><g class="gf">
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="#fff" stroke="#d4dbde"/>
+  <path d="M10 54h46M10 12v42" stroke="#9aa5ab" stroke-width="1.4"/>
+  <rect class="b" x="14" y="40" width="7" height="14" rx="1" fill="url(#fPetrol)"/>
+  <rect class="b b2" x="25" y="34" width="7" height="20" rx="1" fill="url(#fPetrol)"/>
+  <rect class="b b3" x="36" y="28" width="7" height="26" rx="1" fill="url(#fPetrol)"/>
+  <rect class="b b4" x="47" y="20" width="7" height="34" rx="1" fill="url(#fGold)"/>
+  <path class="linie" d="M12 40 24 30l10 4 20-22" fill="none" stroke="#1f8a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="pfeil" d="M47 11h8v8" fill="none" stroke="#1f8a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ </g></symbol>
+
+ <symbol id="fSchild" viewBox="0 0 64 64"><g class="sch">
+  <circle class="ring" cx="32" cy="32" r="28" fill="none" stroke="#3f8a9c" stroke-width="2"/>
+  <path d="M32 4 54 12v18c0 15-10 25-22 30C20 55 10 45 10 30V12z" fill="url(#fPetrol)" stroke="#082f39" stroke-width="1"/>
+  <path d="M32 8v48c-10-5-18-13-18-26V15z" fill="#fff" opacity=".12"/>
+  <g clip-path="url(#fcSchild)"><rect class="glanz" x="24" y="0" width="12" height="64" fill="url(#fGlanz)" transform="skewX(-20)"/></g>
+  <path class="haken" d="M21 31l8 8 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ </g></symbol>
+ <clipPath id="fcStern"><path d="M32 6l7.6 16.4 17.9 2.1-13.2 12.3 3.5 17.7L32 45.6l-15.8 8.9 3.5-17.7L6.5 24.5l17.9-2.1z"/></clipPath>
+ <symbol id="fStern" viewBox="0 0 64 64"><g class="nut">
+  <g class="stern">
+   <path d="M32 6l7.6 16.4 17.9 2.1-13.2 12.3 3.5 17.7L32 45.6l-15.8 8.9 3.5-17.7L6.5 24.5l17.9-2.1z" fill="url(#fGold)" stroke="#8a5f12" stroke-width="1.2" stroke-linejoin="round"/>
+   <path d="M32 13l5 11 12 1.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+   <g clip-path="url(#fcStern)"><rect class="glanz" x="24" y="0" width="12" height="64" fill="url(#fGlanz)" transform="skewX(-20)"/></g>
+  </g>
+  <path class="fu" d="M55 44l1.3 3.4 3.4 1.3-3.4 1.3L55 53.4l-1.3-3.4-3.4-1.3 3.4-1.3z" fill="#fff6b0" stroke="#f0c000" stroke-width=".6"/>
+  <path class="fu fu2" d="M9 8l1.3 3.4 3.4 1.3-3.4 1.3L9 17.4l-1.3-3.4L4.3 12.7l3.4-1.3z" fill="#fff6b0" stroke="#f0c000" stroke-width=".6"/>
+  <path class="fu fu3" d="M8 50l1 2.6 2.6 1-2.6 1L8 57.2l-1-2.6-2.6-1 2.6-1z" fill="#fff6b0" stroke="#f0c000" stroke-width=".6"/>
+ </g></symbol>
+</defs></svg>
 
 
 <header class="top"><div class="in kopf">
@@ -164,19 +416,19 @@ html.fu-start body{overflow:hidden}
 
 <!-- STATIONEN-LEISTE wie in der Presi -->
 <div class="leiste"><div class="in" id="leiste">
-  <button class="chip on" data-z="s01">👥 Besucherzählung</button>
-  <button class="chip off">🅿 Parken</button>
-  <button class="chip off">☀ Solar</button>
-  <button class="chip off">🚻 WC &amp; Reinigung</button>
-  <button class="chip" data-z="s05">🎫 Tickets</button>
-  <button class="chip" data-z="s06">🔔 Alarme</button>
-  <button class="chip" data-z="s07">🎛 Steuern</button>
-  <button class="chip off">⚡ Energie &amp; Wasser</button>
-  <button class="chip off">🛠 Wartungsmatrix</button>
-  <button class="chip off">✉ Berichte</button>
-  <button class="chip off">📊 Geschäftsführung</button>
-  <button class="chip off">🔒 Sicherheit</button>
-  <button class="chip off">✓ Nutzen</button>
+  <button class="chip on" data-z="s01"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fBesucher"/></svg> Besucherzählung</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fParken"/></svg> Parken</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fSolar"/></svg> Solar</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fWC"/></svg> WC &amp; Reinigung</button>
+  <button class="chip" data-z="s05"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fTicket"/></svg> Tickets</button>
+  <button class="chip" data-z="s06"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fGlocke"/></svg> Alarme</button>
+  <button class="chip" data-z="s07"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fRegler"/></svg> Steuern</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fEnergie"/></svg> Energie &amp; Wasser</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fWartung"/></svg> Wartungsmatrix</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fBericht"/></svg> Berichte</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fChart"/></svg> Geschäftsführung</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fSchild"/></svg> Sicherheit</button>
+  <button class="chip off"><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fStern"/></svg> Nutzen</button>
 </div></div>
 
 <div class="wrap">
@@ -186,7 +438,7 @@ html.fu-start body{overflow:hidden}
 <section class="station" id="s01" style="--c:#2e9d5b">
   <div class="txt">
     <div class="nr">01<small> / 13</small></div>
-    <h3>Besucherzählung</h3>
+    <h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fBesucher"/></svg> Besucherzählung</h3>
     <p>Jede halbe Stunde, jeder Eingang – live und mit Vorjahr.</p>
     <ul><li>Vorjahr und Prognose</li><li>alle Eingänge</li><li>jede Statistik nach Wunsch</li></ul>
     <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
@@ -205,7 +457,7 @@ html.fu-start body{overflow:hidden}
 <section class="station" id="s05" style="--c:#1d4f9c">
   <div class="txt">
     <div class="nr">05<small> / 13</small></div>
-    <h3>Tickets am Plan</h3>
+    <h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fTicket"/></svg> Tickets am Plan</h3>
     <p>Ein Ticket setzen – und es wird schnell abgearbeitet. Jede Anlage hat ihren Punkt am Grundriss.</p>
     <ul><li>Punkt antippen öffnet das Ticket</li><li>QR-Code am Gerät</li><li>Wartungsfirma meldet per QR „OK“</li></ul>
     <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
@@ -224,7 +476,7 @@ html.fu-start body{overflow:hidden}
 <section class="station" id="s06" style="--c:#c8323a">
   <div class="txt">
     <div class="nr">06<small> / 13</small></div>
-    <h3>Alarme</h3>
+    <h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fGlocke"/></svg> Alarme</h3>
     <p>Störung erkannt, Push an den Dienst, bestätigt – alles im Verlauf.</p>
     <div class="ablauf" id="ablauf"><span>Störung</span><span>Alarm im BDS</span><span>Push</span><span>Wiederholung</span><span>Bestätigt</span><span>Behoben</span></div>
     <ul><li>Push an den Dienst</li><li>Wiederholung bis bestätigt</li><li>Quittung mit Name und Uhrzeit</li></ul>
@@ -244,7 +496,7 @@ html.fu-start body{overflow:hidden}
 <section class="station" id="s07" style="--c:#b8860b">
   <div class="txt">
     <div class="nr">07<small> / 13</small></div>
-    <h3>Steuern von überall</h3>
+    <h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fRegler"/></svg> Steuern von überall</h3>
     <p>Licht, Lüftung, Rolltreppen, Schranken, LED-Wände – am PC und am Handy, gleicher Zustand.</p>
     <ul><li>Szenen: Tag, Abend, Reinigung, Nacht, Event</li><li>Lichtplan zum Antippen</li><li>verschiedene Bussysteme, z. B. KNX</li></ul>
     <button class="btn ton" onclick="spiel(this)">🔊 Szene mit Ton</button>
@@ -324,39 +576,39 @@ D.querySelectorAll('#kap .chip').forEach(function(c){c.addEventListener('click',
 </div>
 <div id="fFolgt" hidden>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">02<small> / 13</small></div><h3>🅿 Parken</h3><p>Jeder Platz, jede Tafel, jede Stunde – mit Zeitreise.</p></div>
+    <div class="txt"><div class="nr">02<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fParken"/></svg> Parken</h3><p>Jeder Platz, jede Tafel, jede Stunde – mit Zeitreise.</p></div>
     <div class="stage"><img src="../bilder/rundgang/parken.webp" alt=""><video src="../bilder/rundgang/parken.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">03<small> / 13</small></div><h3>☀ Solar</h3><p>Ertrag live und im Vergleich.</p></div>
+    <div class="txt"><div class="nr">03<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fSolar"/></svg> Solar</h3><p>Ertrag live und im Vergleich.</p></div>
     <div class="stage"><img src="../bilder/rundgang/solar.webp" alt=""><video src="../bilder/rundgang/solar.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">04<small> / 13</small></div><h3>🚻 WC &amp; Reinigung</h3><p>Gereinigt wird, wenn es nötig ist.</p></div>
+    <div class="txt"><div class="nr">04<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fWC"/></svg> WC &amp; Reinigung</h3><p>Gereinigt wird, wenn es nötig ist.</p></div>
     <div class="stage"><img src="../bilder/rundgang/wc.webp" alt=""><video src="../bilder/rundgang/wc.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">08<small> / 13</small></div><h3>⚡ Energie &amp; Wasser</h3><p>Auffälligkeiten sofort sehen.</p></div>
+    <div class="txt"><div class="nr">08<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fEnergie"/></svg> Energie &amp; Wasser</h3><p>Auffälligkeiten sofort sehen.</p></div>
     <div class="stage"><img src="../bilder/rundgang/energie.webp" alt=""><video src="../bilder/rundgang/energie.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">09<small> / 13</small></div><h3>🛠 Wartungsmatrix</h3><p>Jede Wartung im Jahr – fällig, erledigt, versäumt.</p></div>
+    <div class="txt"><div class="nr">09<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fWartung"/></svg> Wartungsmatrix</h3><p>Jede Wartung im Jahr – fällig, erledigt, versäumt.</p></div>
     <div class="stage"><img src="../bilder/rundgang/wartung.webp" alt=""><video src="../bilder/rundgang/wartung.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">10<small> / 13</small></div><h3>✉ Berichte</h3><p>Berichte kommen automatisch – per E-Mail, wann Sie wollen.</p></div>
+    <div class="txt"><div class="nr">10<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fBericht"/></svg> Berichte</h3><p>Berichte kommen automatisch – per E-Mail, wann Sie wollen.</p></div>
     <div class="stage"><img src="../bilder/rundgang/berichte.webp" alt=""><video src="../bilder/rundgang/berichte.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">11<small> / 13</small></div><h3>📊 Geschäftsführung</h3><p>Heute im Vergleich – am PC und als eigene Ansicht am Handy.</p></div>
+    <div class="txt"><div class="nr">11<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fChart"/></svg> Geschäftsführung</h3><p>Heute im Vergleich – am PC und als eigene Ansicht am Handy.</p></div>
     <div class="stage"><img src="../bilder/rundgang/geschaeftsfuehrung.webp" alt=""><video src="../bilder/rundgang/geschaeftsfuehrung.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">12<small> / 13</small></div><h3>🔒 Sicherheit</h3><p>Ihre Daten bleiben geschützt – vor Ort oder in der Cloud.</p></div>
+    <div class="txt"><div class="nr">12<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fSchild"/></svg> Sicherheit</h3><p>Ihre Daten bleiben geschützt – vor Ort oder in der Cloud.</p></div>
     <div class="stage"><img src="../bilder/rundgang/sicherheit.webp" alt=""><video src="../bilder/rundgang/sicherheit.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
   <section class="station" style="--c:#1f5f4b">
-    <div class="txt"><div class="nr">13<small> / 13</small></div><h3>✓ Nutzen</h3><p>Ein System statt vieler – für alle im Haus.</p></div>
+    <div class="txt"><div class="nr">13<small> / 13</small></div><h3><svg class="sym" aria-hidden="true" viewBox="0 0 64 64"><use href="#fStern"/></svg> Nutzen</h3><p>Ein System statt vieler – für alle im Haus.</p></div>
     <div class="stage"><img src="../bilder/rundgang/nutzen.webp" alt=""><video src="../bilder/rundgang/nutzen.mp4" controls playsinline preload="none"></video><button class="btn s zu" onclick="zu(this)">✕</button></div>
   </section>
 </div>

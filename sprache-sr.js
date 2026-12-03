@@ -271,7 +271,7 @@ window.objektorSprache.sr={t:{
 "✉ Berichte": "✉ Izveštaji",
 "📊 Geschäftsführung": "📊 Uprava",
 "🔒 Sicherheit": "🔒 Bezbednost",
-"✓ Nutzen": "✓ Koristi",
+"✓ Nutzen": "✓ Koristi", "Nutzen": "Koristi",
 "Der Rundgang durch BDS": "Obilazak kroz BDS",
 "Jede Station mit Standbild zum Antippen. Mit dem Knopf läuft die Szene aus der Präsentation, mit Ton.": "Svaka stanica ima sliku koju možete dodirnuti. Dugme pokreće scenu iz prezentacije, sa zvukom.",
 "Besucherzählung": "Brojanje posetilaca",

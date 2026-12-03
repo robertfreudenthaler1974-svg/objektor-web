@@ -271,7 +271,7 @@ window.objektorSprache.it={t:{
 "✉ Berichte": "✉ Report",
 "📊 Geschäftsführung": "📊 Direzione",
 "🔒 Sicherheit": "🔒 Sicurezza",
-"✓ Nutzen": "✓ Vantaggi",
+"✓ Nutzen": "✓ Vantaggi", "Nutzen": "Vantaggi",
 "Der Rundgang durch BDS": "Il tour di BDS",
 "Jede Station mit Standbild zum Antippen. Mit dem Knopf läuft die Szene aus der Präsentation, mit Ton.": "Ogni tappa ha un'immagine da toccare. Con il pulsante parte la scena della presentazione, con audio.",
 "Besucherzählung": "Conteggio visitatori",

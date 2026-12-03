@@ -271,7 +271,7 @@ window.objektorSprache.en={t:{
 "✉ Berichte": "✉ Reports",
 "📊 Geschäftsführung": "📊 Management",
 "🔒 Sicherheit": "🔒 Security",
-"✓ Nutzen": "✓ Benefits",
+"✓ Nutzen": "✓ Benefits", "Nutzen": "Benefits",
 "Der Rundgang durch BDS": "The tour through BDS",
 "Jede Station mit Standbild zum Antippen. Mit dem Knopf läuft die Szene aus der Präsentation, mit Ton.": "Every station has an image you can tap. The button plays the scene from the presentation, with sound.",
 "Besucherzählung": "Visitor counting",

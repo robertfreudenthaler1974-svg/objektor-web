@@ -271,7 +271,7 @@ window.objektorSprache.hu={t:{
 "✉ Berichte": "✉ Jelentések",
 "📊 Geschäftsführung": "📊 Vezetés",
 "🔒 Sicherheit": "🔒 Biztonság",
-"✓ Nutzen": "✓ Előnyök",
+"✓ Nutzen": "✓ Előnyök", "Nutzen": "Előnyök",
 "Der Rundgang durch BDS": "Bemutató a BDS-en keresztül",
 "Jede Station mit Standbild zum Antippen. Mit dem Knopf läuft die Szene aus der Präsentation, mit Ton.": "Minden állomáson megérinthető kép van. A gombbal elindul a jelenet a bemutatóból, hanggal.",
 "Besucherzählung": "Látogatószámlálás",
