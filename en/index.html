@@ -1661,6 +1661,78 @@ nav a.nav-demo:hover{color:#fff;filter:brightness(1.1)}
 #appBild[data-app="hell"] .fv-nav span{color:#161D26}
 #appBild[data-app="hell"] .fv-nav span.an{background:#EAEEF4;color:#1659A7}
 @media (prefers-reduced-motion:reduce){#appBild .fv-tipp,#appBild .fv-stern,#appBild .fv-punkt,#appBild .fv-st .fv-esc{animation:none}}
+
+/* Zuhause-Handy mit den Oberflaechen aus den Zuhause-Videos (VON CLAUDE 02.12.2026) */
+#appBild .zv-tel .schirm.fv{height:612px}
+#appBild .zv-body{position:absolute;left:0;right:0;top:34px;bottom:0;padding:0 9px 70px;overflow-y:auto;scrollbar-width:none}
+#appBild .zv-body::-webkit-scrollbar{display:none}
+#appBild .zv-kopf{display:flex;align-items:center;justify-content:center;position:relative;padding:4px 0 9px}
+#appBild .zv-kopf b{font-size:13px;font-weight:700}
+#appBild .zv-kopf .fv-rund{position:absolute;left:0;top:2px}
+#appBild .zv-kopf .zv-live{margin-left:5px;background:#d93a32;color:#fff;font-size:6.5px;font-weight:800;padding:1px 4px;border-radius:3px}
+#appBild .zv-zwei{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#appBild .zv-drei3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#appBild .fv .zv-k{display:block;background:#111318;border:1px solid #23272e;border-radius:10px;padding:6px 7px;min-width:0;text-align:left}
+#appBild .zv-k b{display:block;font-size:9px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appBild .zv-k small{display:block;font-size:7.5px;color:#7d8692}
+#appBild .zv-k .zv-gross{font-size:15px;font-weight:800;margin-top:1px}
+#appBild .zv-chips{display:flex;gap:4px;margin-bottom:6px}
+#appBild .fv .zv-chip{flex:1;text-align:center;font-size:7.5px;font-weight:600;padding:5px 2px;border-radius:12px;background:#111318;border:1px solid #23272e;color:#c6ccd4;white-space:nowrap}
+#appBild .fv .zv-chip.an{background:#f2f4f6;color:#10171f;border-color:#f2f4f6}
+#appBild .zv-bar{height:3px;border-radius:2px;background:#23272e;margin-top:4px;overflow:hidden}
+#appBild .zv-bar i{display:block;height:100%;border-radius:2px}
+#appBild .zv-pkt{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;vertical-align:1px}
+/* Farben je Modul */
+#appBild .fv .fv-t.gelb{background:linear-gradient(#2b2410,#1a160b);border-color:#c9a227;box-shadow:0 0 14px rgba(245,197,66,.25)}
+#appBild .fv-t.gelb svg,#appBild .fv-t.gelb b{color:#f5c542}
+#appBild .fv .fv-t.orange{background:linear-gradient(#2b1a10,#1a110b);border-color:#c8702e;box-shadow:0 0 14px rgba(240,138,60,.28)}
+#appBild .fv-t.orange svg,#appBild .fv-t.orange b{color:#f08a3c}
+#appBild .fv-t.grau{opacity:.8}
+#appBild .zv-gelb{color:#f5c542}#appBild .zv-gruen{color:#5fe0a0}#appBild .zv-blau{color:#7fb0ff}#appBild .zv-orange{color:#f08a3c}#appBild .zv-rotx{color:#ff7b70}
+#appBild .zv-gelb-st .fv-status b{color:#f5c542;text-shadow:0 0 14px rgba(245,197,66,.5)}
+#appBild .zv-gelb-st .fv-lab em,#appBild .zv-gelb-st .fv-status small{color:#f5c542}
+#appBild .zv-or-st .fv-status b{color:#f08a3c;text-shadow:0 0 14px rgba(240,138,60,.55)}
+#appBild .zv-or-st .fv-lab em,#appBild .zv-or-st .fv-status small{color:#f08a3c}
+#appBild .fv-st .zv-haus .fv-ln{stroke:#ff5a4f}#appBild .fv-st .zv-haus .fv-fen{stroke:#ff5a4f;fill:#2a1010}
+#appBild .zv-melder{animation:fvBlink 1s infinite}
+/* Kameras */
+#appBild .fv .zv-kam{position:relative;display:block;width:100%;border-radius:9px;overflow:hidden;border:1px solid #23272e;background:#0b0f18;aspect-ratio:16/10}
+#appBild .zv-kam svg{position:absolute;inset:0;width:100%;height:100%}
+#appBild .zv-kam .zv-l{position:absolute;left:4px;top:4px;font-size:6.5px;font-weight:700;color:#fff;display:flex;gap:3px;align-items:center}
+#appBild .zv-kam .zv-l i{font-style:normal;background:#d93a32;padding:1px 3px;border-radius:2px;font-size:6px}
+#appBild .zv-kam .zv-u{position:absolute;right:4px;top:4px;font:600 6.5px ui-monospace,Consolas,monospace;color:#fff}
+#appBild .zv-kam .zv-c{position:absolute;right:4px;bottom:3px;font:600 5.5px ui-monospace,Consolas,monospace;color:#cfd6dd}
+#appBild .fv .zv-kam.gross{aspect-ratio:4/3.4;border-radius:0;margin:0 -9px;width:calc(100% + 18px)}
+#appBild .fv .zv-tag{display:inline-block;font-size:7.5px;padding:3px 8px;border-radius:10px;background:#111318;border:1px solid #23272e;margin:6px 4px 0 0}
+#appBild .zv-tag.gr{color:#5fe0a0;border-color:#1f5a40;background:#0e1f17}
+/* Bewaesserung */
+#appBild .fv .zv-zone{position:relative;display:block;background:linear-gradient(#1b2436,#141a26);border:1px solid #2a3448;border-radius:10px;padding:7px 8px;margin-bottom:5px;height:46px;width:100%}
+#appBild .fv .zv-zone.lauf{border-color:#4d8ef0;box-shadow:0 0 10px rgba(77,142,240,.3)}
+#appBild .zv-zone b{font-size:9.5px}
+#appBild .zv-zone small{position:absolute;left:8px;bottom:6px;font-size:7px;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:8px}
+#appBild .zv-zone .zv-rund{position:absolute;right:8px;top:7px;width:30px;height:30px;border-radius:50%;background:#0e1320;border:2px solid #3a4560;display:grid;place-items:center;font-size:7.5px;font-weight:800;line-height:1.05;text-align:center}
+#appBild .zv-zone.lauf .zv-rund{border-color:#4d8ef0}
+#appBild .fv .zv-stop{display:flex;align-items:center;gap:8px;width:100%;border-radius:10px;padding:7px 9px;margin-top:5px;background:linear-gradient(#3a1414,#2a0e0e);border:1px solid #8a2a26}
+#appBild .zv-stop b{font-size:9.5px}#appBild .zv-stop small{display:block;font-size:7.5px;color:#d0b3b0}
+#appBild .zv-regen{display:flex;align-items:center;gap:8px;border-radius:10px;padding:7px 9px;margin-top:5px;background:#0e1f17;border:1px solid #1f5a40}
+#appBild .zv-regen b{font-size:9px}#appBild .zv-regen small{display:block;font-size:7.5px;color:#9fc7b3}
+/* Heizung */
+#appBild .zv-blatt{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#16181d;border-top:1px solid #2a2e36;border-radius:16px 16px 0 0;padding:10px 14px 18px;transform:translateY(100%);transition:transform .35s}
+#appBild .zv-blatt.auf{transform:none}
+#appBild .zv-blatt .zv-ring{width:120px;height:120px;margin:6px auto;position:relative}
+#appBild .zv-blatt .zv-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}
+#appBild .zv-pm{display:flex;justify-content:center;gap:40px;margin-top:4px}
+#appBild .fv .zv-pm button{width:34px;height:34px;border-radius:50%;background:#23272e;display:grid;place-items:center;font-size:18px;color:#e8eef4}
+#appBild .fv .zv-pm button+button{background:transparent;border:2px solid #f08a3c;color:#f08a3c}
+/* Hell */
+#appBild[data-app="hell"] .fv .zv-k,#appBild[data-app="hell"] .fv .zv-chip{background:#FFFFFF;border-color:#C9D2DB;color:#10171F}
+#appBild[data-app="hell"] .fv .zv-chip.an{background:#10171F;color:#fff;border-color:#10171F}
+#appBild[data-app="hell"] .zv-k small{color:#5B6775}
+#appBild[data-app="hell"] .zv-blatt{background:#FFFFFF;border-color:#D5DBE1}
+#appBild[data-app="hell"] .zv-tag{background:#fff;border-color:#C9D2DB}
+#appBild[data-app="hell"] .zv-gelb,#appBild[data-app="hell"] .fv-t.gelb b,#appBild[data-app="hell"] .fv-t.gelb svg{color:#9a6b00}
+#appBild .zv-nav{left:6px;right:6px;transform:none;justify-content:space-between}
+#appBild .zv-nav span{padding:5px 3px;flex:1;font-size:7px}
 </style>
 </head>
 <body>
@@ -1830,36 +1902,7 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
       <div id="fvEvs"><div class="fv-ev"><span class="fv-z">07:58</span><span class="fv-dot" style="background:#5fe0a0"></span><span>Daily ticket done · WC E1</span></div></div>
       <div class="fv-nav"><span class="an"><svg viewBox="0 0 24 24"><path d="M12 3 2.5 11.2h2.8V21h5.2v-6h3v6h5.2v-9.8h2.8z"/></svg>Start</span><span><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 6.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM5 10v9h14v-9z"/><rect x="7" y="2" width="2.2" height="5" rx="1.1"/><rect x="14.8" y="2" width="2.2" height="5" rx="1.1"/></svg>Duty</span><span><svg viewBox="0 0 24 24"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z"/></svg>Systems</span><span><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V10a2 2 0 0 0 0 4v3.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V14a2 2 0 0 0 0-4z"/></svg>Ticket</span><span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Symcon</span></div>
     </div><figcaption>Business · home screen · tap to try</figcaption></figure>
-    <figure class="telefon foto raumbild"><div class="schirm">
-      <div class="r-status"><span>19:12</span><span>5G ▮</span></div>
-        <div class="r-kopf"><i>‹</i><b>Light</b><em id="lrGesamt">4 of 6 on</em></div>
-        <div id="lichtDemo" aria-label="Light with room image – try it: tapping the image switches the light">
-          <div class="lr-tz"><span>GROUPS</span><span data-lrzahl="g"></span></div>
-          <div class="lr-teil"><div class="lr-buehne" data-art="g"></div><div class="lr-namen" data-art="g"></div></div>
-          <div class="lr-dimmer" data-art="g"></div>
-          <div class="lr-tz"><span>COVE</span><span data-lrzahl="v"></span></div>
-          <div class="lr-teil"><div class="lr-buehne" data-art="v"></div><div class="lr-namen" data-art="v"></div></div>
-          <div class="lr-dimmer" data-art="v"></div>
-        </div>
-        <div class="lr-pop" id="lrPop" hidden><div class="lr-blatt" role="dialog" aria-label="Dimmer">
-          <div class="lr-bk"><div><b id="lrPName">TV</b><small id="lrPArt">Group · 25 %</small></div><button type="button" data-lr="zu">Close</button></div>
-          <div class="lr-mini" id="lrMini"></div>
-          <details class="lr-start"><summary><span>Start value</span><b id="lrPStart">55 %</b></summary><div>
-            <p>With this value the light comes on when you tap the room image.</p>
-            <button type="button" data-st="-5">−</button><button type="button" data-st="5">+</button><button type="button" data-lr="uebernehmen">= use current brightness</button></div></details>
-          <div class="lr-bz"><i><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></i><span id="lrPWert2" style="font-size:9px"></span>
-            <div class="lr-ea"><button type="button" data-ea="1">On</button><button type="button" data-ea="0">Off</button></div></div>
-          <div class="lr-schritt"><button type="button" data-d="-5">−5</button><button type="button" data-d="-1">−1</button><b id="lrPWert">25 %</b><button type="button" data-d="1">+1</button><button type="button" data-d="5">+5</button></div>
-          <input type="range" min="0" max="100" step="1" id="lrRegler" aria-label="Brightness">
-          <div class="lr-tasten" id="lrTasten"></div>
-        </div></div>
-      <nav class="app-leiste" aria-label="App menu">
-        <span><svg viewBox="0 0 24 24"><path d="M12 3 2.5 11.2h2.8V21h5.2v-6h3v6h5.2v-9.8h2.8z"/></svg>Start</span>
-        <span class="an"><svg viewBox="0 0 24 24"><path d="M9 18h6v1.2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM10 21.2h4M12 2.5a6.5 6.5 0 0 0-4.2 11.4c.8.7 1.2 1.6 1.2 2.6h6c0-1 .4-1.9 1.2-2.6A6.5 6.5 0 0 0 12 2.5z"/></svg>Light</span>
-        <span><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M17 10.5 22 7v10l-5-3.5z"/></svg>Camera</span>
-        <span><svg viewBox="0 0 24 24"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.8h-6.6z"/></svg>Energy</span>
-      </nav>
-    </div><figcaption>Home · tap to try</figcaption></figure>
+    <figure class="telefon zv-tel"><div class="schirm fv" id="zvSc"><div class="fv-push" aria-live="polite"><div class="fv-pic">BDS</div><div><b></b><small></small></div></div><div class="fv-sb"><span>19:12</span><span>5G ▮</span></div><div class="zv-body"></div><div class="zv-blatt" role="dialog" aria-label="Room"></div><div class="fv-nav zv-nav"><span data-zv="alarm"><svg viewBox="0 0 24 24"><path d="M12 2l8 3.4v5.8c0 5.2-3.4 8.6-8 10.8-4.6-2.2-8-5.6-8-10.8V5.4z"/></svg>Alarm</span><span data-zv="licht"><svg viewBox="0 0 24 24"><path d="M9 18h6v1.2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM12 2.5a6.5 6.5 0 0 0-4.2 11.4c.8.7 1.2 1.6 1.2 2.6h6c0-1 .4-1.9 1.2-2.6A6.5 6.5 0 0 0 12 2.5z"/></svg>Light</span><span data-zv="kamera"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M17 10.5 22 7v10l-5-3.5z"/></svg>Camera</span><span data-zv="solar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z"/></svg>Solar</span><span data-zv="heizung"><svg viewBox="0 0 24 24"><path d="M9.5 14.5V5a2.5 2.5 0 0 1 5 0v9.5a5 5 0 1 1-5 0z"/></svg>Heating</span><span data-zv="wasser"><svg viewBox="0 0 24 24"><path d="M12 2c3.5 4.6 7 8.2 7 12.5a7 7 0 0 1-14 0C5 10.2 8.5 6.6 12 2z"/></svg>Water</span></div></div><figcaption>Home · tap to try</figcaption></figure>
   </div>
   <div class="app-schalter" role="group" aria-label="Switch app view">
     <span>This is what the app looks like:</span>
@@ -2690,6 +2733,159 @@ S.addEventListener('click',function(e){var t=e.target.closest('button,.fv-nav sp
 });
 S.querySelectorAll('.fv-nav span').forEach(function(s){s.setAttribute('role','button');s.tabIndex=0});
 S.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.fv-nav span')){e.preventDefault();e.target.click()}});
+})();
+/* Zuhause-Handy: Oberflaechen aus den Zuhause-Videos, unten zum Durchschalten (VON CLAUDE 02.12.2026) */
+(function(){var S=document.getElementById('zvSc');if(!S)return;var B=document.getElementById('appBild');
+var body=S.querySelector('.zv-body'),nav=S.querySelector('.fv-nav'),push=S.querySelector('.fv-push'),blatt=S.querySelector('.zv-blatt');
+function zwei(n){return(n<10?'0':'')+n}
+function uhr(s){var d=new Date();return zwei(d.getHours())+':'+zwei(d.getMinutes())+(s?':'+zwei(d.getSeconds()):'')}
+function zahl(x){return x.toFixed(1).replace('.',',')}
+function zeigPush(a,b,f){push.querySelector('b').textContent=a;push.querySelector('small').textContent=b;push.querySelector('.fv-pic').style.background=f;push.classList.add('zeigen');clearTimeout(push.t);push.t=setTimeout(function(){push.classList.remove('zeigen')},2800)}
+function svg(p){return'<svg viewBox="0 0 24 24">'+p+'</svg>'}
+var IC={unscharf:'<path d="M7 11V8a5 5 0 0 1 9.6-2"/><rect x="5" y="11" width="14" height="10" rx="2"/>',zuhause:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/>',scharf:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ sonne:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',mond:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',koffer:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3"/>',
+ uhr:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',hand:'<path d="M8 12V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7c0 4-3 7-6 7s-5-2-6.5-5L3 11a1.5 1.5 0 0 1 2.5-1.5L8 13"/>',
+ tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',buch:'<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',party:'<path d="M12 3l2 5 5 .5-4 3.5 1.5 5L12 14l-4.5 3 1.5-5-4-3.5 5-.5z"/>',aus:'<path d="M12 3v8"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/>',abend:'<path d="M3 18h18M6 14a6 6 0 0 1 12 0"/>'};
+var A={modus:'unscharf',aus:false,melder:[['Terrasse',1],['Wohnzimmer',1],['Eingang',1],['Küche',1],['Obergeschoss',1],['Garage',1]],ev:[['19:12','#5fe0a0','Unscharf geschaltet']]};
+var L={raum:0,R:[['Wohnzimmer',[['Hell','sonne'],['Abend','abend'],['Kino','tv'],['Lesen','buch'],['Party','party'],['Aus','aus']],2,[['Decke',0],['Voute',10],['Stehlampe',0],['TV-Licht',50]]],
+ ['Küche',[['Hell','sonne'],['Kochen','abend'],['Essen','abend'],['Gemütlich','mond'],['Nachtlicht','mond'],['Aus','aus']],2,[['Decke',0],['Pendel',70],['Unterbau',30]]],
+ ['Schlafzimmer',[['Hell','sonne'],['Lesen','buch'],['Gemütlich','mond'],['Aufwachen','sonne'],['Gute Nacht','mond'],['Aus','aus']],1,[['Decke',0],['Nachttisch',60],['Boden',0]]],
+ ['Garten',[['Alles ein','sonne'],['Terrasse','abend'],['Weg','abend'],['Pool','party'],['Party','party'],['Aus','aus']],5,[['Lichterkette',0],['Bäume',0],['Weg',0],['Pool',0]]]]};
+var SZW={Hell:100,'Alles ein':100,Aus:0,Kino:30,Abend:45,Lesen:70,Party:80,Kochen:90,Essen:60,'Gemütlich':35,Nachtlicht:10,Aufwachen:50,'Gute Nacht':5,Terrasse:80,Weg:60,Pool:70};
+var K={gross:-1,steht:false,N:[['Haustür','CAM 01'],['Garage','CAM 02'],['Einfahrt','CAM 03'],['Terrasse','CAM 04'],['Garten','CAM 05']]};
+var SO={tab:'jetzt',pv:6.1,akku:92};
+var H={modus:'komfort',auf:-1,R:[['Wohnzimmer',20.5,21],['Küche',21,21],['Bad',22.4,23],['Schlafzimmer',18.6,19],['Kinderzimmer',20.5,21],['Büro',20,20.5]]};
+var W={modus:'auto',stop:false,Z:[['Rasen',20,0],['Beet',15,0],['Terrasse',10,0],['Böschung',25,0]]};
+var akt='alarm';
+function kopf(t,live){return'<div class="zv-kopf"><span class="fv-rund" data-back role="button" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span><b>'+t+'</b>'+(live?'<span class="zv-live">LIVE</span>':'')+'</div>'}
+function lab(a,b,em){return'<div class="fv-lab"><span>'+a+'</span>'+(em?'<em>'+b+'</em>':b?'<small>'+b+'</small>':'')+'</div>'}
+function evs(l){return l.slice(0,2).map(function(e){return'<div class="fv-ev"><span class="fv-z">'+e[0]+'</span><span class="fv-dot" style="background:'+e[1]+'"></span><span>'+e[2]+'</span></div>'}).join('')}
+function himmel(id){return'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1222"/><stop offset="1" stop-color="#101a2e"/></linearGradient></defs><rect width="220" height="150" fill="url(#'+id+')"/>'+
+ '<circle class="fv-stern" cx="18" cy="14" r=".7"/><circle class="fv-stern" cx="46" cy="26" r=".6" style="animation-delay:.7s"/><circle class="fv-stern" cx="150" cy="12" r=".5" style="animation-delay:2s"/><circle class="fv-stern" cx="76" cy="10" r=".5" style="animation-delay:1.4s"/><circle class="fv-stern" cx="206" cy="44" r=".6" style="animation-delay:1s"/>'}
+function mond(){return'<path d="M190 12a8 8 0 1 0 6 13 6.5 6.5 0 1 1-6-13z" fill="#e8eef4"/>'}
+/* ---------- Alarm ---------- */
+function vAlarm(){var st=A.aus?'st':A.modus==='unscharf'?'ok':'pl',G={unscharf:['Unscharf','alles frei'],zuhause:['Zu Hause','außen aktiv'],scharf:['Scharf','alles aktiv']};
+ var gross=A.aus?'Alarm':A.modus==='unscharf'?'Alles OK':G[A.modus][0],klein=A.aus?'ausgelöst: Terrasse':A.modus==='unscharf'?'Alle Melder ruhig':A.modus==='scharf'?'Alle Melder überwacht':'Außen aktiv · innen frei';
+ var aktiv=A.melder.filter(function(m,i){return A.modus==='scharf'||(A.modus==='zuhause'&&(i===0||i===2||i===5))}).length;
+ return'<div class="zv-st fv-'+st+'">'+kopf('Alarmanlage')+'<div class="fv-drei">'+['unscharf','zuhause','scharf'].map(function(k){var an=A.modus===k;return'<button type="button" class="fv-t'+(an?(A.aus?' rot':k==='unscharf'?'':' blau'):'')+'" data-al="'+k+'">'+svg(IC[k])+'<b>'+G[k][0]+'</b><small>'+G[k][1]+'</small>'+(k==='scharf'&&A.modus==='unscharf'?'<span class="fv-tipp"></span>':'')+'</button>'}).join('')+'</div>'+
+ lab('Anlage',A.aus?'Alarm':G[A.modus][0],1)+
+ '<div class="fv-bild"><svg class="fv-sz" viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+himmel('zvAH')+mond()+
+  '<rect y="104" width="220" height="46" fill="#08100c"/><g class="zv-haus">'+
+  '<path class="fv-ln" d="M18 104V92M28 104V92M38 104V92M14 96h28" style="opacity:.6"/>'+
+  '<path class="fv-ln" d="M56 58 106 28l50 30"/><path class="fv-ln" d="M62 104V55M150 104V55M62 78h88"/>'+
+  '<rect class="fv-fen" x="70" y="62" width="18" height="12"/><rect class="fv-fen" x="98" y="62" width="16" height="12"/><rect class="fv-fen" x="124" y="62" width="18" height="12"/>'+
+  '<rect class="fv-fen" x="70" y="84" width="20" height="14"/><rect class="fv-fen" x="124" y="84" width="18" height="14"/><rect class="fv-fen" x="100" y="84" width="12" height="20"/>'+
+  '<rect class="fv-warm" x="71" y="85" width="18" height="12" style="opacity:'+(A.modus==='scharf'?.15:.5)+'"/><rect class="fv-warm" x="99" y="63" width="14" height="10" style="opacity:'+(A.modus==='scharf'?.1:.4)+'"/>'+
+  '<path class="fv-ln" d="M150 80h40v24M150 84h40"/><path class="fv-ln" d="M156 104V90h28v14M156 95h28" style="opacity:.5"/>'+
+  '<path d="M106 38l6 2.6v4.2c0 3.4-2.6 5.2-6 6.2-3.4-1-6-2.8-6-6.2v-4.2z" fill="none" stroke="'+(A.aus?'#ff5a4f':'#7fb0ff')+'" stroke-width="1"/></g>'+
+  (A.aus?'<g class="zv-melder"><circle cx="36" cy="116" r="11" fill="#ff5a4f" fill-opacity=".2" stroke="#ff5a4f"/><circle cx="36" cy="116" r="3" fill="#ff5a4f"/></g>':'')+
+ '</svg><div class="fv-status"><b>'+gross+'</b><small>'+klein+'</small></div></div>'+
+ lab('Melder',A.aus?'1 ausgelöst':aktiv+' aktiv · '+(6-aktiv)+' aus')+
+ '<div class="zv-drei3">'+A.melder.map(function(m,i){var on=A.modus==='scharf'||(A.modus==='zuhause'&&(i===0||i===2||i===5)),rot=A.aus&&i===0;
+  return'<button type="button" class="fv-m'+(rot?' rot':'')+'" data-melder="'+i+'"><i>'+svg(i%3===1?'<circle cx="12" cy="12" r="2"/><path d="M7 8a7 7 0 0 0 0 8M17 8a7 7 0 0 1 0 8"/>':'<rect x="7" y="4" width="10" height="16" rx="1"/>')+'</i><span><b>'+m[0]+'</b><small'+(on||rot?'':' class="aus" style="color:#8e97a3"')+'>'+(rot?'ausgelöst':on?'aktiv':'aus')+'</small></span></button>'}).join('')+'</div>'+
+ lab('Ereignisse')+evs(A.ev)+'</div>'}
+/* ---------- Licht ---------- */
+function vLicht(){var r=L.R[L.raum],ein=r[3].filter(function(x){return x[1]>0}).length,sz=r[1][r[2]][0];
+ var farbe=sz==='Kino'?'#4d8ef0':sz==='Party'?'#c04ee0':'#f0b860',hell=Math.max.apply(null,r[3].map(function(x){return x[1]}))/100;
+ return kopf('Licht')+'<div class="zv-chips">'+L.R.map(function(x,i){return'<button type="button" class="zv-chip'+(i===L.raum?' an':'')+'" data-raum="'+i+'">'+x[0]+'</button>'}).join('')+'</div>'+
+ lab('Szenen')+'<div class="zv-drei3">'+r[1].map(function(s,i){return'<button type="button" class="fv-t'+(i===r[2]?' blau':'')+'" data-szene="'+i+'" style="padding:6px 2px 5px">'+svg(IC[s[1]])+'<b style="font-size:8.5px">'+s[0]+'</b></button>'}).join('')+'</div>'+
+ lab(r[0],ein+' von '+r[3].length+' ein')+
+ '<div class="fv-bild" style="height:112px"><svg viewBox="0 0 220 112" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" aria-hidden="true"><defs><radialGradient id="zvLG"><stop offset="0" stop-color="'+farbe+'" stop-opacity=".7"/><stop offset="1" stop-color="'+farbe+'" stop-opacity="0"/></radialGradient></defs>'+
+  '<rect width="220" height="112" fill="#0c1018"/><rect y="86" width="220" height="26" fill="#10141c"/>'+
+  '<ellipse cx="110" cy="40" rx="120" ry="60" fill="url(#zvLG)" opacity="'+hell+'"/>'+
+  '<path d="M0 14h220" stroke="'+farbe+'" stroke-width="2" opacity="'+(r[3][1]&&r[3][1][1]?.8:.15)+'"/>'+
+  '<rect x="18" y="22" width="30" height="58" fill="#13203a" stroke="#3a5a90" stroke-width=".8"/><circle cx="36" cy="34" r="2.5" fill="#e8eef4"/>'+
+  '<rect x="86" y="40" width="44" height="26" rx="1" fill="#05070b" stroke="#3a4560"/>'+(sz==='Kino'?'<rect x="88" y="42" width="40" height="22" fill="#1d3f7a" opacity=".8"/>':'')+
+  '<rect x="138" y="72" width="60" height="16" rx="4" fill="#1a1f2a" stroke="#2c3446"/><path d="M188 30v58M182 30h12" stroke="#3a4560" stroke-width="1.2"/>'+
+ '</svg></div>'+
+ lab('Lichter')+'<div class="zv-zwei">'+r[3].map(function(x,i){return'<button type="button" class="zv-k" data-lampe="'+i+'"><b><span class="zv-pkt" style="background:'+(x[1]?farbe:'#3a3f48')+'"></span>'+x[0]+'<span style="float:right;font-weight:500;color:#8e97a3">'+(x[1]?x[1]+' %':'aus')+'</span></b><div class="zv-bar"><i style="width:'+x[1]+'%;background:'+farbe+'"></i></div></button>'}).join('')+'</div>'}
+/* ---------- Kameras ---------- */
+function kamBild(i){var t=[
+ '<rect width="160" height="100" fill="#141a2a"/><rect x="52" y="18" width="56" height="82" fill="#1e2536"/><rect x="62" y="28" width="16" height="72" fill="#2a2018"/><rect x="82" y="28" width="16" height="72" fill="#2a2018"/><circle cx="104" cy="30" r="14" fill="#ffd28a" opacity=".25"/><circle cx="104" cy="30" r="3" fill="#ffd28a"/><circle cx="40" cy="86" r="8" fill="#16301e"/><circle cx="120" cy="86" r="8" fill="#16301e"/>',
+ '<rect width="160" height="100" fill="#10151f"/><rect x="30" y="20" width="100" height="62" fill="#1a2130" stroke="#2c3446"/><path d="M30 34h100M30 48h100M30 62h100" stroke="#2c3446"/><path d="M60 8l-30 92h100L100 8z" fill="#ffe2a8" opacity=".12"/><rect x="72" y="4" width="16" height="4" fill="#ffd28a"/>',
+ '<rect width="160" height="100" fill="#0b1020"/><rect y="60" width="160" height="40" fill="#121722"/><path d="M30 60l-16 40M80 60v40M130 60l16 40" stroke="#ffd28a" stroke-width="10" opacity=".08"/><circle cx="30" cy="30" r="2" fill="#ffd28a"/><circle cx="80" cy="30" r="2" fill="#ffd28a"/><circle cx="130" cy="30" r="2" fill="#ffd28a"/><rect x="96" y="74" width="40" height="12" rx="4" fill="#1e2433"/>',
+ '<rect width="160" height="100" fill="#0e1322"/><path d="M0 22q40 10 80 0t80 0" stroke="#ffd28a" stroke-dasharray="1 5" stroke-width="2.4" fill="none"/><rect y="66" width="160" height="34" fill="#151a24"/><rect x="56" y="58" width="48" height="10" rx="2" fill="#2a2f3a"/>',
+ '<rect width="160" height="100" fill="#0c1220"/><circle cx="130" cy="20" r="7" fill="#e8eef4" opacity=".8"/><rect y="58" width="160" height="42" fill="#0e1a12"/><path d="M80 58v-24" stroke="#3a3020" stroke-width="2"/><circle cx="80" cy="30" r="12" fill="#163020"/><circle cx="80" cy="70" r="20" fill="#ffd28a" opacity=".1"/>'][i];
+ return'<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+t+'</svg>'}
+function kam(i,g){return'<button type="button" class="zv-kam'+(g?' gross':'')+'" data-kam="'+i+'">'+kamBild(i)+'<span class="zv-l"><i>LIVE</i>'+(g?'':K.N[i][0])+'</span><span class="zv-u">'+uhr(1)+'</span><span class="zv-c">'+K.N[i][1]+'</span></button>'}
+function vKamera(){if(K.gross>=0){var i=K.gross;return kopf(K.N[i][0],1)+kam(i,1)+
+  '<button type="button" class="zv-tag" data-steht>'+(K.steht?'▶ <span>Live</span>':'• <span>Standbild</span>')+'</button><span class="zv-tag gr">WebRTC</span>'+
+  lab('Weitere Kameras')+'<div class="zv-zwei">'+K.N.map(function(k,j){return j===i?'':kam(j)}).join('')+'</div>'}
+ return kopf('Kameras')+lab('Zuhause','5 Kameras live')+kam(0)+'<div class="zv-zwei" style="margin-top:6px">'+[1,2,3,4].map(function(j){return kam(j)}).join('')+'</div>'+
+  lab('Bewegung')+evs([[uhr(),'#f5c542','Bewegung · Haustür'],['19:40','#f5c542','Bewegung · Terrasse']])}
+/* ---------- Solar ---------- */
+function vSolar(){var verbr=2.1,netz=Math.max(0,SO.pv-verbr-(SO.akku<100?2.4:0));
+ var kopfS=kopf('Solar')+'<div class="zv-zwei" style="margin-bottom:2px"><button type="button" class="fv-t'+(SO.tab==='jetzt'?' gelb':'')+'" data-so="jetzt" style="padding:6px"><b>Jetzt</b></button><button type="button" class="fv-t'+(SO.tab==='heute'?' gelb':'')+'" data-so="heute" style="padding:6px"><b>Heute</b></button></div>';
+ if(SO.tab==='heute')return'<div class="zv-gelb-st">'+kopfS+'<div class="zv-zwei" style="margin-top:8px"><div class="zv-k"><small>Ertrag heute</small><div class="zv-gross zv-gelb">31,8 kWh</div></div><div class="zv-k"><small>Eigenverbrauch</small><div class="zv-gross zv-gruen">64 %</div></div></div>'+
+  lab('Verlauf heute','kW')+'<div class="fv-bild" style="height:120px"><svg viewBox="0 0 220 120" style="width:100%;height:100%"><path d="M20 100h190" stroke="#2c3446"/><path d="M20 100C70 100 80 98 100 80S140 20 170 14L170 100z" fill="#f5c542" fill-opacity=".18"/><path d="M20 100C70 100 80 98 100 80S140 20 170 14" stroke="#f5c542" stroke-width="2" fill="none"/><circle cx="170" cy="14" r="3" fill="#f5c542"/><path d="M20 92h150" stroke="#7fb0ff" stroke-dasharray="3 3" opacity=".6"/></svg></div>'+
+  lab('Ereignisse')+evs([['12:41','#f5c542','Akku voll'],['11:58','#f5c542','Spitze 7,2 kW']])+'</div>';
+ return'<div class="zv-gelb-st">'+kopfS+lab('Anlage','SolarEdge',1)+
+ '<div class="fv-bild" style="height:118px"><svg viewBox="0 0 220 118" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%" aria-hidden="true"><rect width="220" height="118" fill="#0d1424"/>'+
+  '<text x="12" y="26" font-size="19" font-weight="800" fill="#f5c542" font-family="Inter,system-ui,sans-serif">'+zahl(SO.pv)+' kW</text><text x="12" y="38" font-size="8" fill="#c9a227" font-family="Inter,system-ui,sans-serif">Erzeugung</text>'+
+  '<circle cx="196" cy="22" r="8" fill="#f5c542"/><path d="M196 8v-4M196 40v-4M182 22h-4M214 22h-4M186 12l-3-3M206 32l3 3M186 32l-3 3M206 12l3-3" stroke="#f5c542" stroke-width="1.5"/>'+
+  '<path d="M80 54l30-20 30 20" stroke="#c9a227" fill="none"/><path d="M84 50h52" stroke="#4d8ef0" stroke-width="5" stroke-dasharray="9 1.5"/>'+
+  '<rect x="86" y="56" width="48" height="36" fill="none" stroke="#c9a227"/><rect x="92" y="64" width="9" height="12" fill="#c9974a"/><rect x="105" y="64" width="9" height="12" fill="#c9974a"/><rect x="118" y="64" width="9" height="12" fill="#c9974a"/>'+
+  '<path d="M30 96l8-34 8 34M32 80h12M34 70h8" stroke="#7fb0ff" fill="none"/><path d="M50 78h34" stroke="#7fb0ff" stroke-dasharray="3 3"/>'+
+  '<path d="M136 78h40" stroke="#5fe0a0" stroke-dasharray="3 3"/><rect x="180" y="62" width="14" height="28" rx="2" fill="none" stroke="#5fe0a0" stroke-width="1.4"/><rect x="182" y="'+(64+24*(1-SO.akku/100))+'" width="10" height="'+(24*SO.akku/100)+'" fill="#5fe0a0"/>'+
+  '<text x="38" y="108" font-size="7" fill="#c6ccd4" text-anchor="middle" font-family="Inter,system-ui,sans-serif">Netz</text><text x="187" y="102" font-size="7" fill="#c6ccd4" text-anchor="middle" font-family="Inter,system-ui,sans-serif">'+Math.round(SO.akku)+' %</text>'+
+ '</svg></div>'+lab('Jetzt')+
+ '<div class="zv-zwei"><div class="zv-k"><small>☀ <span>Erzeugung</span></small><div class="zv-gross zv-gelb">'+zahl(SO.pv)+' kW</div><small>Dach</small></div><div class="zv-k"><small>⌂ <span>Verbrauch</span></small><div class="zv-gross">'+zahl(verbr)+' kW</div><small>Haus</small></div>'+
+ '<div class="zv-k"><small>▮ <span>Akku</span></small><div class="zv-gross zv-gruen">'+Math.round(SO.akku)+' %</div><small>'+(SO.akku<100?'lädt · 2,4 kW':'voll')+'</small><div class="zv-bar"><i style="width:'+SO.akku+'%;background:#5fe0a0"></i></div></div><div class="zv-k"><small>⚡ <span>Netz</span></small><div class="zv-gross zv-blau">'+zahl(netz)+' kW</div><small>Einspeisung</small></div></div>'+
+ lab('Ereignisse')+evs([['11:58','#f5c542','Spitze 7,2 kW'],['07:02','#f5c542','Anlage startet']])+'</div>'}
+/* ---------- Heizung ---------- */
+function vHeizung(){var M={komfort:['Komfort','nach Plan','sonne','orange'],eco:['Eco','alle 18 °C','mond','blau'],urlaub:['Urlaub','alle 15 °C','koffer','grau']},m=M[H.modus],heiz=H.R.filter(function(r){return r[2]>r[1]}).length;
+ var farbe=H.modus==='komfort'?'#f08a3c':H.modus==='eco'?'#7fb0ff':'#8e97a3';
+ return'<div class="'+(H.modus==='komfort'?'zv-or-st':H.modus==='eco'?'fv-pl':'')+'">'+kopf('Heizung')+'<div class="fv-drei">'+Object.keys(M).map(function(k){return'<button type="button" class="fv-t'+(H.modus===k?' '+M[k][3]:'')+'" data-hz="'+k+'">'+svg(IC[M[k][2]])+'<b>'+M[k][0]+'</b><small>'+M[k][1]+'</small></button>'}).join('')+'</div>'+
+ lab('Anlage',m[0],1)+
+ '<div class="fv-bild"><svg class="fv-sz" viewBox="0 0 220 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+himmel('zvHH')+mond()+
+  '<text x="10" y="18" font-size="7" fill="#aeb6c0" font-family="Inter,system-ui,sans-serif">Außen 2,0 °C</text><text x="10" y="27" font-size="7" fill="#aeb6c0" font-family="Inter,system-ui,sans-serif">Vorlauf '+(H.modus==='komfort'?35:28)+' °C</text>'+
+  '<rect y="112" width="220" height="38" fill="#08100c"/><path d="M50 56l60-30 60 30" stroke="'+farbe+'" fill="none" stroke-width="1.2"/><rect x="56" y="56" width="108" height="56" fill="none" stroke="'+farbe+'"/>'+
+  H.R.map(function(r,i){var x=60+(i%3)*34,y=60+Math.floor(i/3)*26;return'<rect x="'+x+'" y="'+y+'" width="32" height="22" fill="'+farbe+'" fill-opacity="'+(r[2]>r[1]?.35:.12)+'" stroke="'+farbe+'" stroke-width=".6"/><text x="'+(x+16)+'" y="'+(y+14)+'" font-size="7.5" fill="#fff" text-anchor="middle" font-family="Inter,system-ui,sans-serif">'+zahl(r[1])+'°</text>'}).join('')+
+ '</svg><div class="fv-status"><b>'+m[0]+'</b><small>'+heiz+' von 6 heizen</small></div></div>'+
+ lab('Räume',heiz+' von 6 heizen')+'<div class="zv-zwei">'+H.R.map(function(r,i){var h=r[2]>r[1];return'<button type="button" class="zv-k" data-raumh="'+i+'"><small>'+r[0]+'</small><div class="zv-gross" style="font-size:13px">'+zahl(r[1])+'°</div><small><span class="'+(h?'zv-orange':'zv-gruen')+'">● <span>'+(h?'heizt':'erreicht')+'</span></span> · <span>Soll '+zahl(r[2])+' °C</span></small></button>'}).join('')+'</div>'+
+ lab('Ereignisse')+evs([['19:10','#f08a3c','Komfort geschaltet']])+'</div>'}
+/* ---------- Bewaesserung ---------- */
+function vWasser(){var lauf=W.Z.filter(function(z){return z[2]>0}).length;
+ return kopf('Bewässerung')+lab('Steuerung',W.modus==='auto'?'Automatik':'Handbetrieb')+
+ '<div class="zv-zwei"><button type="button" class="fv-t'+(W.modus==='auto'?' blau':'')+'" data-wm="auto" style="text-align:left;padding:7px 8px">'+svg(IC.uhr).replace('<svg','<svg style="margin:0 0 3px"')+'<b>Auto</b><small>nach Zeitplan</small></button><button type="button" class="fv-t'+(W.modus==='hand'?' blau':'')+'" data-wm="hand" style="text-align:left;padding:7px 8px">'+svg(IC.hand).replace('<svg','<svg style="margin:0 0 3px"')+'<b>Hand</b><small>selbst starten</small></button></div>'+
+ '<button type="button" class="zv-stop" data-wstop><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:#ff7b70;stroke-width:1.8"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M4 4l16 16"/></svg><span><b>Wasser Stop</b><small>alle Zonen aus</small></span></button>'+
+ '<div class="zv-regen"><svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:#5fe0a0;stroke-width:1.8">'+IC.sonne+'</svg><span><b>Regensensor trocken</b><small>heute kein Regen</small></span></div>'+
+ lab('Zonen · '+(lauf?lauf+' von 4 läuft':'keine läuft'),'antippen = Start / Stopp')+
+ W.Z.map(function(z,i){var l=z[2]>0;return'<button type="button" class="zv-zone'+(l?' lauf':'')+'" data-zone="'+i+'"><b>'+z[0]+'</b><small>'+(l?'läuft noch '+z[2]+' min':'Laufzeit '+z[1]+' min')+'</small><span class="zv-rund">'+(l?z[2]+'<br>min':'Start')+'</span></button>'}).join('')}
+var V={alarm:vAlarm,licht:vLicht,kamera:vKamera,solar:vSolar,heizung:vHeizung,wasser:vWasser};
+function zeige(v,oben){if(v!=='heizung')blatt.classList.remove('auf');akt=v;var y=body.scrollTop;body.innerHTML=V[v]();body.scrollTop=oben?0:y;
+ [].forEach.call(nav.children,function(x){x.classList.toggle('an',x.dataset.zv===v)})}
+/* Klicks */
+S.addEventListener('click',function(e){var t=e.target.closest('[data-zv],[data-al],[data-melder],[data-raum],[data-szene],[data-lampe],[data-kam],[data-steht],[data-so],[data-hz],[data-raumh],[data-wm],[data-wstop],[data-zone],[data-hpm],[data-hfertig],[data-hd],[data-back]');if(!t||!S.contains(t))return;var d=t.dataset;
+ if(d.zv){K.gross=-1;zeige(d.zv,1);return}
+ if(d.back!==undefined){if(akt==='kamera'&&K.gross>=0){K.gross=-1;zeige('kamera',1)}return}
+ if(d.hd!==undefined){var w=B&&B.dataset.app==='hell'?'dunkel':'hell';var b=document.querySelector('.held-rechts .app-schalter button[data-wahl="'+w+'"]');if(b)b.click();return}
+ if(d.al){A.modus=d.al;A.aus=false;var nm={unscharf:'Unscharf',zuhause:'Zu Hause',scharf:'Scharf'}[d.al];A.ev.unshift([uhr(),d.al==='unscharf'?'#5fe0a0':'#4d8ef0',nm+' geschaltet']);zeigPush('BDS · Alarmanlage',nm+' geschaltet',d.al==='unscharf'?'#2e9e6a':'#1f6fd6');zeige('alarm');return}
+ if(d.melder){if(A.modus!=='unscharf'&&+d.melder===0||A.modus==='scharf'){A.aus=true;A.ev.unshift([uhr(),'#ff5a4f',A.melder[+d.melder][0]+' ausgelöst']);A.ev.unshift([uhr(),'#f5c542','Push an 2 Handys']);zeigPush('BDS · Alarm',A.melder[+d.melder][0]+' ausgelöst · '+uhr(),'#c0392b');A.melder.unshift(A.melder.splice(+d.melder,1)[0]);zeige('alarm')}
+  else zeigPush('BDS · Alarmanlage','Zuerst „Scharf“ einschalten','#1f6fd6');return}
+ if(d.raum){L.raum=+d.raum;zeige('licht');return}
+ if(d.szene){var r=L.R[L.raum];r[2]=+d.szene;var w2=SZW[r[1][r[2]][0]]||50;r[3].forEach(function(x,i){x[1]=w2===0?0:Math.max(0,Math.min(100,w2-(i%2?20:0)*(i>1?1:0)))});if(r[1][r[2]][0]==='Kino'){r[3][0][1]=0;r[3][2][1]=0}zeige('licht');return}
+ if(d.lampe){var x=L.R[L.raum][3][+d.lampe];x[1]=x[1]?0:60;zeige('licht');return}
+ if(d.kam){K.gross=+d.kam;K.steht=false;zeige('kamera',1);return}
+ if(d.steht!==undefined){K.steht=!K.steht;zeige('kamera');return}
+ if(d.so){SO.tab=d.so;zeige('solar');return}
+ if(d.hz){H.modus=d.hz;var s={komfort:null,eco:18,urlaub:15}[d.hz];H.R.forEach(function(r,i){r[2]=s||[21,21,23,19,21,20.5][i]});zeigPush('BDS · Heizung',({komfort:'Komfort',eco:'Eco',urlaub:'Urlaub'})[d.hz]+' geschaltet','#c8702e');zeige('heizung');return}
+ if(d.raumh){H.auf=+d.raumh;blattZeigen();return}
+ if(d.hpm){H.R[H.auf][2]=Math.round((H.R[H.auf][2]+(+d.hpm))*2)/2;blattZeigen();zeige('heizung');return}
+ if(d.hfertig!==undefined){blatt.classList.remove('auf');return}
+ if(d.wm){W.modus=d.wm;zeige('wasser');return}
+ if(d.wstop!==undefined){W.Z.forEach(function(z){z[2]=0});zeigPush('BDS · Bewässerung','Wasser Stop · alle Zonen aus','#1f6fd6');zeige('wasser');return}
+ if(d.zone){var z=W.Z[+d.zone];z[2]=z[2]?0:z[1];zeige('wasser');return}
+});
+function blattZeigen(){var r=H.R[H.auf],p=Math.max(0,Math.min(1,(r[2]-15)/10));
+ blatt.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:12px">'+r[0]+'</b><small style="display:block;font-size:8px;color:#f08a3c">'+(r[2]>r[1]?'heizt bis '+zahl(r[2])+' °C':'Soll erreicht')+'</small></div><button type="button" data-hfertig style="color:#7fb0ff;font-size:9px;font-weight:700">Fertig</button></div>'+
+ '<div class="zv-ring"><svg viewBox="0 0 120 120" style="width:120px;height:120px"><circle cx="60" cy="60" r="50" fill="none" stroke="#2a2e36" stroke-width="8"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f08a3c" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(314*p)+' 314" transform="rotate(-90 60 60)"/></svg><b>'+zahl(r[2])+'°</b></div>'+
+ '<div class="zv-pm"><button type="button" data-hpm="-0.5" aria-label="weniger">−</button><button type="button" data-hpm="0.5" aria-label="mehr">+</button></div>';blatt.classList.add('auf')}
+[].forEach.call(nav.children,function(s){s.setAttribute('role','button');s.tabIndex=0});
+S.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.zv){e.preventDefault();e.target.click()}});
+setInterval(function(){if(akt==='kamera'&&!K.steht)S.querySelectorAll('.zv-u').forEach(function(u){u.textContent=uhr(1)});
+ if(akt==='wasser'||W.Z.some(function(z){return z[2]>0})){var ch=false;W.Z.forEach(function(z){if(z[2]>0&&Math.random()<.3){z[2]--;ch=true}});if(ch&&akt==='wasser')zeige('wasser')}},1000);
+zeige('alarm',1);
 })();
 </script>
 <script>
