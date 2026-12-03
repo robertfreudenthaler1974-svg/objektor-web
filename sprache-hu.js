@@ -430,7 +430,7 @@ window.objektorSprache.hu={t:{
 "HÄUFIGE FRAGEN": "GYAKORI KÉRDÉSEK",
 "Was Kunden vorher wissen wollen": "Amit az ügyfelek előre tudni szeretnének",
 "Kann ich meine bestehenden Anlagen anbinden?": "Csatlakoztathatom a meglévő rendszereimet?",
-"Ja, über BDS-Core: KNX, HomeMatic und viele weitere Bussysteme. Was BDS-Core kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne BDS-Core.": "Igen, a BDS-Core-on keresztül: KNX, HomeMatic és sok más buszrendszer. Amit a BDS-Core ismer, azt a BDS-ben vezérli és felügyeli. A kamerák BDS-Core nélkül is működnek.",
+"Ja, BDS-Core ist mit fast jedem Bussystem kompatibel, etwa KNX und HomeMatic. Was BDS-Core kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne BDS-Core.": "Igen, a BDS-Core szinte minden buszrendszerrel kompatibilis, például a KNX-szel és a HomeMatickal. Amit a BDS-Core ismer, azt a BDS-ben vezérli és felügyeli. A kamerák BDS-Core nélkül is működnek.",
 "Brauche ich einen eigenen Server?": "Szükségem van saját szerverre?",
 "Nicht unbedingt. Große Objekte nehmen meist den Server im eigenen Haus, Dienstleister und kleinere Objekte die Cloud in Deutschland. Bedient wird beides gleich.": "Nem feltétlenül. A nagy létesítmények többnyire saját szervert választanak, a szolgáltatók és kisebb létesítmények a németországi felhőt. Mindkettő ugyanúgy kezelhető.",
 "Müssen alle Mitarbeiter die App installieren?": "Minden munkatársnak telepítenie kell az alkalmazást?",
