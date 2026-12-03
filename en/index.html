@@ -1476,10 +1476,13 @@ html[data-modus="dunkel"]{--marke-zart:rgba(47,158,134,.12)}
 @media(prefers-reduced-motion:reduce){#sicherheit .strich,#sicherheit .blink,#sicherheit .sx-radar,#sicherheit .sx-tag .pkt{animation:none}}
 
 
+/* Handy: Wochen-Reihe der Sicherheitsbank ragte rechts hinaus (433 statt 390 px) – Woerter "Suche/Grosser Scan" in den Kaestchen ausgeblendet, Erklaerung steht darunter (VON CLAUDE 03.12.2026) */
+@media(max-width:760px){#sicherheit .sx-woche{gap:4px}#sicherheit .sx-tag{font-size:0;padding:10px 0 12px}#sicherheit .sx-tag b{font-size:14px}}
 @media(max-width:900px){
   #sicherheit .sx-zeile{grid-template-columns:1fr;gap:20px}
   #sicherheit .sx-zeile:nth-of-type(even) .sx-pic{order:0}
-  #sicherheit .sx-wache-raster,#sicherheit .sx-pruef{grid-template-columns:1fr}
+  #sicherheit .sx-wache-raster,#sicherheit .sx-pruef{grid-template-columns:minmax(0,1fr)}/* minmax: Wochen-Reihe darf schmaler werden (VON CLAUDE 03.12.2026) */
+  #sicherheit .sx-woche{grid-template-columns:repeat(7,minmax(0,1fr))}
   #sicherheit .sx-bild .sx-unter{grid-template-columns:1fr}
   #sicherheit .sx-bild>svg{min-width:720px}
   #sicherheit .sx-bild{overflow-x:auto}
