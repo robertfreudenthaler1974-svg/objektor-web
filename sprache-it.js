@@ -494,6 +494,7 @@ window.objektorSprache.it={t:{
 "Dimmer": "Dimmer",
 "Dunkel": "Scuro",
 "Garage": "Garage",
+"Zutritt": "Accesso",
 "Garten": "Giardino",
 "Global": "Globale",
 "Kamera": "Telecamera",

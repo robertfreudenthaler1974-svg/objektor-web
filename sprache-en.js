@@ -494,6 +494,7 @@ window.objektorSprache.en={t:{
 "Dimmer": "Dimmer",
 "Dunkel": "Dark",
 "Garage": "Garage",
+"Zutritt": "Access",
 "Garten": "Garden",
 "Global": "Global",
 "Kamera": "Camera",

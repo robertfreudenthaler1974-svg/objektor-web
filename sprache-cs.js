@@ -494,6 +494,7 @@ window.objektorSprache.cs={t:{
 "Dimmer": "Stmívač",
 "Dunkel": "Tmavý",
 "Garage": "Garáž",
+"Zutritt": "Přístup",
 "Garten": "Zahrada",
 "Global": "Globální",
 "Kamera": "Kamera",

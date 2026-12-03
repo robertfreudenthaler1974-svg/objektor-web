@@ -527,6 +527,7 @@ window.objektorSprache.sr={t:{
 "Dimmer": "Dimer",
 "Dunkel": "Tamno",
 "Garage": "Garaža",
+"Zutritt": "Pristup",
 "Garten": "Bašta",
 "Global": "Globalno",
 "Gruppe": "Grupa",

@@ -527,6 +527,7 @@ window.objektorSprache.hu={t:{
 "Dimmer": "Dimmer",
 "Dunkel": "Sötét",
 "Garage": "Garázs",
+"Zutritt": "Beléptetés",
 "Garten": "Kert",
 "Global": "Globális",
 "Gruppe": "Csoport",
