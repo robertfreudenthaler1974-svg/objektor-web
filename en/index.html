@@ -955,6 +955,26 @@ html[data-modus="dunkel"] .kd-lein input{color-scheme:dark}
 .bk li{padding:8px 0 8px 22px;border-top:1px solid var(--rand);position:relative;font-size:14.5px}
 .bk li:before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--marke-hell)}
 
+/* Betrieb als zwei Kreise (VON CLAUDE 03.12.2026, Grafik Nr. 11) */
+.bk-mitte{display:flex;flex-direction:column;align-items:center;justify-content:center;width:134px;height:134px;padding:0 10px;border-radius:50%;background:var(--marke);color:#fff;font-weight:700;font-size:13px;line-height:1.2;text-align:center;box-shadow:0 0 0 6px var(--bg);margin:-14px auto;position:relative;z-index:2;order:1}
+.bk-mitte svg{width:64px;height:47px;margin-bottom:2px}
+.bk-kreise .bk+.bk{order:2}
+@media(min-width:961px){
+  .bk-kreise{display:flex;justify-content:center;align-items:center;position:relative;gap:0}
+  .bk-kreise .bk{width:540px;height:540px;flex:none;border-radius:50%;border:3px solid var(--marke);background:color-mix(in srgb,var(--marke-hell) 9%,var(--karte));display:flex;flex-direction:column;justify-content:center;padding:0 165px 0 78px}
+  .bk-kreise .bk+.bk{margin-left:-150px;padding:0 70px 0 172px;background:color-mix(in srgb,var(--marke-hell) 9%,transparent)}
+  .bk-kreise .bk h3{font-size:19px}
+  .bk-kreise .bk p{font-size:14px;margin-bottom:8px}
+  .bk-kreise .bk li{font-size:14px;padding:6px 0 6px 20px}
+  .bk-kreise .bk li:before{top:13px}
+  .bk-mitte{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+}
+@media(min-width:961px) and (max-width:1130px){
+  .bk-kreise .bk{width:480px;height:480px;padding:0 150px 0 64px}
+  .bk-kreise .bk+.bk{margin-left:-140px;padding:0 58px 0 158px}
+  .bk-kreise .bk li{font-size:13.5px;padding:5px 0 5px 18px}
+}
+
 /* Referenz, Kontakt */
 .ref{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:start}
 .ref p{color:var(--leise);font-size:16px;margin-bottom:12px}
@@ -2630,11 +2650,12 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
     <h2>The same app, two ways</h2>
     <p>You decide where your data lives. Both work the same way.</p>
   </div>
-  <div class="betrieb-raster">
+  <div class="betrieb-raster bk-kreise">
     <div class="bk"><small>ON-SITE</small><h3>Server in your own building</h3><p>For large properties and houses with their own technology.</p>
       <ul><li>The data stays in the building</li><li>Right next to IP-Symcon</li><li>Cameras, parking guidance, visitor counting</li><li>Updates arrive centrally, with no effort for you</li></ul></div>
     <div class="bk"><small>CLOUD</small><h3>Data centre in Germany</h3><p>For service providers and smaller properties — without a server of your own.</p>
       <ul><li>Customers, quotes, orders with signature</li><li>Time recording via QR sign at the workplace</li><li>Customer QR: your customer reports without the app</li><li>Every customer strictly separated from all others</li></ul></div>
+    <div class="bk-mitte"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="6" y="6" width="104" height="70" rx="6" fill="#fff"/><rect x="14" y="14" width="88" height="54" rx="3" fill="var(--marke)"/><rect x="20" y="20" width="34" height="18" rx="3" fill="#fff" opacity=".9"/><rect x="60" y="20" width="36" height="18" rx="3" fill="#fff" opacity=".55"/><rect x="20" y="44" width="76" height="18" rx="3" fill="#fff" opacity=".55"/><path d="M40 76h36l6 12H34z" fill="#fff"/><rect x="104" y="34" width="40" height="70" rx="7" fill="#fff"/><rect x="109" y="42" width="30" height="52" rx="2" fill="var(--marke)"/><rect x="113" y="47" width="22" height="10" rx="2" fill="#fff" opacity=".9"/><rect x="113" y="61" width="22" height="10" rx="2" fill="#fff" opacity=".55"/><rect x="113" y="75" width="22" height="10" rx="2" fill="#fff" opacity=".55"/></svg><span>One app</span></div>
   </div>
 </div>
 </section>
