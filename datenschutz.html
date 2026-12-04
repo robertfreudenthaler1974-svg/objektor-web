@@ -62,6 +62,14 @@ footer a{color:var(--leise);text-decoration:none;margin-left:20px}footer a:hover
 @media(max-width:760px){h1{font-size:30px}nav a{margin-left:14px}.mitte{padding:0 18px}main{padding:36px 0 44px}}
 
 </style>
+<style>
+/* Logo oben links: Quadrat dreht sich beim Laden einmal hinein, dann blendet "Objektor" ein (VON CLAUDE 03.12.2026) */
+.marke i{animation:markeDreh .8s cubic-bezier(.3,1.4,.5,1) .15s both;transform-origin:50% 50%}
+.marke{animation:markeText .6s .65s both}
+@keyframes markeDreh{from{transform:rotate(-180deg) scale(0)}to{transform:none}}
+@keyframes markeText{from{color:transparent}}
+@media(prefers-reduced-motion:reduce){.marke,.marke i{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="mitte kopf">

@@ -70,6 +70,14 @@ main{display:flex;align-items:center}
 .knopf:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,158,134,.35)}
 .gross{font-size:84px;font-weight:800;letter-spacing:-3px;color:var(--marke);line-height:1}
 </style>
+<style>
+/* Logo oben links: Quadrat dreht sich beim Laden einmal hinein, dann blendet "Objektor" ein (VON CLAUDE 03.12.2026) */
+.marke i{animation:markeDreh .8s cubic-bezier(.3,1.4,.5,1) .15s both;transform-origin:50% 50%}
+.marke{animation:markeText .6s .65s both}
+@keyframes markeDreh{from{transform:rotate(-180deg) scale(0)}to{transform:none}}
+@keyframes markeText{from{color:transparent}}
+@media(prefers-reduced-motion:reduce){.marke,.marke i{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="mitte kopf">
