@@ -1,6 +1,13 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
+"Facility-Management,": "Létesítménygazdálkodás,",
+"Facility-Management-Software": "Létesítménygazdálkodási szoftver",
+"Smart Home über IP-Symcon": "Okosotthon IP-Symconnal",
+"Ihr Zuhause,": "Az otthona,",
+"in einer App.": "egyetlen alkalmazásban.",
+"Für wen?": "Kinek?",
 /* Formular ueber eigenen Server (08.12.2026) */
 "Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "A kérése közvetlenül hozzánk érkezik – saját, németországi szerverünkön keresztül, külső szolgáltató nélkül.",
 "Bitte leer lassen": "Kérjük, hagyja üresen",

@@ -1,6 +1,13 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
+"Facility-Management,": "Facility management",
+"Facility-Management-Software": "Software di facility management",
+"Smart Home über IP-Symcon": "Smart home tramite IP-Symcon",
+"Ihr Zuhause,": "La tua casa,",
+"in einer App.": "in un'unica app.",
+"Für wen?": "Per chi?",
 /* Formular ueber eigenen Server (08.12.2026) */
 "Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "La sua richiesta arriva direttamente a noi – tramite il nostro server in Germania, senza servizi esterni.",
 "Bitte leer lassen": "Lasciare vuoto",

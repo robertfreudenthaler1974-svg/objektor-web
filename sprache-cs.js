@@ -1,6 +1,13 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
+"Facility-Management,": "Facility management,",
+"Facility-Management-Software": "Software pro facility management",
+"Smart Home über IP-Symcon": "Chytrá domácnost přes IP-Symcon",
+"Ihr Zuhause,": "Váš domov,",
+"in einer App.": "v jedné aplikaci.",
+"Für wen?": "Pro koho?",
 /* Formular ueber eigenen Server (08.12.2026) */
 "Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "Vaše poptávka jde přímo k nám – přes náš vlastní server v Německu, bez cizí služby mezi tím.",
 "Bitte leer lassen": "Nechte prázdné",

@@ -2074,6 +2074,16 @@ html[data-modus="dunkel"] .af-hinweis{background:#3A1F1E;color:#F4B4AE}
 .dlg-senden:disabled{opacity:.7;cursor:wait}
 /* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl ergaenzt - Frage nur fuer Firmen bei "Zuhause" ausblenden */
 html[data-zg="heim"] .nx-faq .faq-f{display:none}
+/* 08.12.2026 (VON CLAUDE): Ueberschrift zum Umschalten Firmen / Zuhause */
+.kopf-wahl{display:inline-flex;gap:2px;background:var(--karte);border:1px solid var(--rand);border-radius:30px;padding:4px;margin:0 0 clamp(8px,calc(var(--h) * .018),18px)}
+.kopf-wahl button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--text);padding:7px 14px;border-radius:30px;cursor:pointer}
+.kopf-wahl button[data-kw="firma"][aria-pressed="true"]{background:var(--firma);color:#fff}
+.kopf-wahl button[data-kw="heim"][aria-pressed="true"]{background:var(--heim);color:#fff}
+/* Handy: nichts darf seitlich hinausragen - auch nicht waehrend die Buchstaben hereinfahren, und lange Woerter (z. B. ungarisch) duerfen umbrechen */
+.rg-held{overflow-x:clip}
+.rg-raster>div{min-width:0}
+.rg-held .kicker,.rg-held h1.wandschrift{overflow-wrap:break-word;hyphens:manual}
+html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:auto}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2105,8 +2115,11 @@ html[data-zg="heim"] .nx-faq .faq-f{display:none}
 <!-- Kopfbereich wie BDS-Rundgang (VON CLAUDE 30.11.2026) -->
 <section class="rg-held"><div class="mitte rg-raster">
   <div>
-    <div class="kicker">BDS · Systém provozní dokumentace</div>
-    <h1 class="wandschrift">Jeden systém,<br><span>který spojuje vše.</span></h1>
+    <!-- 08.12.2026 (VON CLAUDE): Ueberschrift zum Umschalten Firmen / Zuhause - Animation rechts bleibt unveraendert -->
+    <div class="kicker" id="kopfKicker">BDS · Software pro facility management</div>
+    <div class="kopf-wahl" role="group" aria-label="Pro koho?"><button type="button" data-kw="firma" aria-pressed="false"><span aria-hidden="true">🏢</span> Pro firmy</button><button type="button" data-kw="heim" aria-pressed="false"><span aria-hidden="true">🏠</span> Pro domov</button></div>
+    <h1 class="wandschrift" id="kopfTitel">Facility management,<br><span>který spojuje vše.</span></h1>
+    <div hidden id="kopfTexte"><span data-k="firma">BDS · Software pro facility management</span><span data-t="firma">Facility management,<br><span>který spojuje vše.</span></span><span data-k="heim">BDS · Chytrá domácnost přes IP-Symcon</span><span data-t="heim">Váš domov,<br><span>v jedné aplikaci.</span></span></div>
     <!-- Für Firmen -> geführter BDS-Rundgang 01-13 (VON CLAUDE 30.11.2026) -->
     <a class="nx-knopf nx-firma" href="../rundgang/#fuehrung"><span aria-hidden="true">🏢</span> Pro firmy</a>
     <p class="t-firma">Návštěvníci, parkování, tikety, alarmy, světla, energie a údržba – na PC i v mobilu, se stejnými daty. BDS se přizpůsobí každé firmě.</p>
@@ -4864,6 +4877,27 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else st
 (function(){var r=document.querySelector('.vt-reihe');if(!r||!('IntersectionObserver'in window))return;
 var li=r.querySelectorAll('li'),f=[0,3,1,4,2,5];for(var i=0;i<li.length;i++)li[i].style.setProperty('--d',(.15+(f[i]||i)*.45)+'s');
 r.classList.add('warte');var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){r.classList.add('los');r.classList.remove('warte');io.disconnect()}},{threshold:.3});io.observe(r)})();
+</script>
+<script>
+/* 08.12.2026 (VON CLAUDE): Ueberschrift zum Umschalten Firmen / Zuhause. Gleiche Wahl wie "Was interessiert Sie?" weiter unten
+   (blendet dort auch den anderen Teil aus). Ohne Wahl steht die Firmen-Fassung (die liest auch Google). Texte stehen in #kopfTexte, damit sie uebersetzt werden. */
+(function(){var D=document,H=D.documentElement,w=D.querySelector('.kopf-wahl'),t=D.getElementById('kopfTitel'),k=D.getElementById('kopfKicker'),q=D.getElementById('kopfTexte');if(!w||!t||!k||!q)return;
+var jetzt=null;
+function zeig(){var z=H.getAttribute('data-zg');var f=z==='heim'?'heim':'firma';
+ w.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.kw===z?'true':'false')});
+ if(f===jetzt)return;jetzt=f;var nt=q.querySelector('[data-t="'+f+'"]'),nk=q.querySelector('[data-k="'+f+'"]');
+ if(nk&&k.textContent!==nk.textContent)k.textContent=nk.textContent;
+ if(nt&&t.innerHTML.replace(/<div class="ws-film"[\s\S]*$/,'')!==nt.innerHTML)t.innerHTML=nt.innerHTML}
+w.addEventListener('click',function(e){var b=e.target.closest('button[data-kw]');if(!b)return;var u=D.querySelector('#zgWahl button[data-zg="'+b.dataset.kw+'"]');
+ if(u)u.click();else{if(b.dataset.kw)H.setAttribute('data-zg',b.dataset.kw);}});
+/* Wird der Kopf hoeher als der Bildschirm (z. B. Laptop mit 125 %), rueckt "VORTEILE" darunter nach unten statt den Satz zu ueberdecken */
+var vt=D.querySelector('.vt-reihe'),satz=D.querySelector('.rg-held .rg-satz'),m0=null,uhr=null;
+function luft(){if(!vt||!satz)return;vt.style.marginTop='';if(m0===null)m0=parseFloat(getComputedStyle(vt).marginTop)||0;
+ var zu=satz.getBoundingClientRect().bottom+18-vt.getBoundingClientRect().top;if(zu>0)vt.style.marginTop=(m0+zu)+'px'}
+function bald(){clearTimeout(uhr);uhr=setTimeout(luft,120)}
+if(window.MutationObserver)new MutationObserver(function(){zeig();bald()}).observe(H,{attributes:true,attributeFilter:['data-zg']});
+zeig();bald();window.addEventListener('resize',bald);window.addEventListener('load',bald);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(bald);
+})();
 </script>
 </body>
 </html>
