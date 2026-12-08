@@ -1,6 +1,18 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Formular ueber eigenen Server (08.12.2026) */
+"Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "Vaše poptávka jde přímo k nám – přes náš vlastní server v Německu, bez cizí služby mezi tím.",
+"Bitte leer lassen": "Nechte prázdné",
+"Danke – Ihre Anfrage ist angekommen.": "Děkujeme – vaše poptávka dorazila.",
+"Wir melden uns innerhalb eines Werktags bei Ihnen.": "Ozveme se vám do jednoho pracovního dne.",
+"Schließen": "Zavřít",
+"Der Versand hat gerade nicht geklappt.": "Odeslání se právě nepodařilo.",
+"So erreicht uns Ihre Nachricht trotzdem:": "Takto se k nám vaše zpráva přesto dostane:",
+"Im E-Mail-Programm öffnen": "Otevřít v e-mailovém programu",
+"Wird gesendet …": "Odesílá se …",
+"Bitte prüfen Sie Ihre E-Mail-Adresse.": "Zkontrolujte prosím svou e-mailovou adresu.",
+"Bitte füllen Sie Name und Nachricht aus.": "Vyplňte prosím jméno a zprávu.",
 /* Preisrahmen ohne Zahlen (08.12.2026) */
 "KOSTEN": "CENA",
 "Was kostet BDS?": "Kolik stojí BDS?",

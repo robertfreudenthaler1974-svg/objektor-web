@@ -1,6 +1,18 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Formular ueber eigenen Server (08.12.2026) */
+"Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "A kérése közvetlenül hozzánk érkezik – saját, németországi szerverünkön keresztül, külső szolgáltató nélkül.",
+"Bitte leer lassen": "Kérjük, hagyja üresen",
+"Danke – Ihre Anfrage ist angekommen.": "Köszönjük – a kérése megérkezett.",
+"Wir melden uns innerhalb eines Werktags bei Ihnen.": "Egy munkanapon belül jelentkezünk.",
+"Schließen": "Bezárás",
+"Der Versand hat gerade nicht geklappt.": "A küldés most nem sikerült.",
+"So erreicht uns Ihre Nachricht trotzdem:": "Így az üzenete mégis eljut hozzánk:",
+"Im E-Mail-Programm öffnen": "Megnyitás az e-mail programban",
+"Wird gesendet …": "Küldés …",
+"Bitte prüfen Sie Ihre E-Mail-Adresse.": "Kérjük, ellenőrizze az e-mail címét.",
+"Bitte füllen Sie Name und Nachricht aus.": "Kérjük, adja meg a nevét és az üzenetet.",
 /* Preisrahmen ohne Zahlen (08.12.2026) */
 "KOSTEN": "KÖLTSÉGEK",
 "Was kostet BDS?": "Mennyibe kerül a BDS?",

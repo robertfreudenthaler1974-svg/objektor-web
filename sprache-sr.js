@@ -1,6 +1,18 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Formular ueber eigenen Server (08.12.2026) */
+"Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "Vaš upit stiže direktno do nas – preko našeg sopstvenog servera u Nemačkoj, bez spoljnog servisa između.",
+"Bitte leer lassen": "Ostavite prazno",
+"Danke – Ihre Anfrage ist angekommen.": "Hvala – vaš upit je stigao.",
+"Wir melden uns innerhalb eines Werktags bei Ihnen.": "Javićemo vam se u roku od jednog radnog dana.",
+"Schließen": "Zatvori",
+"Der Versand hat gerade nicht geklappt.": "Slanje trenutno nije uspelo.",
+"So erreicht uns Ihre Nachricht trotzdem:": "Ovako vaša poruka ipak može da stigne do nas:",
+"Im E-Mail-Programm öffnen": "Otvori u programu za e-poštu",
+"Wird gesendet …": "Šalje se …",
+"Bitte prüfen Sie Ihre E-Mail-Adresse.": "Molimo proverite svoju e-mail adresu.",
+"Bitte füllen Sie Name und Nachricht aus.": "Molimo unesite ime i poruku.",
 /* Preisrahmen ohne Zahlen (08.12.2026) */
 "KOSTEN": "CENA",
 "Was kostet BDS?": "Koliko košta BDS?",

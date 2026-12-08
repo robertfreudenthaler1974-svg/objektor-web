@@ -1,6 +1,18 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Formular ueber eigenen Server (08.12.2026) */
+"Ihre Anfrage geht direkt an uns – über unseren eigenen Server in Deutschland, ohne fremden Dienst dazwischen.": "La sua richiesta arriva direttamente a noi – tramite il nostro server in Germania, senza servizi esterni.",
+"Bitte leer lassen": "Lasciare vuoto",
+"Danke – Ihre Anfrage ist angekommen.": "Grazie – la sua richiesta è arrivata.",
+"Wir melden uns innerhalb eines Werktags bei Ihnen.": "La ricontattiamo entro un giorno lavorativo.",
+"Schließen": "Chiudi",
+"Der Versand hat gerade nicht geklappt.": "L’invio non è riuscito.",
+"So erreicht uns Ihre Nachricht trotzdem:": "Ecco come il suo messaggio può comunque raggiungerci:",
+"Im E-Mail-Programm öffnen": "Apri nel programma di posta",
+"Wird gesendet …": "Invio in corso …",
+"Bitte prüfen Sie Ihre E-Mail-Adresse.": "Controlli il suo indirizzo e-mail.",
+"Bitte füllen Sie Name und Nachricht aus.": "Compili nome e messaggio.",
 /* Preisrahmen ohne Zahlen (08.12.2026) */
 "KOSTEN": "COSTI",
 "Was kostet BDS?": "Quanto costa BDS?",

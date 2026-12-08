@@ -2068,6 +2068,10 @@ html[data-zg="firma"] #zuhause,html[data-zg="heim"] #nutzen,html[data-zg="heim"]
 .pr-fuss{margin-top:24px}.pr-fuss .knopf{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:600}
 html[data-zg="firma"] .pr-karte.h,html[data-zg="heim"] .pr-karte.f{display:none}
 html[data-zg] .preise .pr-raster{grid-template-columns:1fr;max-width:600px}
+.af-falle{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.af-hinweis{margin:10px 0 0;padding:9px 12px;border-radius:8px;background:#FDECEA;color:#8E1F17;font-size:14px;font-weight:600}
+html[data-modus="dunkel"] .af-hinweis{background:#3A1F1E;color:#F4B4AE}
+.dlg-senden:disabled{opacity:.7;cursor:wait}
 /* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl ergaenzt - Frage nur fuer Firmen bei "Zuhause" ausblenden */
 html[data-zg="heim"] .nx-faq .faq-f{display:none}
 </style></head>
@@ -3391,16 +3395,25 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <input id="f-tel" type="tel" name="Telefon" autocomplete="tel">
       <label for="f-text">What is it about?</label>
       <textarea id="f-text" name="Nachricht" rows="5" required placeholder="Type of property or house, what interests you, what is already there (e.g. Symcon, alarm system, cameras)."></textarea>
-      <p class="dlg-blei" style="margin:14px 0 0;font-size:13px">When you send, your email program opens with the message ready. It goes straight to us, with no third-party service in between. <a href="../datenschutz.html">Privacy</a></p>
-      <button type="submit" class="knopf knopf-voll dlg-senden">Send request</button>
+      <div class="af-falle" aria-hidden="true"><label for="f-hp">Please leave empty</label><input id="f-hp" type="text" name="hp" tabindex="-1" autocomplete="off"></div>
+      <p class="dlg-blei" style="margin:14px 0 0;font-size:13px">Your request comes straight to us – via our own server in Germany, with no third-party service in between. <a href="../datenschutz.html">Privacy</a></p>
+      <p id="anfrageHinweis" class="af-hinweis" role="alert" hidden></p>
+      <button type="submit" class="knopf knopf-voll dlg-senden" id="anfrageSenden">Send request</button>
       <p class="dlg-fuss">Prefer to write directly? kontakt@objektor.at</p>
     </form>
     <!-- 08.12.2026 (VON CLAUDE): Ausweg, wenn sich kein E-Mail-Programm oeffnet (Webmail, Firmen-PC, Handy) -->
+    <!-- 08.12.2026 (VON CLAUDE): Versand ueber den eigenen Server (cloud.objektor.at/api/webanfrage) -->
+    <div id="anfrageDanke" role="status" hidden>
+      <p style="margin:6px 0 4px;font-size:19px;font-weight:700">Thank you – your request has arrived.</p>
+      <p class="dlg-blei">We will get back to you within one working day.</p>
+      <button type="button" class="knopf knopf-voll" id="dankeZu" style="margin-top:14px">Close</button>
+    </div>
     <div id="anfrageFertig" role="status" hidden>
-      <p style="margin:6px 0 4px;font-size:17px;font-weight:700">Almost done – your message is ready.</p>
-      <p class="dlg-blei">No email program opened? Then choose another way:</p>
+      <p style="margin:6px 0 4px;font-size:17px;font-weight:700">Sending did not work just now.</p>
+      <p class="dlg-blei">Here is how your message can still reach us:</p>
       <div class="af-wege">
-        <a class="af-k af-voll" id="afGmail" target="_blank" rel="noopener">Open in Gmail</a>
+        <a class="af-k af-voll" id="afMailto">Open in your email program</a>
+        <a class="af-k" id="afGmail" target="_blank" rel="noopener">Open in Gmail</a>
         <a class="af-k" id="afOutlook" target="_blank" rel="noopener">Open in Outlook.com</a>
         <button type="button" class="af-k" id="afKopie">Copy message</button>
       </div>
@@ -3433,23 +3446,40 @@ document.getElementById('formularAuf').onclick=function(){hg.classList.add('auf'
 document.getElementById('formularZu').onclick=zu;
 hg.onclick=function(e){if(e.target===hg)zu()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&hg.classList.contains('auf'))zu()});
-/* Terminanfrage (09.11.2026): kein fremder Dienst - die Nachricht wird im E-Mail-Programm des Besuchers fertig vorbereitet */
-var af=document.getElementById('anfrageForm');
-if(af)af.addEventListener('submit',function(e){e.preventDefault();
- function w(id){var x=document.getElementById(id);return x?x.value.trim():''}
- var z=['Wofür: '+w('f-art'),'Name: '+w('f-name')];
- if(w('f-firma'))z.push('Firma / Objekt: '+w('f-firma'));
- z.push('E-Mail: '+w('f-mail'));
- if(w('f-tel'))z.push('Telefon: '+w('f-tel'));
- z.push('','Worum geht es?',w('f-text'));
+/* Terminanfrage: 08.12.2026 (VON CLAUDE) - geht direkt an den eigenen Server (cloud.objektor.at, Rechenzentrum Deutschland).
+   Klappt das nicht (kein Netz, Server nicht erreichbar), zeigt das Fenster die Auswege: E-Mail-Programm, Gmail, Outlook.com, Kopieren. */
+var af=document.getElementById('anfrageForm'),ZIEL='https://cloud.objektor.at/api/webanfrage',afStart=0;
+document.getElementById('formularAuf').addEventListener('click',function(){afStart=Date.now();var d=document.getElementById('anfrageDanke'),f=document.getElementById('anfrageFertig');if(d&&!d.hidden){d.hidden=true;af.hidden=false;af.reset()}if(f&&!f.hidden){f.hidden=true;af.hidden=false}});
+function afW(id){var x=document.getElementById(id);return x?x.value.trim():''}
+function afHinweis(t){var h=document.getElementById('anfrageHinweis');if(!h)return;h.textContent=t||'';h.hidden=!t}
+function afAusweg(){
+ var z=['Wofür: '+afW('f-art'),'Name: '+afW('f-name')];
+ if(afW('f-firma'))z.push('Firma / Objekt: '+afW('f-firma'));
+ z.push('E-Mail: '+afW('f-mail'));
+ if(afW('f-tel'))z.push('Telefon: '+afW('f-tel'));
+ z.push('','Worum geht es?',afW('f-text'));
  var an='kontakt@objektor.at',be='Terminanfrage über objektor.at',tx=z.join('\r\n'),E=encodeURIComponent;
- /* 08.12.2026 (VON CLAUDE): Formular ausblenden, Auswege zeigen (Gmail, Outlook.com, Kopieren) - weiterhin kein fremder Dienst dazwischen */
- var fe=document.getElementById('anfrageFertig');
- if(fe){document.getElementById('afText').value='An: '+an+'\nBetreff: '+be+'\n\n'+tx.replace(/\r\n/g,'\n');
-  document.getElementById('afGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+an+'&su='+E(be)+'&body='+E(tx);
-  document.getElementById('afOutlook').href='https://outlook.live.com/mail/0/deeplink/compose?to='+an+'&subject='+E(be)+'&body='+E(tx);
-  af.hidden=true;fe.hidden=false}
- location.href='mailto:'+an+'?subject='+E(be)+'&body='+E(tx)});
+ document.getElementById('afText').value='An: '+an+'\nBetreff: '+be+'\n\n'+tx.replace(/\r\n/g,'\n');
+ document.getElementById('afMailto').href='mailto:'+an+'?subject='+E(be)+'&body='+E(tx);
+ document.getElementById('afGmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+an+'&su='+E(be)+'&body='+E(tx);
+ document.getElementById('afOutlook').href='https://outlook.live.com/mail/0/deeplink/compose?to='+an+'&subject='+E(be)+'&body='+E(tx);
+ af.hidden=true;document.getElementById('anfrageFertig').hidden=false}
+if(af)af.addEventListener('submit',function(e){e.preventDefault();afHinweis('');
+ var k=document.getElementById('anfrageSenden'),alt=k.textContent;k.disabled=true;k.textContent='Wird gesendet …';
+ function fertig(){k.disabled=false;k.textContent=alt}
+ var daten={art:afW('f-art'),name:afW('f-name'),firma:afW('f-firma'),mail:afW('f-mail'),telefon:afW('f-tel'),text:afW('f-text'),
+  sprache:(document.documentElement.getAttribute('lang')||'de').slice(0,2),seite:location.pathname,hp:afW('f-hp'),dauer:afStart?Date.now()-afStart:0};
+ var ab=window.AbortController?new AbortController():null,uhr=setTimeout(function(){if(ab)ab.abort()},12000);
+ if(!window.fetch){fertig();afAusweg();return}
+ fetch(ZIEL,{method:'POST',mode:'cors',credentials:'omit',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(daten),signal:ab?ab.signal:undefined})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{s:r.status,j:j}})})
+ .then(function(a){clearTimeout(uhr);fertig();
+  if(a.s===200&&a.j&&a.j.ok){af.hidden=true;document.getElementById('anfrageDanke').hidden=false;return}
+  if(a.s===400&&a.j&&a.j.grund==='mail'){afHinweis('Bitte prüfen Sie Ihre E-Mail-Adresse.');document.getElementById('f-mail').focus();return}
+  if(a.s===400&&a.j&&(a.j.grund==='name'||a.j.grund==='text')){afHinweis('Bitte füllen Sie Name und Nachricht aus.');return}
+  afAusweg()})
+ .catch(function(){clearTimeout(uhr);fertig();afAusweg()})});
+(function(){var d=document.getElementById('dankeZu');if(d)d.onclick=function(){document.getElementById('formularZu').click()}})();
 (function(){var k=document.getElementById('afKopie'),t=document.getElementById('afText'),zr=document.getElementById('afZurueck');if(!k)return;
  k.onclick=function(){function ok(){var a=k.textContent;k.textContent='Kopiert ✓';setTimeout(function(){k.textContent=a},2200)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(ok,function(){t.select();document.execCommand('copy');ok()});else{t.select();document.execCommand('copy');ok()}};
