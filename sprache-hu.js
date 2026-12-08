@@ -1,6 +1,17 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Preisrahmen ohne Zahlen (08.12.2026) */
+"KOSTEN": "KÖLTSÉGEK",
+"Was kostet BDS?": "Mennyibe kerül a BDS?",
+"Jedes Objekt und jedes Zuhause ist anders – deshalb gibt es keinen Einheitspreis. Sie bekommen ein klares Angebot, bevor etwas gebaut wird. Unverbindlich – wir melden uns innerhalb eines Werktags.": "Minden objektum és minden otthon más – ezért nincs egységes ár. Világos ajánlatot kap, mielőtt bármi elkészülne. Kötelezettség nélkül – egy munkanapon belül jelentkezünk.",
+"Für Firmen & Objekte": "Vállalatoknak és objektumoknak",
+"Der Preis richtet sich nach:": "Az ár ettől függ:",
+"Größe des Objekts": "az objektum mérete",
+"gewählten Modulen, z. B. Tickets, Wartung, Kameras, Parken": "a választott modulok, pl. jegyek, karbantartás, kamerák, parkolás",
+"Anzahl der Räume und Geräte": "a helyiségek és eszközök száma",
+"dem, was schon da ist, z. B. IP-Symcon, Alarmanlage, Kameras": "ami már megvan, pl. IP-Symcon, riasztó, kamerák",
+"Angebot anfragen": "Ajánlatot kérek",
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Mi érdekli?",
 "Alles zeigen": "Mindent mutat",

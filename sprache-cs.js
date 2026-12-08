@@ -1,6 +1,17 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Preisrahmen ohne Zahlen (08.12.2026) */
+"KOSTEN": "CENA",
+"Was kostet BDS?": "Kolik stojí BDS?",
+"Jedes Objekt und jedes Zuhause ist anders – deshalb gibt es keinen Einheitspreis. Sie bekommen ein klares Angebot, bevor etwas gebaut wird. Unverbindlich – wir melden uns innerhalb eines Werktags.": "Každý objekt a každá domácnost je jiná – proto neexistuje jednotná cena. Jasnou nabídku dostanete dříve, než se cokoli postaví. Nezávazně – ozveme se do jednoho pracovního dne.",
+"Für Firmen & Objekte": "Pro firmy a objekty",
+"Der Preis richtet sich nach:": "Cena závisí na:",
+"Größe des Objekts": "velikosti objektu",
+"gewählten Modulen, z. B. Tickets, Wartung, Kameras, Parken": "zvolených modulech, např. tikety, údržba, kamery, parkování",
+"Anzahl der Räume und Geräte": "počtu místností a zařízení",
+"dem, was schon da ist, z. B. IP-Symcon, Alarmanlage, Kameras": "tom, co už máte, např. IP-Symcon, alarm, kamery",
+"Angebot anfragen": "Požádat o nabídku",
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Co vás zajímá?",
 "Alles zeigen": "Zobrazit vše",

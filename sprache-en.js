@@ -1,6 +1,17 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Preisrahmen ohne Zahlen (08.12.2026) */
+"KOSTEN": "COSTS",
+"Was kostet BDS?": "What does BDS cost?",
+"Jedes Objekt und jedes Zuhause ist anders – deshalb gibt es keinen Einheitspreis. Sie bekommen ein klares Angebot, bevor etwas gebaut wird. Unverbindlich – wir melden uns innerhalb eines Werktags.": "Every property and every home is different – so there is no one-size-fits-all price. You get a clear quote before anything is built. Without obligation – we will get back to you within one working day.",
+"Für Firmen & Objekte": "For businesses & properties",
+"Der Preis richtet sich nach:": "The price depends on:",
+"Größe des Objekts": "the size of the property",
+"gewählten Modulen, z. B. Tickets, Wartung, Kameras, Parken": "the modules you choose, e.g. tickets, maintenance, cameras, parking",
+"Anzahl der Räume und Geräte": "the number of rooms and devices",
+"dem, was schon da ist, z. B. IP-Symcon, Alarmanlage, Kameras": "what is already there, e.g. IP-Symcon, alarm system, cameras",
+"Angebot anfragen": "Request a quote",
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "What are you interested in?",
 "Alles zeigen": "Show everything",

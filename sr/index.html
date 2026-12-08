@@ -2061,6 +2061,13 @@ html[data-modus="dunkel"] .zg-knoepfe button[aria-pressed="true"]{color:#0B1A1C}
 .zg-punkt{width:10px;height:10px;border-radius:50%;display:inline-block}.zg-punkt.f{background:var(--firma)}.zg-knoepfe button[aria-pressed="true"] .zg-punkt{box-shadow:0 0 0 2px #fff}.zg-punkt.h{background:var(--heim)}
 .zg-info{font-size:14px;color:var(--leise)}
 html[data-zg="firma"] #zuhause,html[data-zg="heim"] #nutzen,html[data-zg="heim"] #firma,html[data-zg="heim"] .beispiele.f{display:none!important}
+.preise .pr-raster{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.preise .pr-raster{grid-template-columns:1fr}}
+.pr-karte{background:var(--karte);border:1px solid var(--rand);border-top:5px solid var(--firma);border-radius:16px;padding:24px 26px}.pr-karte.h{border-top-color:var(--heim)}
+.pr-etikett{display:block;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--firma);margin-bottom:10px}.pr-karte.h .pr-etikett{color:var(--heim)}
+.pr-was{color:var(--leise);font-size:15px;margin-bottom:6px}.pr-karte ul{padding-left:20px}.pr-karte li{margin:5px 0}
+.pr-fuss{margin-top:24px}.pr-fuss .knopf{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:600}
+html[data-zg="firma"] .pr-karte.h,html[data-zg="heim"] .pr-karte.f{display:none}
+html[data-zg] .preise .pr-raster{grid-template-columns:1fr;max-width:600px}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -3296,6 +3303,30 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#
 
 <!-- KONTAKT -->
 <!-- Häufige Fragen (08.11.2026) -->
+<!-- 08.12.2026 (VON CLAUDE): Preisrahmen ohne Zahlen - wovon der Preis abhaengt. Zahlen koennen spaeter in .pr-preis ergaenzt werden. -->
+<section class="preise" id="preise">
+<div class="mitte">
+  <div class="kopfzeile">
+    <div class="kicker">CENA</div>
+    <h2>Koliko košta BDS?</h2>
+    <p>Svaki objekat i svaki dom su drugačiji – zato ne postoji jedinstvena cena. Jasnu ponudu dobijate pre nego što se bilo šta napravi. Bez obaveze – javljamo se u roku od jednog radnog dana.</p>
+  </div>
+  <div class="pr-raster">
+    <div class="pr-karte f">
+      <span class="pr-etikett">Za firme i objekte</span>
+      <p class="pr-was">Cena zavisi od:</p>
+      <ul><li>veličine objekta</li><li>izabranih modula, npr. tiketi, održavanje, kamere, parking</li><li>Na licu mesta ili u oblaku</li></ul>
+    </div>
+    <div class="pr-karte h">
+      <span class="pr-etikett">Za dom</span>
+      <p class="pr-was">Cena zavisi od:</p>
+      <ul><li>broja prostorija i uređaja</li><li>onoga što već postoji, npr. IP-Symcon, alarmni sistem, kamere</li></ul>
+    </div>
+  </div>
+  <p class="pr-fuss"><a class="knopf knopf-voll" href="#kontakt" id="preisAnfrage">Zatražite ponudu</a></p>
+</div>
+</section>
+<script>(function(){var b=document.getElementById('preisAnfrage');if(b)b.addEventListener('click',function(e){var f=document.getElementById('formularAuf');if(f){e.preventDefault();f.click()}})})();</script>
 <section class="nx-fragen" id="fragen">
 <div class="mitte">
   <div class="kopfzeile">

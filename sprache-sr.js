@@ -1,6 +1,17 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Preisrahmen ohne Zahlen (08.12.2026) */
+"KOSTEN": "CENA",
+"Was kostet BDS?": "Koliko košta BDS?",
+"Jedes Objekt und jedes Zuhause ist anders – deshalb gibt es keinen Einheitspreis. Sie bekommen ein klares Angebot, bevor etwas gebaut wird. Unverbindlich – wir melden uns innerhalb eines Werktags.": "Svaki objekat i svaki dom su drugačiji – zato ne postoji jedinstvena cena. Jasnu ponudu dobijate pre nego što se bilo šta napravi. Bez obaveze – javljamo se u roku od jednog radnog dana.",
+"Für Firmen & Objekte": "Za firme i objekte",
+"Der Preis richtet sich nach:": "Cena zavisi od:",
+"Größe des Objekts": "veličine objekta",
+"gewählten Modulen, z. B. Tickets, Wartung, Kameras, Parken": "izabranih modula, npr. tiketi, održavanje, kamere, parking",
+"Anzahl der Räume und Geräte": "broja prostorija i uređaja",
+"dem, was schon da ist, z. B. IP-Symcon, Alarmanlage, Kameras": "onoga što već postoji, npr. IP-Symcon, alarmni sistem, kamere",
+"Angebot anfragen": "Zatražite ponudu",
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Šta vas zanima?",
 "Alles zeigen": "Prikaži sve",

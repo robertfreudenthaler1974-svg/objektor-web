@@ -1,6 +1,17 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Preisrahmen ohne Zahlen (08.12.2026) */
+"KOSTEN": "COSTI",
+"Was kostet BDS?": "Quanto costa BDS?",
+"Jedes Objekt und jedes Zuhause ist anders – deshalb gibt es keinen Einheitspreis. Sie bekommen ein klares Angebot, bevor etwas gebaut wird. Unverbindlich – wir melden uns innerhalb eines Werktags.": "Ogni struttura e ogni casa è diversa – per questo non esiste un prezzo unico. Riceve un’offerta chiara prima che venga realizzato qualcosa. Senza impegno – la ricontattiamo entro un giorno lavorativo.",
+"Für Firmen & Objekte": "Per aziende e strutture",
+"Der Preis richtet sich nach:": "Il prezzo dipende da:",
+"Größe des Objekts": "dimensioni della struttura",
+"gewählten Modulen, z. B. Tickets, Wartung, Kameras, Parken": "moduli scelti, ad es. ticket, manutenzione, telecamere, parcheggio",
+"Anzahl der Räume und Geräte": "numero di stanze e dispositivi",
+"dem, was schon da ist, z. B. IP-Symcon, Alarmanlage, Kameras": "ciò che è già presente, ad es. IP-Symcon, impianto d’allarme, telecamere",
+"Angebot anfragen": "Richiedi un’offerta",
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Cosa le interessa?",
 "Alles zeigen": "Mostra tutto",
