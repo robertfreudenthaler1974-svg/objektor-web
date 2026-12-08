@@ -2067,6 +2067,8 @@ html[data-zg="firma"] #zuhause,html[data-zg="heim"] #nutzen,html[data-zg="heim"]
 .pr-fuss{margin-top:24px}.pr-fuss .knopf{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:600}
 html[data-zg="firma"] .pr-karte.h,html[data-zg="heim"] .pr-karte.f{display:none}
 html[data-zg] .preise .pr-raster{grid-template-columns:1fr;max-width:600px}
+/* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl ergaenzt - Frage nur fuer Firmen bei "Zuhause" ausblenden */
+html[data-zg="heim"] .nx-faq .faq-f{display:none}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2273,6 +2275,19 @@ w.addEventListener('click',function(e){var b=e.target.closest('button[data-zg]')
 /* Link auf einen ausgeblendeten Teil: wieder alles zeigen */
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#"]');if(!a||!H.hasAttribute('data-zg'))return;var id=a.getAttribute('href').split('#')[1];var z=id&&document.getElementById(id);
  if(z&&z.offsetParent===null&&getComputedStyle(z).position!=='fixed')setze('alle',true)},true);
+})();
+</script>
+<script>
+/* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl ergaenzt
+   - Link fuer Werbung/E-Mail: objektor.at/?fuer=firma oder ?fuer=zuhause oeffnet gleich den richtigen Teil (auch /#zuhause, /#firma)
+   - Link auf einen ausgeblendeten Teil (z. B. Menue "Für Zuhause"): schaltet auf diesen Teil um statt auf "Alles zeigen" */
+(function(){var H=document.documentElement,w=document.getElementById('zgWahl');if(!w)return;
+function waehle(z){var b=w.querySelector('button[data-zg="'+z+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}
+var q=(location.search.match(/[?&]fuer=(firma|zuhause|heim|alle)\b/)||[])[1];
+if(q)waehle(q==='zuhause'?'heim':q);else if(location.hash==='#zuhause')waehle('heim');else if(location.hash==='#firma')waehle('firma');
+function teil(el){if(el.closest('#zuhause'))return'heim';if(el.closest('#firma,#nutzen,.beispiele.f'))return'firma';return null}
+window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||!H.hasAttribute('data-zg'))return;
+ var id=a.getAttribute('href').split('#')[1],z=id&&document.getElementById(id);if(!z||z.offsetParent!==null)return;var t=teil(z);if(t)waehle(t)},true);
 })();
 </script>
 <section class="nx-nutzen" id="nutzen">
@@ -3335,7 +3350,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#
   <div class="nx-faq">
     <details open><summary>Kann ich meine bestehenden Anlagen anbinden?</summary><p>Ja, BDS-Core ist mit fast jedem Bussystem kompatibel, etwa KNX und HomeMatic. Was BDS-Core kennt, steuern und überwachen Sie in BDS. Kameras gehen auch ohne BDS-Core.</p></details>
     <details><summary>Brauche ich einen eigenen Server?</summary><p>Nicht unbedingt. Große Objekte nehmen meist den Server im eigenen Haus, Dienstleister und kleinere Objekte die Cloud in Deutschland. Bedient wird beides gleich.</p></details>
-    <details><summary>Müssen alle Mitarbeiter die App installieren?</summary><p>Nein. Reinigung, Fremdfirmen und Kunden melden auch per QR-Code ohne App, in 6 Sprachen.</p></details>
+    <details class="faq-f"><summary>Müssen alle Mitarbeiter die App installieren?</summary><p>Nein. Reinigung, Fremdfirmen und Kunden melden auch per QR-Code ohne App, in 6 Sprachen.</p></details>
     <details><summary>Wo liegen meine Daten?</summary><p>Mit dem Server im eigenen Haus nur bei Ihnen: Tickets, Pläne, Fotos, Benutzerkonten und auch die Sicherungen bleiben auf dem BDS-Rechner. In der Cloud liegen sie in einem Rechenzentrum in Deutschland. Der Zugriff ist verschlüsselt, jedes Konto meldet sich mit zweitem Faktor an.</p></details>
     <details><summary>Was passiert, wenn das Internet ausfällt?</summary><p>Mit dem Server im eigenen Haus arbeitet BDS im Haus ganz normal weiter. Es fehlt nur der Zugriff von unterwegs, bis die Leitung wieder da ist.</p></details>
     <details><summary>Mir fehlt eine Funktion. Was dann?</summary><p>Dann bauen wir das Modul mit Ihnen: zuerst ein Entwurf zum Durchklicken, dann abstimmen, dann einbauen, in App und Browser.</p></details>

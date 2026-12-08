@@ -2068,6 +2068,8 @@ html[data-zg="firma"] #zuhause,html[data-zg="heim"] #nutzen,html[data-zg="heim"]
 .pr-fuss{margin-top:24px}.pr-fuss .knopf{display:inline-block;text-decoration:none;padding:12px 20px;border-radius:9px;font-weight:600}
 html[data-zg="firma"] .pr-karte.h,html[data-zg="heim"] .pr-karte.f{display:none}
 html[data-zg] .preise .pr-raster{grid-template-columns:1fr;max-width:600px}
+/* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl ergaenzt - Frage nur fuer Firmen bei "Zuhause" ausblenden */
+html[data-zg="heim"] .nx-faq .faq-f{display:none}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2274,6 +2276,19 @@ w.addEventListener('click',function(e){var b=e.target.closest('button[data-zg]')
 /* Link auf einen ausgeblendeten Teil: wieder alles zeigen */
 document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#"]');if(!a||!H.hasAttribute('data-zg'))return;var id=a.getAttribute('href').split('#')[1];var z=id&&document.getElementById(id);
  if(z&&z.offsetParent===null&&getComputedStyle(z).position!=='fixed')setze('alle',true)},true);
+})();
+</script>
+<script>
+/* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl ergaenzt
+   - Link fuer Werbung/E-Mail: objektor.at/?fuer=firma oder ?fuer=zuhause oeffnet gleich den richtigen Teil (auch /#zuhause, /#firma)
+   - Link auf einen ausgeblendeten Teil (z. B. Menue "Für Zuhause"): schaltet auf diesen Teil um statt auf "Alles zeigen" */
+(function(){var H=document.documentElement,w=document.getElementById('zgWahl');if(!w)return;
+function waehle(z){var b=w.querySelector('button[data-zg="'+z+'"]');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}
+var q=(location.search.match(/[?&]fuer=(firma|zuhause|heim|alle)\b/)||[])[1];
+if(q)waehle(q==='zuhause'?'heim':q);else if(location.hash==='#zuhause')waehle('heim');else if(location.hash==='#firma')waehle('firma');
+function teil(el){if(el.closest('#zuhause'))return'heim';if(el.closest('#firma,#nutzen,.beispiele.f'))return'firma';return null}
+window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a||!H.hasAttribute('data-zg'))return;
+ var id=a.getAttribute('href').split('#')[1],z=id&&document.getElementById(id);if(!z||z.offsetParent!==null)return;var t=teil(z);if(t)waehle(t)},true);
 })();
 </script>
 <section class="nx-nutzen" id="nutzen">
@@ -3336,7 +3351,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#
   <div class="nx-faq">
     <details open><summary>Csatlakoztathatom a meglévő rendszereimet?</summary><p>Igen, a BDS-Core szinte minden buszrendszerrel kompatibilis, például a KNX-szel és a HomeMatickal. Amit a BDS-Core ismer, azt a BDS-ben vezérli és felügyeli. A kamerák BDS-Core nélkül is működnek.</p></details>
     <details><summary>Szükségem van saját szerverre?</summary><p>Nem feltétlenül. A nagy létesítmények többnyire saját szervert választanak, a szolgáltatók és kisebb létesítmények a németországi felhőt. Mindkettő ugyanúgy kezelhető.</p></details>
-    <details><summary>Minden munkatársnak telepítenie kell az alkalmazást?</summary><p>Nem. A takarítók, külső cégek és ügyfelek QR-kóddal, alkalmazás nélkül is bejelenthetnek, 6 nyelven.</p></details>
+    <details class="faq-f"><summary>Minden munkatársnak telepítenie kell az alkalmazást?</summary><p>Nem. A takarítók, külső cégek és ügyfelek QR-kóddal, alkalmazás nélkül is bejelenthetnek, 6 nyelven.</p></details>
     <details><summary>Hol vannak az adataim?</summary><p>Saját épületben lévő szerverrel csak Önnél: a jegyek, alaprajzok, fotók, felhasználói fiókok és a mentések is a BDS-számítógépen maradnak. A felhőben egy németországi adatközpontban vannak. A hozzáférés titkosított, és minden fiók második faktorral jelentkezik be.</p></details>
     <details><summary>Mi történik, ha kiesik az internet?</summary><p>Saját épületben lévő szerverrel a BDS az épületen belül normálisan működik tovább. Csak a távoli hozzáférés hiányzik, amíg a kapcsolat vissza nem áll.</p></details>
     <details><summary>Hiányzik egy funkció. Mi a teendő?</summary><p>Akkor Önnel együtt építjük meg a modult: először egy kattintható tervet, majd egyeztetünk, végül beépítjük az alkalmazásba és a böngészőbe.</p></details>
