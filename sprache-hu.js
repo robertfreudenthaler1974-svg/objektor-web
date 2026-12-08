@@ -1,6 +1,9 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Ein Handlungsaufruf (08.12.2026) */
+"Termin anfragen — unverbindlich": "Időpont kérése — kötelezettség nélkül",
+"Ich möchte den Prüfbericht sehen.": "Szeretném megnézni a vizsgálati jelentést.",
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Létesítménygazdálkodás,",
 "Facility-Management-Software": "Létesítménygazdálkodási szoftver",

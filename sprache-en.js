@@ -1,6 +1,9 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Ein Handlungsaufruf (08.12.2026) */
+"Termin anfragen — unverbindlich": "Request an appointment — no obligation",
+"Ich möchte den Prüfbericht sehen.": "I would like to see the test report.",
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Facility management",
 "Facility-Management-Software": "Facility management software",

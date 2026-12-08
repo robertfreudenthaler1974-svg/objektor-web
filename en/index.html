@@ -2103,7 +2103,7 @@ html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:aut
     <a href="#betrieb">On-site or cloud</a>
     <a href="#sicherheit">Security</a>
     <a href="#fragen">FAQ</a>
-    <a class="nav-demo" href="#kontakt">Request a demo</a>
+    <a class="nav-demo" href="#kontakt" data-cta>Request an appointment</a>
   </nav>
   <button class="modus-knopf" id="modusKnopf" aria-label="Light or dark">☼</button>
   <button class="nav-knopf" id="navKnopf" aria-label="Menu">Menu</button>
@@ -2842,7 +2842,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       </div>
     </div>
   </div>
-<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt">Discuss your property — no obligation</a></p>
+<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Firma / Objekt">Request an appointment — no obligation</a></p>
 </div>
 </section>
 
@@ -2905,7 +2905,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       </ul>
     </div>
   </div>
-<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt">Discuss your home — no obligation</a></p>
+<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Zuhause">Request an appointment — no obligation</a></p>
 </div>
 </section>
 
@@ -3328,7 +3328,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
 
   <div class="si-bericht">
     <div><b>For your IT: the detailed audit report</b><span>Structure, connections and safeguards with evidence for every point, including the known limits. On request and confidential.</span></div>
-    <a class="si-knopf" href="#kontakt">Request audit report</a>
+    <a class="si-knopf" href="#kontakt" data-cta data-cta-text="ctaPruef">Request audit report</a><span id="ctaPruef" hidden>I would like to see the test report.</span>
   </div>
 </div>
 </section>
@@ -3355,10 +3355,10 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <ul><li>the number of rooms and devices</li><li>what is already there, e.g. BDS-Core, alarm system, cameras</li></ul>
     </div>
   </div>
-  <p class="pr-fuss"><a class="knopf knopf-voll" href="#kontakt" id="preisAnfrage">Request a quote</a></p>
+  <p class="pr-fuss"><a class="knopf knopf-voll" href="#kontakt" id="preisAnfrage" data-cta>Request an appointment</a></p>
 </div>
 </section>
-<script>(function(){var b=document.getElementById('preisAnfrage');if(b)b.addEventListener('click',function(e){var f=document.getElementById('formularAuf');if(f){e.preventDefault();f.click()}})})();</script>
+
 <section class="nx-fragen" id="fragen">
 <div class="mitte">
   <div class="kopfzeile">
@@ -4898,6 +4898,19 @@ function bald(){clearTimeout(uhr);uhr=setTimeout(luft,120)}
 if(window.MutationObserver)new MutationObserver(function(){zeig();bald()}).observe(H,{attributes:true,attributeFilter:['data-zg']});
 zeig();bald();window.addEventListener('resize',bald);window.addEventListener('load',bald);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(bald);
 })();
+</script>
+<script>
+/* 08.12.2026 (VON CLAUDE): Ein Handlungsaufruf statt vier - jeder Knopf "Termin anfragen" oeffnet direkt dasselbe Formular.
+   data-cta="Firma / Objekt" oder "Zuhause" waehlt "Wofuer?" vor; ohne Wert gilt die Wahl bei "Was interessiert Sie?".
+   data-cta-text="<id>" setzt einen Starttext, wenn das Feld noch leer ist (Text steht uebersetzbar in diesem Element). */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a)return;
+ var f=document.getElementById('formularAuf');if(!f)return;e.preventDefault();
+ var w=a.getAttribute('data-cta'),zg=document.documentElement.getAttribute('data-zg');
+ if(!w&&zg)w=zg==='heim'?'Zuhause':'Firma / Objekt';
+ f.click();
+ var s=document.getElementById('f-art');if(s&&w)s.value=w;
+ var t=a.getAttribute('data-cta-text'),q=t&&document.getElementById(t),x=document.getElementById('f-text');
+ if(q&&x&&!x.value.trim())x.value=q.textContent.trim()});
 </script>
 </body>
 </html>

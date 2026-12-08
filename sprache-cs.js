@@ -1,6 +1,9 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Ein Handlungsaufruf (08.12.2026) */
+"Termin anfragen — unverbindlich": "Požádat o schůzku — nezávazně",
+"Ich möchte den Prüfbericht sehen.": "Rád/a bych viděl/a zprávu z testu.",
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Facility management,",
 "Facility-Management-Software": "Software pro facility management",

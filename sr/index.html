@@ -2103,7 +2103,7 @@ html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:aut
     <a href="#betrieb">Na licu mesta ili u oblaku</a>
     <a href="#sicherheit">Bezbednost</a>
     <a href="#fragen">Pitanja</a>
-    <a class="nav-demo" href="#kontakt">Zatraži demo</a>
+    <a class="nav-demo" href="#kontakt" data-cta>Zatražite termin</a>
   </nav>
   <button class="modus-knopf" id="modusKnopf" aria-label="Svetlo ili tamno">☼</button>
   <button class="nav-knopf" id="navKnopf" aria-label="Meni">Meni</button>
@@ -2842,7 +2842,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       </div>
     </div>
   </div>
-<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt">Razgovarajmo o vašem objektu — bez obaveze</a></p>
+<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Firma / Objekt">Zatražite termin — bez obaveze</a></p>
 </div>
 </section>
 
@@ -2905,7 +2905,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       </ul>
     </div>
   </div>
-<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt">Razgovarajmo o vašem domu — bez obaveze</a></p>
+<p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Zuhause">Zatražite termin — bez obaveze</a></p>
 </div>
 </section>
 
@@ -3328,7 +3328,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
 
   <div class="si-bericht">
     <div><b>Za vaš IT: detaljan izveštaj o proveri</b><span>Struktura, veze i zaštitne mere sa dokazom za svaku tačku, uključujući poznata ograničenja. Na zahtev i poverljivo.</span></div>
-    <a class="si-knopf" href="#kontakt">Zatražiti izveštaj</a>
+    <a class="si-knopf" href="#kontakt" data-cta data-cta-text="ctaPruef">Zatražiti izveštaj</a><span id="ctaPruef" hidden>Želeo/la bih da vidim izveštaj o proveri.</span>
   </div>
 </div>
 </section>
@@ -3355,10 +3355,10 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <ul><li>broja prostorija i uređaja</li><li>onoga što već postoji, npr. BDS-Core, alarmni sistem, kamere</li></ul>
     </div>
   </div>
-  <p class="pr-fuss"><a class="knopf knopf-voll" href="#kontakt" id="preisAnfrage">Zatražite ponudu</a></p>
+  <p class="pr-fuss"><a class="knopf knopf-voll" href="#kontakt" id="preisAnfrage" data-cta>Zatražite termin</a></p>
 </div>
 </section>
-<script>(function(){var b=document.getElementById('preisAnfrage');if(b)b.addEventListener('click',function(e){var f=document.getElementById('formularAuf');if(f){e.preventDefault();f.click()}})})();</script>
+
 <section class="nx-fragen" id="fragen">
 <div class="mitte">
   <div class="kopfzeile">
@@ -4898,6 +4898,19 @@ function bald(){clearTimeout(uhr);uhr=setTimeout(luft,120)}
 if(window.MutationObserver)new MutationObserver(function(){zeig();bald()}).observe(H,{attributes:true,attributeFilter:['data-zg']});
 zeig();bald();window.addEventListener('resize',bald);window.addEventListener('load',bald);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(bald);
 })();
+</script>
+<script>
+/* 08.12.2026 (VON CLAUDE): Ein Handlungsaufruf statt vier - jeder Knopf "Termin anfragen" oeffnet direkt dasselbe Formular.
+   data-cta="Firma / Objekt" oder "Zuhause" waehlt "Wofuer?" vor; ohne Wert gilt die Wahl bei "Was interessiert Sie?".
+   data-cta-text="<id>" setzt einen Starttext, wenn das Feld noch leer ist (Text steht uebersetzbar in diesem Element). */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-cta]');if(!a)return;
+ var f=document.getElementById('formularAuf');if(!f)return;e.preventDefault();
+ var w=a.getAttribute('data-cta'),zg=document.documentElement.getAttribute('data-zg');
+ if(!w&&zg)w=zg==='heim'?'Zuhause':'Firma / Objekt';
+ f.click();
+ var s=document.getElementById('f-art');if(s&&w)s.value=w;
+ var t=a.getAttribute('data-cta-text'),q=t&&document.getElementById(t),x=document.getElementById('f-text');
+ if(q&&x&&!x.value.trim())x.value=q.textContent.trim()});
 </script>
 </body>
 </html>

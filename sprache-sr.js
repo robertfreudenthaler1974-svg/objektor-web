@@ -1,6 +1,9 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Ein Handlungsaufruf (08.12.2026) */
+"Termin anfragen — unverbindlich": "Zatražite termin — bez obaveze",
+"Ich möchte den Prüfbericht sehen.": "Želeo/la bih da vidim izveštaj o proveri.",
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Sistem za upravljanje objektima",
 "Facility-Management-Software": "Softver za upravljanje objektima",
