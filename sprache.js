@@ -72,7 +72,7 @@ function weg(el){for(var e=el;e&&e!==D;e=e.parentNode){if(e.nodeType!==1)continu
  if(e.hasAttribute&&e.hasAttribute('data-nicht-uebersetzen'))return true}return false}
 function knoten(n){var o=ORIG.get(n),cur=n.nodeValue;if(!o||cur!==o.aus){o={de:cur};ORIG.set(n,o)}
  var ziel=text(o.de);o.aus=ziel;if(ziel!==cur)n.nodeValue=ziel}
-function attrs(el){if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.setAttribute('value',el.textContent);
+function attrs(el){if(el.tagName==='OPTION'&&!el.hasAttribute('value')){var on=el.firstChild,od=on&&ORIG.get(on);el.setAttribute('value',od&&od.de!=null?od.de:el.textContent)}/* 08.12.2026 (VON CLAUDE): Wert immer deutsch, sonst landete z. B. "Cég / objektum" in der Anfrage */
  var o=ORIG.get(el);for(var i=0;i<ATTR.length;i++){var a=ATTR[i];if(!el.hasAttribute(a))continue;var cur=el.getAttribute(a);
   if(!o){o={};ORIG.set(el,o)}var r=o[a];if(!r||cur!==r.aus){r=o[a]={de:cur}}var ziel=text(r.de);r.aus=ziel;if(ziel!==cur)el.setAttribute(a,ziel)}}
 function gehe(root){if(root.nodeType===3){if(!weg(root.parentNode))knoten(root);return}

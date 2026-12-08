@@ -32,6 +32,79 @@ const SPRACHEN = [
     'Software für Gebäude: Tickets am Gebäudeplan, Wartung und Prüfnachweise, Wachdienst, Reinigung, Kameras, Parken und Energie – für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud (Rechenzentrum in Deutschland).':
       'Software for buildings: tickets on the building plan, maintenance and inspection records, security patrols, cleaning, cameras, parking and energy – for homes lighting, alarm system, cameras and push notifications via IP-Symcon. On-premises or in the cloud (data centre in Germany).'
   } }
+  /* 08.12.2026 (VON CLAUDE): it, cs, hu, sr bekommen eigene Adressen wie /en/ */
+  ,{ k: 'it', locale: 'it_IT', zusatz: {
+    "BDS – Facility-Management-Software & IP-Symcon App | Objektor":
+      "BDS – Software di facility management & app IP-Symcon | Objektor",
+    "BDS von Objektor: Facility-Management-Software mit Tickets am Plan, Wartung, Kameras und Energie – plus IP-Symcon App für Zuhause. Vor Ort oder Cloud.":
+      "BDS di Objektor: software di facility management con ticket sulla planimetria, manutenzione, telecamere ed energia – più un'app IP-Symcon per la casa. In sede o in cloud.",
+    "Objektor — BDS, die Software für Ihr Gebäude":
+      "Objektor — BDS, il software per il tuo edificio",
+    "Eine App für Gebäude: für Firmen Tickets, Pläne, Wartung, Kameras und Energie — für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud.":
+      "Un'app per gli edifici: per le aziende ticket, planimetrie, manutenzione, telecamere ed energia — per la casa luci, impianto d'allarme, telecamere e notifiche push tramite IP-Symcon. In sede o in cloud.",
+    "BDS — Software für Gebäude: Dokumentation, Meldungen, Pläne, Alarme und Gebäudetechnik über IP-Symcon, für Firmen und Zuhause.":
+      "BDS — software per edifici: documentazione, segnalazioni, planimetrie, allarmi e impianti tecnici tramite IP-Symcon, per aziende e per la casa.",
+    "Facility-Management-Software (CAFM)":
+      "Software di facility management (CAFM)",
+    "Web-Browser, Smartphone, Tablet":
+      "Browser web, smartphone, tablet",
+    "Software für Gebäude: Tickets am Gebäudeplan, Wartung und Prüfnachweise, Wachdienst, Reinigung, Kameras, Parken und Energie – für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud (Rechenzentrum in Deutschland).":
+      "Software per edifici: ticket sulla planimetria, manutenzione e verbali di verifica, vigilanza, pulizie, telecamere, parcheggi ed energia – per la casa luci, impianto d'allarme, telecamere e notifiche push tramite IP-Symcon. In sede o in cloud (data center in Germania)."
+  } },
+  { k: 'cs', locale: 'cs_CZ', zusatz: {
+    "BDS – Facility-Management-Software & IP-Symcon App | Objektor":
+      "BDS – software pro facility management a aplikace IP-Symcon | Objektor",
+    "BDS von Objektor: Facility-Management-Software mit Tickets am Plan, Wartung, Kameras und Energie – plus IP-Symcon App für Zuhause. Vor Ort oder Cloud.":
+      "BDS od Objektor: software pro facility management s tikety na půdorysu, údržbou, kamerami a energií – plus aplikace IP-Symcon pro domácnost. Lokálně nebo v cloudu.",
+    "Objektor — BDS, die Software für Ihr Gebäude":
+      "Objektor — BDS, software pro vaši budovu",
+    "Eine App für Gebäude: für Firmen Tickets, Pläne, Wartung, Kameras und Energie — für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud.":
+      "Jedna aplikace pro budovy: pro firmy tikety, půdorysy, údržba, kamery a energie — pro domácnost osvětlení, alarm, kamery a push oznámení přes IP-Symcon. Lokálně nebo v cloudu.",
+    "BDS — Software für Gebäude: Dokumentation, Meldungen, Pläne, Alarme und Gebäudetechnik über IP-Symcon, für Firmen und Zuhause.":
+      "BDS — software pro budovy: dokumentace, hlášení, půdorysy, alarmy a technika budov přes IP-Symcon, pro firmy i domácnosti.",
+    "Facility-Management-Software (CAFM)":
+      "Software pro facility management (CAFM)",
+    "Web-Browser, Smartphone, Tablet":
+      "Webový prohlížeč, chytrý telefon, tablet",
+    "Software für Gebäude: Tickets am Gebäudeplan, Wartung und Prüfnachweise, Wachdienst, Reinigung, Kameras, Parken und Energie – für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud (Rechenzentrum in Deutschland).":
+      "Software pro budovy: tikety na půdorysu budovy, údržba a revizní protokoly, ostraha, úklid, kamery, parkování a energie – pro domácnost osvětlení, alarm, kamery a push oznámení přes IP-Symcon. Lokálně nebo v cloudu (datové centrum v Německu)."
+  } },
+  { k: 'hu', locale: 'hu_HU', zusatz: {
+    "BDS – Facility-Management-Software & IP-Symcon App | Objektor":
+      "BDS – Létesítménygazdálkodási szoftver és IP-Symcon app | Objektor",
+    "BDS von Objektor: Facility-Management-Software mit Tickets am Plan, Wartung, Kameras und Energie – plus IP-Symcon App für Zuhause. Vor Ort oder Cloud.":
+      "A BDS az Objektortól: létesítménygazdálkodási szoftver jegyekkel az alaprajzon, karbantartással, kamerákkal és energiával – plusz IP-Symcon app otthonra. Helyben vagy felhőben.",
+    "Objektor — BDS, die Software für Ihr Gebäude":
+      "Objektor — BDS, a szoftver az Ön épületéhez",
+    "Eine App für Gebäude: für Firmen Tickets, Pläne, Wartung, Kameras und Energie — für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud.":
+      "Egy app az épületekhez: vállalatoknak jegyek, alaprajzok, karbantartás, kamerák és energia — otthonra világítás, riasztó, kamerák és push értesítések IP-Symconon keresztül. Helyben vagy a felhőben.",
+    "BDS — Software für Gebäude: Dokumentation, Meldungen, Pläne, Alarme und Gebäudetechnik über IP-Symcon, für Firmen und Zuhause.":
+      "BDS — szoftver épületekhez: dokumentáció, bejelentések, alaprajzok, riasztások és épülettechnika IP-Symconon keresztül, vállalatoknak és otthonra.",
+    "Facility-Management-Software (CAFM)":
+      "Létesítménygazdálkodási szoftver (CAFM)",
+    "Web-Browser, Smartphone, Tablet":
+      "Webböngésző, okostelefon, tablet",
+    "Software für Gebäude: Tickets am Gebäudeplan, Wartung und Prüfnachweise, Wachdienst, Reinigung, Kameras, Parken und Energie – für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud (Rechenzentrum in Deutschland).":
+      "Szoftver épületekhez: jegyek az épület alaprajzán, karbantartás és ellenőrzési jegyzőkönyvek, őrszolgálat, takarítás, kamerák, parkolás és energia – otthonra világítás, riasztó, kamerák és push értesítések IP-Symconon keresztül. Helyben vagy a felhőben (adatközpont Németországban)."
+  } },
+  { k: 'sr', locale: 'sr_RS', zusatz: {
+    "BDS – Facility-Management-Software & IP-Symcon App | Objektor":
+      "BDS – Softver za upravljanje objektima i IP-Symcon aplikacija | Objektor",
+    "BDS von Objektor: Facility-Management-Software mit Tickets am Plan, Wartung, Kameras und Energie – plus IP-Symcon App für Zuhause. Vor Ort oder Cloud.":
+      "BDS kompanije Objektor: softver za upravljanje objektima sa tiketima na planu, održavanjem, kamerama i energijom – plus IP-Symcon aplikacija za dom. Lokalno ili u oblaku.",
+    "Objektor — BDS, die Software für Ihr Gebäude":
+      "Objektor — BDS, softver za vašu zgradu",
+    "Eine App für Gebäude: für Firmen Tickets, Pläne, Wartung, Kameras und Energie — für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud.":
+      "Jedna aplikacija za zgrade: za firme tiketi, planovi, održavanje, kamere i energija — za dom svetla, alarmni sistem, kamere i push obaveštenja preko IP-Symcona. Lokalno ili u oblaku.",
+    "BDS — Software für Gebäude: Dokumentation, Meldungen, Pläne, Alarme und Gebäudetechnik über IP-Symcon, für Firmen und Zuhause.":
+      "BDS — softver za zgrade: dokumentacija, prijave, planovi, alarmi i tehnika zgrade preko IP-Symcona, za firme i dom.",
+    "Facility-Management-Software (CAFM)":
+      "Softver za upravljanje objektima (CAFM)",
+    "Web-Browser, Smartphone, Tablet":
+      "Veb pregledač, pametni telefon, tablet",
+    "Software für Gebäude: Tickets am Gebäudeplan, Wartung und Prüfnachweise, Wachdienst, Reinigung, Kameras, Parken und Energie – für Zuhause Licht, Alarmanlage, Kameras und Push über IP-Symcon. Vor Ort oder in der Cloud (Rechenzentrum in Deutschland).":
+      "Softver za zgrade: tiketi na planu zgrade, održavanje i zapisnici o ispitivanju, obezbeđenje, čišćenje, kamere, parking i energija – za dom svetla, alarmni sistem, kamere i push obaveštenja preko IP-Symcona. Lokalno ili u oblaku (data centar u Nemačkoj)."
+  } }
 ];
 
 const lies = f => fs.readFileSync(path.join(WURZEL, f), 'utf8');
