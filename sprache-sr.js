@@ -1,6 +1,11 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Zielgruppen-Wahl (08.12.2026) */
+"Was interessiert Sie?": "Šta vas zanima?",
+"Alles zeigen": "Prikaži sve",
+"Der Teil „Für Zuhause“ ist ausgeblendet.": "Deo „Za dom“ je sakriven.",
+"Der Teil „Für Firmen“ ist ausgeblendet.": "Deo „Za firme“ je sakriven.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
 "Fast geschafft – Ihre Nachricht ist vorbereitet.": "Skoro gotovo – vaša poruka je spremna.",
 "Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "Nije se otvorio program za e-poštu? Izaberite drugi put:",

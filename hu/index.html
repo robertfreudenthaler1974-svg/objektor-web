@@ -2031,7 +2031,37 @@ nav a.nav-demo:hover{color:#fff;filter:brightness(1.1)}
 @keyframes markeText{from{color:transparent}}
 @media(prefers-reduced-motion:reduce){.marke,.marke i{animation:none}}
 </style>
-</head>
+<style id="kontrast">/* 08.12.2026 (VON CLAUDE): Kontraste auf mindestens 4,5:1 (WCAG AA), hell und dunkel. Steht bewusst nach "webbank-aussehen"; "html body" davor, damit es auch spaetere Regeln schlaegt. */
+:root{--marke-hell:#186878;--heim:#8E4D1B;--still:#535E5A}
+html[data-modus="dunkel"]{--still:#9AA2AB}
+html body .knopf-voll{color:#fff}
+html[data-modus="dunkel"] body .knopf-voll{color:#04342C}
+html body .nx-heim,html body .nx-voll,html body .hd-reiter button.an{color:#fff}
+html[data-modus="dunkel"] body .nav-demo,html[data-modus="dunkel"] body .nav-demo:hover,html[data-modus="dunkel"] body .nx-heim,html[data-modus="dunkel"] body .nx-voll,html[data-modus="dunkel"] body .hd-reiter button.an,html[data-modus="dunkel"] body .si-knopf,html[data-modus="dunkel"] body #sicherheit .sx-sprung a span,html[data-modus="dunkel"] body .bk-mitte span{color:#0B1A1C}
+html[data-modus="dunkel"] body #bdsAni .kern .fuer,html[data-modus="dunkel"] body #bdsAni .fuer{color:#7CC3CF}
+html body .nx-wartung .y{background:#9A6300}html body .nx-wartung .o{background:#B8461E}
+html body .tm-neu{background:#C62F2E}
+html body .kiste-titel,html body .kiste-unter{text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.85)}
+html[data-modus="dunkel"] body b[style*="#B2342F"]{color:#EF6B6B!important}html[data-modus="dunkel"] body b[style*="#9A6300"]{color:#E8A33D!important}html[data-modus="dunkel"] body b[style*="#0B6E4E"]{color:#2CC78F!important}
+html body .nx-wk span,html body .telefon figcaption,html body .telefon figcaption span{font-size:12.5px}
+/* Mindestgroesse 12 px ausserhalb der Handy-Nachbauten */
+html body #betrieb small,html body .vorteile>small,html body .wege small,html body .nx-wartung em,html body #trennung small,html body .sx-nr,html body #sx-7 small,html body #kdWand .kd-name,html body #kdWand .kd-fuss,html body #kdWand .kd-live,html body #kdWand .kd-zeit,html body .tm-sub,html body .anfrage,html body .marke-neu,html body #sicherheit .sx-sprung a span,html body #nutzen .nx-bild span,html body .tm-marke,html body .tm-neu,html body .kiste-unter,html body #kdWand em,html body #ticketFenster small{font-size:12px!important}
+</style>
+<style id="mittel-0812">/* 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl */
+
+.zg-wahl{position:relative;z-index:2;padding:14px 0;border-top:1px solid var(--rand);border-bottom:1px solid var(--rand);background:var(--karte)}
+.zg-wahl .mitte{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.zg-frage{font-weight:700;font-size:16px}
+.zg-knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.zg-knoepfe button{font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--rand2);background:var(--karte);color:var(--text)}
+.zg-knoepfe button:hover{border-color:var(--marke)}
+.zg-knoepfe button:focus-visible{outline:2px solid var(--marke);outline-offset:2px}
+.zg-knoepfe button[aria-pressed="true"]{background:var(--marke);border-color:var(--marke);color:#fff}
+html[data-modus="dunkel"] .zg-knoepfe button[aria-pressed="true"]{color:#0B1A1C}
+.zg-punkt{width:10px;height:10px;border-radius:50%;display:inline-block}.zg-punkt.f{background:var(--firma)}.zg-knoepfe button[aria-pressed="true"] .zg-punkt{box-shadow:0 0 0 2px #fff}.zg-punkt.h{background:var(--heim)}
+.zg-info{font-size:14px;color:var(--leise)}
+html[data-zg="firma"] #zuhause,html[data-zg="heim"] #nutzen,html[data-zg="heim"] #firma,html[data-zg="heim"] .beispiele.f{display:none!important}
+</style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
 
@@ -2216,6 +2246,29 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
 </div></div>
 
 <!-- Nutzen: drei Probleme (08.11.2026) -->
+<!-- 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl - blendet den Teil der anderen Zielgruppe aus, damit die Seite kuerzer wird -->
+<div class="zg-wahl" id="zgWahl"><div class="mitte">
+  <span class="zg-frage">Mi érdekli?</span>
+  <div class="zg-knoepfe" role="group" aria-label="Mi érdekli?">
+    <button type="button" data-zg="firma" aria-pressed="false"><i class="zg-punkt f"></i>Cég / objektum</button>
+    <button type="button" data-zg="heim" aria-pressed="false"><i class="zg-punkt h"></i>Otthon</button>
+    <button type="button" data-zg="alle" aria-pressed="true">Mindent mutat</button>
+  </div>
+  <span class="zg-info" id="zgInfo" role="status"></span>
+</div></div>
+<script>
+(function(){var H=document.documentElement,K='objektor-zg',w=document.getElementById('zgWahl');if(!w)return;
+var INFO={firma:'Der Teil „Für Zuhause“ ist ausgeblendet.',heim:'Der Teil „Für Firmen“ ist ausgeblendet.',alle:''};
+function setze(z,merk){if(!INFO.hasOwnProperty(z))z='alle';if(z==='alle')H.removeAttribute('data-zg');else H.setAttribute('data-zg',z);
+ w.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.zg===z?'true':'false')});
+ document.getElementById('zgInfo').textContent=INFO[z];if(merk)try{localStorage.setItem(K,z)}catch(e){}}
+var start='alle';try{start=localStorage.getItem(K)||'alle'}catch(e){}setze(start,false);
+w.addEventListener('click',function(e){var b=e.target.closest('button[data-zg]');if(b)setze(b.dataset.zg,true)});
+/* Link auf einen ausgeblendeten Teil: wieder alles zeigen */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href*="#"]');if(!a||!H.hasAttribute('data-zg'))return;var id=a.getAttribute('href').split('#')[1];var z=id&&document.getElementById(id);
+ if(z&&z.offsetParent===null&&getComputedStyle(z).position!=='fixed')setze('alle',true)},true);
+})();
+</script>
 <section class="nx-nutzen" id="nutzen">
 <div class="mitte">
   <div class="kopfzeile">
@@ -2330,7 +2383,7 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
       <h3>Jegy elhelyezése, rajzolás, küldés — közvetlenül az alaprajzon</h3>
       <p>Próbálja ki bal oldalt: <b>🧭 Elhelyez</b> és koppintson az alaprajzra, vagy <b>✎ Rajzolás</b> és karikázza be, amit gondol. Pontosan így működik a BDS-ben.</p>
       <ul>
-        <li>Tű szakág-rövidítéssel, keret <b style="color:#E24B4A">nyitva</b> · <b style="color:#EF9F27">folyamatban</b> · <b style="color:#1D9E75">kész</b></li>
+        <li>Tű szakág-rövidítéssel, keret <b style="color:#B2342F">nyitva</b> · <b style="color:#9A6300">folyamatban</b> · <b style="color:#0B6E4E">kész</b></li>
         <li>„Mi jöjjön itt létre?” — <b>Bejelentés</b> (eltűnik, ha kész) vagy <b>Jegy</b> (berendezés számmal, QR-rel és karbantartással)</li>
         <li>Bejelentés: épületgépészetnek, őrszolgálatnak vagy takarításnak, mára vagy tervezve, sürgősen pushsal</li>
         <li>Berendezések területként az alaprajzon — pl. a szellőzés forgó ventilátorral</li>
@@ -4408,8 +4461,8 @@ gb.addEventListener('click',function(e){var s=gb.querySelector('svg');if(!s)retu
 var d=document.getElementById('planDemo');if(!d)return;
 function $(i){return document.getElementById(i)}
 var plan=$('pdPlan'),pins=$('pdPins'),lein=$('pdLein'),ctx=lein.getContext('2d'),tf=$('ticketFenster'),tipp=$('planTipp'),ovl=$('pdOvl'),box=$('pdBox'),kreuz=$('pdKreuz');
-var G={EL:{n:'Elektro',f:'#2F6FEF'},SA:{n:'Sanitär',f:'#14928F'},HZ:{n:'Heizung',f:'#D85A30'},'LÜ':{n:'Lüftung',f:'#3B7DD8'},BS:{n:'Brandschutz',f:'#8E44AD'}};
-var SF={Offen:'#E24B4A',InBearbeitung:'#EF9F27',Erledigt:'#1D9E75'},ST={Offen:'Offen',InBearbeitung:'In Bearbeitung',Erledigt:'Erledigt'};
+var G={EL:{n:'Elektro',f:'#2559D6'},SA:{n:'Sanitär',f:'#0E7A77'},HZ:{n:'Heizung',f:'#B8461E'},'LÜ':{n:'Lüftung',f:'#2E66BD'},BS:{n:'Brandschutz',f:'#8E44AD'}};
+var SF={Offen:'#C62F2E',InBearbeitung:'#EF9F27',Erledigt:'#1D9E75'},ST={Offen:'Offen',InBearbeitung:'In Bearbeitung',Erledigt:'Erledigt'};
 var LUE='<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="#fff"/><path d="M12 9.8c0-4 1.5-6.5 4-6.5 1.5 3-1 5.6-4 6.5zM14.2 12c4 0 6.5 1.5 6.5 4-3 1.5-5.6-1-6.5-4zM12 14.2c0 4-1.5 6.5-4 6.5-1.5-3 1-5.6 4-6.5zM9.8 12c-4 0-6.5-1.5-6.5-4 3-1.5 5.6 1 6.5 4z" fill="#fff"/></svg>';
 var T=[
 {typ:'pin',g:'EL',st:'Offen',x:.12,y:.30,art:'🛠 Störung',sub:'EL · Shop 01 · Beleuchtung · heute 08:14',z:[['📷','3 Fotos, Bild markiert',''],['✉','Störungsmail an <b>Muster Elektro GmbH</b>','08:20'],['👤','Zuständig: Haustechnik','']],chat:2},
@@ -4421,7 +4474,7 @@ var T=[
 var fg='',fs='',gew=null;
 function pc(v){return (v*100).toFixed(2)+'%'}
 function zeichnePins(){pins.innerHTML='';T.forEach(function(t,i){var e;
- if(t.typ==='kiste'){e=document.createElement('div');e.className='kiste';e.style.cssText='left:'+pc(t.x)+';top:'+pc(t.y)+';width:'+pc(t.w)+';height:'+pc(t.h)+';--kiste-fuell:rgba(59,125,216,.82);border-color:'+SF[t.st];e.innerHTML='<span class="kiste-ikon">'+LUE+'</span><span><b class="kiste-titel">'+t.titel+'</b><small class="kiste-unter">'+t.unter+'</small></span>'}
+ if(t.typ==='kiste'){e=document.createElement('div');e.className='kiste';e.style.cssText='left:'+pc(t.x)+';top:'+pc(t.y)+';width:'+pc(t.w)+';height:'+pc(t.h)+';--kiste-fuell:rgba(37,88,192,.93);border-color:'+SF[t.st];e.innerHTML='<span class="kiste-ikon">'+LUE+'</span><span><b class="kiste-titel">'+t.titel+'</b><small class="kiste-unter">'+t.unter+'</small></span>'}
  else if(t.typ==='tk'){e=document.createElement('div');e.className='meldungspin'+(t.dringend?' dringend':'');e.style.left=pc(t.x);e.style.top=pc(t.y);e.textContent='TK'}
  else{e=document.createElement('div');e.className='pin'+(t.verkn?' verkn':'');e.style.left=pc(t.x);e.style.top=pc(t.y);e.innerHTML='<div class="pin-form" style="background:'+G[t.g].f+';border-color:'+SF[t.st]+'"><span>'+t.g+'</span></div>'+(t.verkn?'<span class="kette">🔗</span>':'')}
  e.dataset.i=i;var ok=(!fg||t.g===fg)&&(!fs||t.st===fs);if(!ok)e.classList.add('weg-gefiltert');if(gew===i)e.classList.add('gewaehlt');

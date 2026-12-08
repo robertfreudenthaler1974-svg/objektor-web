@@ -1,6 +1,11 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Zielgruppen-Wahl (08.12.2026) */
+"Was interessiert Sie?": "Mi érdekli?",
+"Alles zeigen": "Mindent mutat",
+"Der Teil „Für Zuhause“ ist ausgeblendet.": "Az „Otthonra” rész el van rejtve.",
+"Der Teil „Für Firmen“ ist ausgeblendet.": "A „Vállalatoknak” rész el van rejtve.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
 "Fast geschafft – Ihre Nachricht ist vorbereitet.": "Majdnem kész – az üzenete elkészült.",
 "Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "Nem nyílt meg e-mail program? Válasszon másik utat:",

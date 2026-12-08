@@ -1,6 +1,11 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Zielgruppen-Wahl (08.12.2026) */
+"Was interessiert Sie?": "What are you interested in?",
+"Alles zeigen": "Show everything",
+"Der Teil „Für Zuhause“ ist ausgeblendet.": "The “For your home” part is hidden.",
+"Der Teil „Für Firmen“ ist ausgeblendet.": "The “For businesses” part is hidden.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
 "Fast geschafft – Ihre Nachricht ist vorbereitet.": "Almost done – your message is ready.",
 "Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "No email program opened? Then choose another way:",

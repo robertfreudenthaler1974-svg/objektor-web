@@ -1,6 +1,11 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Zielgruppen-Wahl (08.12.2026) */
+"Was interessiert Sie?": "Cosa le interessa?",
+"Alles zeigen": "Mostra tutto",
+"Der Teil „Für Zuhause“ ist ausgeblendet.": "La parte “Per la casa” è nascosta.",
+"Der Teil „Für Firmen“ ist ausgeblendet.": "La parte “Per le aziende” è nascosta.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
 "Fast geschafft – Ihre Nachricht ist vorbereitet.": "Quasi fatto – il suo messaggio è pronto.",
 "Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "Non si è aperto nessun programma di posta? Scelga un'altra strada:",

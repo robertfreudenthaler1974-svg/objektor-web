@@ -1,6 +1,11 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Zielgruppen-Wahl (08.12.2026) */
+"Was interessiert Sie?": "Co vás zajímá?",
+"Alles zeigen": "Zobrazit vše",
+"Der Teil „Für Zuhause“ ist ausgeblendet.": "Část „Pro domácnost“ je skrytá.",
+"Der Teil „Für Firmen“ ist ausgeblendet.": "Část „Pro firmy“ je skrytá.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
 "Fast geschafft – Ihre Nachricht ist vorbereitet.": "Téměř hotovo – vaše zpráva je připravena.",
 "Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "Neotevřel se žádný e-mailový program? Zvolte jinou cestu:",
