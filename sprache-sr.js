@@ -1,6 +1,9 @@
 /* Objektor · Sprache sr (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.sr={t:{
+/* Seite kuerzer (08.12.2026) */
+"6 weitere Bereiche zeigen: Wachdienst, Reinigung, Parken, Fremdfirmen, Pläne zeichnen, Chat": "Prikaži još 6 oblasti: obezbeđenje, čišćenje, parking, spoljne firme, crtanje planova, čet",
+"Weniger zeigen": "Prikaži manje",
 /* Ein Handlungsaufruf (08.12.2026) */
 "Termin anfragen — unverbindlich": "Zatražite termin — bez obaveze",
 "Ich möchte den Prüfbericht sehen.": "Želeo/la bih da vidim izveštaj o proveri.",

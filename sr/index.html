@@ -2084,6 +2084,23 @@ html[data-zg="heim"] .nx-faq .faq-f{display:none}
 .rg-raster>div{min-width:0}
 .rg-held .kicker,.rg-held h1.wandschrift{overflow-wrap:break-word;hyphens:manual}
 html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:auto}
+/* 08.12.2026 (VON CLAUDE): kuerzer und lockerer */
+.fk-weiter{text-align:center;margin:18px 0 0}
+.fk-knopf{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid var(--marke);background:var(--karte);color:var(--marke)}
+html[data-modus="dunkel"] .fk-knopf{color:var(--marke-hell);border-color:var(--marke-hell)}
+.fk-knopf:focus-visible{outline:2px solid var(--marke);outline-offset:2px}
+.fk-mehr{margin-top:18px}
+html body .fk-mehr[hidden]{display:none!important}
+@media(min-width:981px){html body #firma .raster{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){html body .sx-karten .sx-pic{display:none!important}}
+html body .sx-karten{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 10px}
+@media(max-width:980px){html body .sx-karten{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){html body .sx-karten{grid-template-columns:1fr}}
+html body .sx-karten .sx-zeile{display:flex!important;flex-direction:column!important;gap:12px;padding:20px!important;margin:0!important;border:1px solid var(--rand);border-radius:16px;background:var(--karte);align-items:stretch}
+html body .sx-karten .sx-pic{order:0!important;width:100%;max-width:none;aspect-ratio:16/9;padding:6px;border:0;background:transparent;border-radius:10px}
+html body .sx-karten .sx-text h3{font-size:19px;line-height:1.25;margin:4px 0 8px}
+html body .sx-karten .sx-text p{font-size:15px}
+html body .sx-karten .sx-haken li{font-size:15px}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2383,9 +2400,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="mk-raster">
       <div class="mk" style="--b:url(../bilder/visu-lueftungen.webp)"><b>Ventilacije</b><small>Centrale, održavanje, kvar</small></div><div class="mk" style="--b:url(../bilder/visu-drehtueren.webp)"><b>Obrtna vrata</b><small>Stanje po ulazu</small></div><div class="mk" style="--b:url(../bilder/visu-rolltreppen.webp)"><b>Pokretne stepenice</b><small>Privremeno potiskivanje kvara</small></div><div class="mk" style="--b:url(../bilder/visu-schranken.webp)"><b>Rampe</b><small>otvoreno / zatvoreno</small></div><div class="mk" style="--b:url(../bilder/visu-temp-fenster.webp)"><b>Temperatura i prozori</b><small>Upravljanje prozorima po temperaturi</small></div><div class="mk" style="--b:url(../bilder/visu-leitsystem.webp)"><b>Sistem navođenja</b><small>Displeji i vremena uključivanja</small></div><div class="mk" style="--b:url(../bilder/visu-flaechenheizung.webp)"><b>Površinsko grejanje</b><small>Otvorene površine, sezona, preostalo vreme</small></div><div class="mk" style="--b:url(../bilder/visu-licht-ueberwachung.webp)"><b>Nadzor i uključivanje svetla</b><small>Hala i spolja</small></div>
     </div>
-    <div class="mg-raster">
-      <div class="mg"><h4>Tehnička služba</h4><ul><li>Tiketi na planu, dnevni tiketi</li><li>Plan održavanja i dokazi o proverama</li><li>Nedeljni izveštaj kao PDF</li><li>Inventar i radne platforme</li><li>Putanja vatrogasaca do javljača</li></ul></div><div class="mg"><h4>Obezbeđenje</h4><ul><li>Obilasci i primopredaja smene</li><li>Dnevnik događaja i kalendar</li><li>Zatvaranje na planu</li><li>Kontrola parkinga sa fotografijama</li><li>Kontrola lokala sa izveštajem</li></ul></div><div class="mg"><h4>Čišćenje</h4><ul><li>Sopstvena aplikacija sa QR skeniranjem</li><li>Oblasti čišćenja na planu</li><li>WC matrica</li><li>Nalozi timu</li></ul></div><div class="mg"><h4>Parking i energija</h4><ul><li>Pregled parkinga i dugotrajno parkiranje</li><li>Rampe i raspored parkiranja</li><li>Potrošnja, matrica energije i vode</li><li>Brojanje posetilaca sa prognozom</li></ul></div><div class="mg"><h4>Firme i kupci</h4><ul><li>Pristup za spoljne firme</li><li>Ponude i nalozi</li><li>QR za kupce: prijava bez aplikacije</li><li>Evidencija vremena, ormarići</li></ul></div>
-    </div>
+    <!-- 08.12.2026 (VON CLAUDE): Modullisten Haustechnik/Wachdienst/Reinigung/Parken/Firmen entfernt - stehen gleich darunter bei "Für Firmen" -->
   </div>
   <p class="getrennt-zeile"><b>Firma i dom ostaju strogo odvojeni</b> — sopstveni podaci, sopstvena prava, sopstvene boje. Ko koristi oba, menja gore levo jednim dodirom.</p>
 </div>
@@ -2400,20 +2415,24 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <p>Nastalo iz svakodnevnog rada velikog tržnog centra. Svaka funkcija postoji jer je tamo nedostajala.</p>
   </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): 6 wichtigste Bereiche sichtbar, die anderen 6 aufklappbar -->
   <div class="raster">
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Prijave i tiketi</h3><ul><li>Fotografija, galerija ili video — fotografiju odmah označiti</li><li>Mesto kao tačka na planu</li><li>Prijava sa datumom: stiže dan ranije kao hitno</li><li>Dnevni tiketi: otvoreno, u toku, planirano, završeno</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Crtanje na planovima <span class="marke-neu">NOVO</span></h3><ul><li>Plan preko celog ekrana, okreće se sa telefonom</li><li>Krug, strelica, okvir, olovka, tekst kao natpis</li><li>10 boja, linija od tanke do debele</li><li>Pretraga javljača požara po broju</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Putanja za vatrogasce</h3><ul><li>Putanja od protivpožarne centrale do aktiviranog javljača</li><li>Samo prohodane, odobrene interventne putanje</li><li>Korak po korak kroz stepeništa</li><li>Broj sefa za ključ</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core i vizualizacija</h3><ul><li>Postrojenja kao pločice: vrednosti, uključivanje, kvarovi</li><li>Šabloni: ventilacija, navodnjavanje, alarmi</li><li>Korpa vraća uklonjeno</li><li>Vrednosti se same osvežavaju</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Alarmi i push status</h3><ul><li>Potvrda kvarova, prikaz na planu, tiket</li><li>Raspodela po rasporedu: tehnička služba, obezbeđenje</li><li>Ručno uključivanje do sledećeg jutra</li><li>Vidljivo ko ima aktivan push</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Održavanje i matrica</h3><ul><li>Održavanje: na vreme, sa kašnjenjem, dospelo, propušteno</li><li>Voda i energija sa prethodnom godinom i Ø 3 godine</li><li>Liste brojila e-poštom, sa mesečnom proverom</li><li>Dokazi o proveri kao PDF</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core i vizualizacija</h3><ul><li>Postrojenja kao pločice: vrednosti, uključivanje, kvarovi</li><li>Šabloni: ventilacija, navodnjavanje, alarmi</li><li>Korpa vraća uklonjeno</li><li>Vrednosti se same osvežavaju</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Kamere</h3><ul><li>Slike uživo direktno kod postrojenja</li><li>Crvena oznaka LIVE, ceo ekran bez čekanja</li><li>Održavano toplim 120 sekundi</li><li>Sopstvene fascikle omiljenih</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Putanja za vatrogasce</h3><ul><li>Putanja od protivpožarne centrale do aktiviranog javljača</li><li>Samo prohodane, odobrene interventne putanje</li><li>Korak po korak kroz stepeništa</li><li>Broj sefa za ključ</li></ul></div>
+  </div>
+  <div class="raster fk-mehr" id="fkMehr" hidden>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Crtanje na planovima <span class="marke-neu">NOVO</span></h3><ul><li>Plan preko celog ekrana, okreće se sa telefonom</li><li>Krug, strelica, okvir, olovka, tekst kao natpis</li><li>10 boja, linija od tanke do debele</li><li>Pretraga javljača požara po broju</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Obezbeđenje</h3><ul><li>Obilasci sa QR kontrolnim tačkama</li><li>Kalendar za radove i incidente</li><li>Ucrtavanje zatvaranja na planu</li><li>Kontrola lokala i parkinga sa izveštajem</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Čišćenje</h3><ul><li>Sopstveni prikaz u fasciklama</li><li>WC QR: prijava bez aplikacije, na 6 jezika</li><li>Posetioci WC-a od poslednjeg čišćenja</li><li>Planiranje, završeno sa fotografijom</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Održavanje i matrica</h3><ul><li>Održavanje: na vreme, sa kašnjenjem, dospelo, propušteno</li><li>Voda i energija sa prethodnom godinom i Ø 3 godine</li><li>Liste brojila e-poštom, sa mesečnom proverom</li><li>Dokazi o proveri kao PDF</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/></svg></div><h3>Parking i posetioci</h3><ul><li>Zauzetost svih garaža i otvorenih površina</li><li>Rezervacija spratova i zona, sa „do kada“</li><li>Raspored za stanja brojila, table</li><li>Posetioci sa prethodnom godinom i vremenom</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3"/></svg></div><h3>Spoljne firme i ponude</h3><ul><li>Prijava i odjava QR kodom</li><li>Zatražite ponude, firma ih otprema</li><li>E-mail o kvaru firmi za održavanje, odgovor u četu tiketa</li><li>Inventar: ko ima koju radnu platformu</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><h3>Čet i novosti</h3><ul><li>Timski čet i čet uz svaki tiket</li><li>„Moje“ i „Opšte“, najnovije gore</li><li>Centar poruka za nove funkcije</li><li>Raspored tehničara na mobilnom</li></ul></div>
   </div>
+  <p class="fk-weiter"><button type="button" class="fk-knopf" id="fkKnopf" aria-expanded="false" aria-controls="fkMehr"><span class="fk-zu">Prikaži još 6 oblasti: obezbeđenje, čišćenje, parking, spoljne firme, crtanje planova, čet</span><span class="fk-auf" hidden>Prikaži manje</span></button></p>
 
   <!-- Schaufenster: Tickets am Plan, klickbar (Anmerkung 12, Ablauf aus Pages/Ebene.cshtml + wwwroot/plan-skizze.js V1700) -->
   <div class="schau voll">
@@ -2424,9 +2443,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <ul>
         <li>Igla sa skraćenicom struke, ivica <b style="color:#B2342F">otvoreno</b> · <b style="color:#9A6300">u obradi</b> · <b style="color:#0B6E4E">završeno</b></li>
         <li>„Šta ovde treba da nastane?“ — <b>Prijava</b> (nestaje kad se završi) ili <b>Tiket</b> (postrojenje sa brojem, QR kodom i održavanjem)</li>
-        <li>Prijava: tehničkoj službi, obezbeđenju ili čišćenju, danas ili planirano, hitno sa push-om</li>
         <li>Postrojenja kao površine na planu — npr. ventilacija sa ventilatorom koji radi</li>
-        <li>Crtanje: olovka, krug, strelica, okvir, tekst kao natpis, 10 boja</li>
         <li>„Gotovo ›“: pošalji kao dnevni tiket ili kao sliku za WhatsApp</li>
       </ul>
     </div>
@@ -2896,13 +2913,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <span class="etikett h">KOD KUĆE</span>
       <h3>Jedan dodir za sva svetla. Jedan pogled na celu kuću.</h3>
       <p>Prikazi kao u aplikaciji — svetlo, alarm i navodnjavanje, svaki sa slikom prostorije i sve za isprobavanje. Gore prebacivanje, dole svetlo ili tamno.</p>
-      <ul>
-        <li>Svetlo: scene na vrhu, grupe i lajsne sa dimerom</li>
-        <li>Alarm: isključeno, kod kuće, uključeno — kuća svetli u boji stanja</li>
-        <li>Svaki javljač na prvi pogled: aktivan, isključen ili aktiviran</li>
-        <li>Navodnjavanje: auto ili ručno, stop vode, senzor kiše, preostalo vreme po zoni</li>
-        <li>Alarm stiže i na utišan iPhone — na svakih 5 minuta dok se ne isključi</li>
-      </ul>
     </div>
   </div>
 <p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Zuhause">Zatražite termin — bez obaveze</a></p>
@@ -3012,16 +3022,9 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-fuss"><i>✓</i> Vaša instalacija sama uspostavlja vezu ka spolja. U vašem firewall-u nije potrebno otvarati nijedan port.</div>
   </div>
 
-  <div class="sx-sprung">
-    <a href="#sx-1"><span>1</span>Podaci u objektu</a>
-    <a href="#sx-2"><span>2</span>Šifrovanje</a>
-    <a href="#sx-3"><span>3</span>Drugi faktor</a>
-    <a href="#sx-4"><span>4</span>Tehnika objekta</a>
-    <a href="#sx-5"><span>5</span>Ažuriranja</a>
-    <a href="#sx-6"><span>6</span>Bez interneta</a>
-    <a href="#sx-7"><span>7</span>Bezbednosna stanica</a>
-  </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): Schutz 1-6 als Kacheln statt untereinander - Seite deutlich kuerzer -->
+  <div class="sx-karten">
   <!-- 1 Daten im Haus -->
   <div class="sx-zeile" id="sx-1">
     <div class="sx-pic">
@@ -3051,7 +3054,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-text">
       <div class="sx-nr">ZAŠTITA 1 · PODACI</div>
       <h3>Sve ostaje u vašem objektu.</h3>
-      <p>Kod lokalnog sistema sve je na BDS računaru u vašem objektu. I rezervne kopije ostaju kod vas.</p>
       <ul class="sx-haken">
         <li>Tiketi, planovi, fotografije i korisnički nalozi samo na vašem BDS računaru</li>
         <li>I rezervne kopije ostaju u objektu</li>
@@ -3272,6 +3274,8 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
         <li>Čim se veza vrati, ponovo radi i pristup u pokretu</li>
       </ul>
     </div>
+  </div>
+
   </div>
 
   <!-- 7 Sicherheitsbank -->
@@ -4912,5 +4916,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  var t=a.getAttribute('data-cta-text'),q=t&&document.getElementById(t),x=document.getElementById('f-text');
  if(q&&x&&!x.value.trim())x.value=q.textContent.trim()});
 </script>
+<script>(function(){var k=document.getElementById('fkKnopf'),m=document.getElementById('fkMehr');if(!k||!m)return;
+k.addEventListener('click',function(){var auf=m.hidden;m.hidden=!auf;k.setAttribute('aria-expanded',auf?'true':'false');k.querySelector('.fk-zu').hidden=auf;k.querySelector('.fk-auf').hidden=!auf;if(!auf)k.scrollIntoView({block:'center'})})})();</script>
 </body>
 </html>

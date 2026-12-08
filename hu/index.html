@@ -2084,6 +2084,23 @@ html[data-zg="heim"] .nx-faq .faq-f{display:none}
 .rg-raster>div{min-width:0}
 .rg-held .kicker,.rg-held h1.wandschrift{overflow-wrap:break-word;hyphens:manual}
 html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:auto}
+/* 08.12.2026 (VON CLAUDE): kuerzer und lockerer */
+.fk-weiter{text-align:center;margin:18px 0 0}
+.fk-knopf{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid var(--marke);background:var(--karte);color:var(--marke)}
+html[data-modus="dunkel"] .fk-knopf{color:var(--marke-hell);border-color:var(--marke-hell)}
+.fk-knopf:focus-visible{outline:2px solid var(--marke);outline-offset:2px}
+.fk-mehr{margin-top:18px}
+html body .fk-mehr[hidden]{display:none!important}
+@media(min-width:981px){html body #firma .raster{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){html body .sx-karten .sx-pic{display:none!important}}
+html body .sx-karten{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 10px}
+@media(max-width:980px){html body .sx-karten{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){html body .sx-karten{grid-template-columns:1fr}}
+html body .sx-karten .sx-zeile{display:flex!important;flex-direction:column!important;gap:12px;padding:20px!important;margin:0!important;border:1px solid var(--rand);border-radius:16px;background:var(--karte);align-items:stretch}
+html body .sx-karten .sx-pic{order:0!important;width:100%;max-width:none;aspect-ratio:16/9;padding:6px;border:0;background:transparent;border-radius:10px}
+html body .sx-karten .sx-text h3{font-size:19px;line-height:1.25;margin:4px 0 8px}
+html body .sx-karten .sx-text p{font-size:15px}
+html body .sx-karten .sx-haken li{font-size:15px}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2383,9 +2400,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="mk-raster">
       <div class="mk" style="--b:url(../bilder/visu-lueftungen.webp)"><b>Szellőzők</b><small>Központok, karbantartás, hiba</small></div><div class="mk" style="--b:url(../bilder/visu-drehtueren.webp)"><b>Forgóajtók</b><small>Állapot bejáratonként</small></div><div class="mk" style="--b:url(../bilder/visu-rolltreppen.webp)"><b>Mozgólépcsők</b><small>Hiba elnyomása időre</small></div><div class="mk" style="--b:url(../bilder/visu-schranken.webp)"><b>Sorompók</b><small>nyitva / zárva</small></div><div class="mk" style="--b:url(../bilder/visu-temp-fenster.webp)"><b>Hőmérséklet és ablakok</b><small>Ablakvezérlés hőmérséklet szerint</small></div><div class="mk" style="--b:url(../bilder/visu-leitsystem.webp)"><b>Irányítórendszer</b><small>Kijelzők és kapcsolási idők</small></div><div class="mk" style="--b:url(../bilder/visu-flaechenheizung.webp)"><b>Felületfűtés</b><small>Szabad területek, szezon, hátralévő idő</small></div><div class="mk" style="--b:url(../bilder/visu-licht-ueberwachung.webp)"><b>Világítás felügyelete és kapcsolása</b><small>Csarnok és kint</small></div>
     </div>
-    <div class="mg-raster">
-      <div class="mg"><h4>Épületgépészet</h4><ul><li>Jegyek az alaprajzon, napi jegyek</li><li>Karbantartási terv és ellenőrzési igazolások</li><li>Heti jelentés PDF-ben</li><li>Leltár és munkaemelők</li><li>Tűzoltó-útvonal az érzékelőhöz</li></ul></div><div class="mg"><h4>Őrszolgálat</h4><ul><li>Őrjáratok és műszakátadás</li><li>Eseménynapló és naptár</li><li>Lezárás az alaprajzon</li><li>Parkolószint-ellenőrzés fotókkal</li><li>Üzletellenőrzés jelentéssel</li></ul></div><div class="mg"><h4>Takarítás</h4><ul><li>Saját app QR-beolvasással</li><li>Takarítási területek az alaprajzon</li><li>WC-mátrix</li><li>Megbízások a csapatnak</li></ul></div><div class="mg"><h4>Parkolás és energia</h4><ul><li>Parkolási áttekintés és tartós parkolók</li><li>Sorompók és parkolási ütemterv</li><li>Fogyasztás, energia- és vízmátrix</li><li>Látogatószámlálás előrejelzéssel</li></ul></div><div class="mg"><h4>Cégek és ügyfelek</h4><ul><li>Hozzáférés külső cégeknek</li><li>Ajánlatok és megrendelések</li><li>Ügyfél-QR: bejelentés app nélkül</li><li>Munkaidő-nyilvántartás, szekrények</li></ul></div>
-    </div>
+    <!-- 08.12.2026 (VON CLAUDE): Modullisten Haustechnik/Wachdienst/Reinigung/Parken/Firmen entfernt - stehen gleich darunter bei "Für Firmen" -->
   </div>
   <p class="getrennt-zeile"><b>A cég és az otthon szigorúan elválik</b> — saját adatok, saját jogok, saját színek. Aki mindkettőt használja, bal fent egy koppintással vált.</p>
 </div>
@@ -2400,20 +2415,24 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <p>Egy nagy bevásárlóközpont napi üzeméből nőtt ki. Minden funkció azért létezik, mert ott hiányzott.</p>
   </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): 6 wichtigste Bereiche sichtbar, die anderen 6 aufklappbar -->
   <div class="raster">
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Bejelentések és jegyek</h3><ul><li>Fotó, galéria vagy videó — a fotó azonnal megjelölhető</li><li>Hely pontként az alaprajzon</li><li>Dátummal jelentve: előző nap sürgősként érkezik</li><li>Napi jegyek: nyitott, folyamatban, tervezett, kész</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Rajzolás alaprajzra <span class="marke-neu">ÚJ</span></h3><ul><li>Alaprajz teljes képernyőn, a telefonnal fordul</li><li>Kör, nyíl, keret, toll, szöveg táblaként</li><li>10 szín, vonal vékonytól vastagig</li><li>Tűzjelző keresése szám alapján</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Tűzoltó-útvonal</h3><ul><li>Útvonal a tűzjelző központtól a riasztott érzékelőig</li><li>Csak bejárt, jóváhagyott beavatkozási utak</li><li>Lépésről lépésre a lépcsőházakon át</li><li>Széfszám a kulcshoz</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core és Visu</h3><ul><li>Berendezések csempeként: értékek, kapcsolás, hibák</li><li>Sablonok: szellőzés, öntözés, riasztók</li><li>A lomtár visszahozza a törölteket</li><li>Az értékek maguktól frissülnek</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Riasztások és push-állapot</h3><ul><li>Hibák nyugtázása, megjelenítés az alaprajzon, jegy</li><li>Elosztás beosztás szerint: épületgépészet, őrszolgálat</li><li>Kézi bekapcsolás másnap reggelig</li><li>Látható, kinél aktív a push</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Karbantartás és mátrix</h3><ul><li>Karbantartás: időben, késve, esedékes, elmulasztva</li><li>Víz és energia előző évvel és 3 éves Ø-val</li><li>Mérőlisták e-mailben, havi ellenőrzéssel</li><li>Ellenőrzési igazolások PDF-ben</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core és Visu</h3><ul><li>Berendezések csempeként: értékek, kapcsolás, hibák</li><li>Sablonok: szellőzés, öntözés, riasztók</li><li>A lomtár visszahozza a törölteket</li><li>Az értékek maguktól frissülnek</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Kamerák</h3><ul><li>Élőképek közvetlenül a berendezésnél</li><li>Piros LIVE jelzés, teljes kép várakozás nélkül</li><li>120 másodpercig melegen tartva</li><li>Saját kedvencmappák</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Tűzoltó-útvonal</h3><ul><li>Útvonal a tűzjelző központtól a riasztott érzékelőig</li><li>Csak bejárt, jóváhagyott beavatkozási utak</li><li>Lépésről lépésre a lépcsőházakon át</li><li>Széfszám a kulcshoz</li></ul></div>
+  </div>
+  <div class="raster fk-mehr" id="fkMehr" hidden>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Rajzolás alaprajzra <span class="marke-neu">ÚJ</span></h3><ul><li>Alaprajz teljes képernyőn, a telefonnal fordul</li><li>Kör, nyíl, keret, toll, szöveg táblaként</li><li>10 szín, vonal vékonytól vastagig</li><li>Tűzjelző keresése szám alapján</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Őrszolgálat</h3><ul><li>Őrjáratok QR-ellenőrzőpontokkal</li><li>Naptár munkákhoz és eseményekhez</li><li>Lezárások berajzolása az alaprajzra</li><li>Üzlet- és parkolószint-ellenőrzés jelentéssel</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Takarítás</h3><ul><li>Saját nézet mappákban</li><li>WC-QR: bejelentés app nélkül, 6 nyelven</li><li>WC-látogatók az utolsó takarítás óta</li><li>Tervezés, kész fotóval</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Karbantartás és mátrix</h3><ul><li>Karbantartás: időben, késve, esedékes, elmulasztva</li><li>Víz és energia előző évvel és 3 éves Ø-val</li><li>Mérőlisták e-mailben, havi ellenőrzéssel</li><li>Ellenőrzési igazolások PDF-ben</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/></svg></div><h3>Parkolás és látogatók</h3><ul><li>Minden parkolóház és szabad terület foglaltsága</li><li>Szintek és zónák foglalása, „meddig” megadással</li><li>Ütemterv mérőállásokhoz, kijelzőtáblákhoz</li><li>Látogatók előző évvel és időjárással</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3"/></svg></div><h3>Külső cégek és ajánlatok</h3><ul><li>Be- és kijelentkezés QR-kóddal</li><li>Ajánlatkérés, a cég feltölti</li><li>Hibaüzenet e-mailben a karbantartó cégnek, válasz a jegy-chatben</li><li>Leltár: kinél melyik munkaemelő</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><h3>Chat és újdonságok</h3><ul><li>Csapat-chat és chat minden jegynél</li><li>„Saját” és „Általános”, legújabb felül</li><li>Üzenetközpont az új funkciókhoz</li><li>Gépész-beosztás mobilon</li></ul></div>
   </div>
+  <p class="fk-weiter"><button type="button" class="fk-knopf" id="fkKnopf" aria-expanded="false" aria-controls="fkMehr"><span class="fk-zu">További 6 terület: őrszolgálat, takarítás, parkolás, külső cégek, alaprajz rajzolása, chat</span><span class="fk-auf" hidden>Kevesebb</span></button></p>
 
   <!-- Schaufenster: Tickets am Plan, klickbar (Anmerkung 12, Ablauf aus Pages/Ebene.cshtml + wwwroot/plan-skizze.js V1700) -->
   <div class="schau voll">
@@ -2424,9 +2443,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <ul>
         <li>Tű szakág-rövidítéssel, keret <b style="color:#B2342F">nyitva</b> · <b style="color:#9A6300">folyamatban</b> · <b style="color:#0B6E4E">kész</b></li>
         <li>„Mi jöjjön itt létre?” — <b>Bejelentés</b> (eltűnik, ha kész) vagy <b>Jegy</b> (berendezés számmal, QR-rel és karbantartással)</li>
-        <li>Bejelentés: épületgépészetnek, őrszolgálatnak vagy takarításnak, mára vagy tervezve, sürgősen pushsal</li>
         <li>Berendezések területként az alaprajzon — pl. a szellőzés forgó ventilátorral</li>
-        <li>Rajzolás: toll, kör, nyíl, keret, szöveg táblaként, 10 szín</li>
         <li>„Kész ›”: küldés napi jegyként vagy képként WhatsAppra</li>
       </ul>
     </div>
@@ -2896,13 +2913,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <span class="etikett h">OTTHON</span>
       <h3>Egy koppintás az összes lámpára. Egy pillantás az egész házra.</h3>
       <p>Nézetek, mint az appban — világítás, riasztó és öntözés, mindegyik helyiségképpel és minden kipróbálható. Fent váltás, lent világos vagy sötét.</p>
-      <ul>
-        <li>Világítás: jelenetek legfelül, csoportok és fénysávok dimmerrel</li>
-        <li>Riasztó: hatástalanítva, otthon, élesítve — a ház az állapot színében világít</li>
-        <li>Minden érzékelő egy pillantással: aktív, ki vagy riasztott</li>
-        <li>Öntözés: auto vagy kézi, vízstop, esőérzékelő, hátralévő idő zónánként</li>
-        <li>A riasztás némított iPhone-on is megérkezik — 5 percenként, amíg ki nem kapcsolják</li>
-      </ul>
     </div>
   </div>
 <p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Zuhause">Időpont kérése — kötelezettség nélkül</a></p>
@@ -3012,16 +3022,9 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-fuss"><i>✓</i> Rendszere maga építi fel a kapcsolatot kifelé. A tűzfalán nem kell portot nyitni.</div>
   </div>
 
-  <div class="sx-sprung">
-    <a href="#sx-1"><span>1</span>Adatok az épületben</a>
-    <a href="#sx-2"><span>2</span>Titkosítás</a>
-    <a href="#sx-3"><span>3</span>Második faktor</a>
-    <a href="#sx-4"><span>4</span>Épülettechnika</a>
-    <a href="#sx-5"><span>5</span>Frissítések</a>
-    <a href="#sx-6"><span>6</span>Internet nélkül</a>
-    <a href="#sx-7"><span>7</span>Biztonsági pad</a>
-  </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): Schutz 1-6 als Kacheln statt untereinander - Seite deutlich kuerzer -->
+  <div class="sx-karten">
   <!-- 1 Daten im Haus -->
   <div class="sx-zeile" id="sx-1">
     <div class="sx-pic">
@@ -3051,7 +3054,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-text">
       <div class="sx-nr">VÉDELEM 1 · ADATOK</div>
       <h3>Minden az épületében marad.</h3>
-      <p>A helyszíni rendszernél minden az épületében lévő BDS-számítógépen van. A mentések is Önnél maradnak.</p>
       <ul class="sx-haken">
         <li>Jegyek, alaprajzok, fotók és felhasználói fiókok csak az Ön BDS-számítógépén</li>
         <li>A mentések is az épületben maradnak</li>
@@ -3272,6 +3274,8 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
         <li>Amint visszatér a vonal, a távoli hozzáférés is újra működik</li>
       </ul>
     </div>
+  </div>
+
   </div>
 
   <!-- 7 Sicherheitsbank -->
@@ -4912,5 +4916,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  var t=a.getAttribute('data-cta-text'),q=t&&document.getElementById(t),x=document.getElementById('f-text');
  if(q&&x&&!x.value.trim())x.value=q.textContent.trim()});
 </script>
+<script>(function(){var k=document.getElementById('fkKnopf'),m=document.getElementById('fkMehr');if(!k||!m)return;
+k.addEventListener('click',function(){var auf=m.hidden;m.hidden=!auf;k.setAttribute('aria-expanded',auf?'true':'false');k.querySelector('.fk-zu').hidden=auf;k.querySelector('.fk-auf').hidden=!auf;if(!auf)k.scrollIntoView({block:'center'})})})();</script>
 </body>
 </html>

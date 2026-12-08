@@ -1,6 +1,9 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Seite kuerzer (08.12.2026) */
+"6 weitere Bereiche zeigen: Wachdienst, Reinigung, Parken, Fremdfirmen, Pläne zeichnen, Chat": "További 6 terület: őrszolgálat, takarítás, parkolás, külső cégek, alaprajz rajzolása, chat",
+"Weniger zeigen": "Kevesebb",
 /* Ein Handlungsaufruf (08.12.2026) */
 "Termin anfragen — unverbindlich": "Időpont kérése — kötelezettség nélkül",
 "Ich möchte den Prüfbericht sehen.": "Szeretném megnézni a vizsgálati jelentést.",

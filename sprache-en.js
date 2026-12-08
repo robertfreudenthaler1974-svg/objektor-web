@@ -1,6 +1,9 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Seite kuerzer (08.12.2026) */
+"6 weitere Bereiche zeigen: Wachdienst, Reinigung, Parken, Fremdfirmen, Pläne zeichnen, Chat": "Show 6 more areas: security service, cleaning, parking, contractors, drawing plans, chat",
+"Weniger zeigen": "Show less",
 /* Ein Handlungsaufruf (08.12.2026) */
 "Termin anfragen — unverbindlich": "Request an appointment — no obligation",
 "Ich möchte den Prüfbericht sehen.": "I would like to see the test report.",

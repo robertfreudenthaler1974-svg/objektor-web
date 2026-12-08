@@ -1,6 +1,9 @@
 /* Objektor · Sprache it (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.it={t:{
+/* Seite kuerzer (08.12.2026) */
+"6 weitere Bereiche zeigen: Wachdienst, Reinigung, Parken, Fremdfirmen, Pläne zeichnen, Chat": "Mostra altre 6 aree: vigilanza, pulizie, parcheggi, ditte esterne, disegnare piante, chat",
+"Weniger zeigen": "Mostra meno",
 /* Ein Handlungsaufruf (08.12.2026) */
 "Termin anfragen — unverbindlich": "Richiedi un appuntamento — senza impegno",
 "Ich möchte den Prüfbericht sehen.": "Vorrei vedere il rapporto di verifica.",

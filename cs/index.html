@@ -2084,6 +2084,23 @@ html[data-zg="heim"] .nx-faq .faq-f{display:none}
 .rg-raster>div{min-width:0}
 .rg-held .kicker,.rg-held h1.wandschrift{overflow-wrap:break-word;hyphens:manual}
 html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:auto}
+/* 08.12.2026 (VON CLAUDE): kuerzer und lockerer */
+.fk-weiter{text-align:center;margin:18px 0 0}
+.fk-knopf{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid var(--marke);background:var(--karte);color:var(--marke)}
+html[data-modus="dunkel"] .fk-knopf{color:var(--marke-hell);border-color:var(--marke-hell)}
+.fk-knopf:focus-visible{outline:2px solid var(--marke);outline-offset:2px}
+.fk-mehr{margin-top:18px}
+html body .fk-mehr[hidden]{display:none!important}
+@media(min-width:981px){html body #firma .raster{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){html body .sx-karten .sx-pic{display:none!important}}
+html body .sx-karten{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 10px}
+@media(max-width:980px){html body .sx-karten{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){html body .sx-karten{grid-template-columns:1fr}}
+html body .sx-karten .sx-zeile{display:flex!important;flex-direction:column!important;gap:12px;padding:20px!important;margin:0!important;border:1px solid var(--rand);border-radius:16px;background:var(--karte);align-items:stretch}
+html body .sx-karten .sx-pic{order:0!important;width:100%;max-width:none;aspect-ratio:16/9;padding:6px;border:0;background:transparent;border-radius:10px}
+html body .sx-karten .sx-text h3{font-size:19px;line-height:1.25;margin:4px 0 8px}
+html body .sx-karten .sx-text p{font-size:15px}
+html body .sx-karten .sx-haken li{font-size:15px}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2383,9 +2400,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="mk-raster">
       <div class="mk" style="--b:url(../bilder/visu-lueftungen.webp)"><b>Vzduchotechnika</b><small>Jednotky, údržba, poruchy</small></div><div class="mk" style="--b:url(../bilder/visu-drehtueren.webp)"><b>Otočné dveře</b><small>Stav každého vchodu</small></div><div class="mk" style="--b:url(../bilder/visu-rolltreppen.webp)"><b>Eskalátory</b><small>Potlačit poruchy na dobu</small></div><div class="mk" style="--b:url(../bilder/visu-schranken.webp)"><b>Závory</b><small>otevřeno / zavřeno</small></div><div class="mk" style="--b:url(../bilder/visu-temp-fenster.webp)"><b>Teplota a okna</b><small>Ovládání oken podle teploty</small></div><div class="mk" style="--b:url(../bilder/visu-leitsystem.webp)"><b>Navigační systém</b><small>Tabule a spínací časy</small></div><div class="mk" style="--b:url(../bilder/visu-flaechenheizung.webp)"><b>Plošné vytápění</b><small>Venkovní plochy, sezóna, zbývající čas</small></div><div class="mk" style="--b:url(../bilder/visu-licht-ueberwachung.webp)"><b>Hlídat a spínat světla</b><small>Hala a venku</small></div>
     </div>
-    <div class="mg-raster">
-      <div class="mg"><h4>Technická správa</h4><ul><li>Tikety v plánu, denní tikety</li><li>Plán údržby a protokoly o kontrolách</li><li>Týdenní zpráva v PDF</li><li>Inventář a pracovní plošiny</li><li>Trasa hasičů k hlásiči</li></ul></div><div class="mg"><h4>Ostraha</h4><ul><li>Obchůzky a předávka směny</li><li>Protokol událostí a kalendář</li><li>Uzávěry v plánu</li><li>Kontrola parkoviště s fotkami</li><li>Kontrola provozoven se zprávou</li></ul></div><div class="mg"><h4>Úklid</h4><ul><li>Vlastní aplikace se skenem QR</li><li>Úklidové oblasti v plánu</li><li>Matice WC</li><li>Úkoly pro tým</li></ul></div><div class="mg"><h4>Parkování a energie</h4><ul><li>Přehled parkování a dlouhodobá stání</li><li>Závory a parkovací rozvrh</li><li>Spotřeba, matice energie a vody</li><li>Počítání návštěvníků s předpovědí</li></ul></div><div class="mg"><h4>Firmy a zákazníci</h4><ul><li>Přístup pro externí firmy</li><li>Nabídky a zakázky</li><li>QR pro zákazníky: hlášení bez aplikace</li><li>Docházka, skříňky</li></ul></div>
-    </div>
+    <!-- 08.12.2026 (VON CLAUDE): Modullisten Haustechnik/Wachdienst/Reinigung/Parken/Firmen entfernt - stehen gleich darunter bei "Für Firmen" -->
   </div>
   <p class="getrennt-zeile"><b>Firma a domov zůstávají přísně oddělené</b> — vlastní data, vlastní práva, vlastní barvy. Kdo používá obojí, přepne vlevo nahoře jedním klepnutím.</p>
 </div>
@@ -2400,20 +2415,24 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <p>Vyrostlo z každodenního provozu velkého nákupního centra. Každá funkce existuje, protože tam chyběla.</p>
   </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): 6 wichtigste Bereiche sichtbar, die anderen 6 aufklappbar -->
   <div class="raster">
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Hlášení a tikety</h3><ul><li>Fotka, galerie nebo video — fotku hned označit</li><li>Místo jako bod v plánu</li><li>Hlásit s datem: přijde den předem jako naléhavé</li><li>Denní tikety: otevřené, rozpracované, plánované, hotové</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Kreslení do plánů <span class="marke-neu">NOVÉ</span></h3><ul><li>Plán na celou obrazovku, otáčí se s telefonem</li><li>Kruh, šipka, rámeček, pero, text jako štítek</li><li>10 barev, čára od tenké po silnou</li><li>Hledat hlásič podle čísla</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Trasa pro hasiče</h3><ul><li>Trasa od ústředny EPS ke spuštěnému hlásiči</li><li>Jen schůdné, schválené zásahové cesty</li><li>Krok za krokem přes schodiště</li><li>Číslo trezoru pro klíč</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core a vizualizace</h3><ul><li>Zařízení jako dlaždice: hodnoty, spínání, poruchy</li><li>Šablony: vzduchotechnika, zavlažování, alarmy</li><li>Koš vrátí odstraněné</li><li>Hodnoty se aktualizují samy</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Alarmy a stav push</h3><ul><li>Potvrdit poruchy, ukázat v plánu, tiket</li><li>Rozdělení podle rozpisu: technická správa, ostraha</li><li>Ručně zapnout až do dalšího rána</li><li>Je vidět, kdo má aktivní push</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Údržba a matice</h3><ul><li>Údržba: včas, pozdě, splatná, zmeškaná</li><li>Voda a energie s loňským rokem a Ø 3 let</li><li>Seznamy měřidel e-mailem, s měsíční kontrolou</li><li>Protokoly o kontrolách v PDF</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core a vizualizace</h3><ul><li>Zařízení jako dlaždice: hodnoty, spínání, poruchy</li><li>Šablony: vzduchotechnika, zavlažování, alarmy</li><li>Koš vrátí odstraněné</li><li>Hodnoty se aktualizují samy</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Kamery</h3><ul><li>Živé obrazy přímo u zařízení</li><li>Červená značka LIVE, celá obrazovka bez čekání</li><li>Udržováno teplé 120 sekund</li><li>Vlastní složky oblíbených</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Trasa pro hasiče</h3><ul><li>Trasa od ústředny EPS ke spuštěnému hlásiči</li><li>Jen schůdné, schválené zásahové cesty</li><li>Krok za krokem přes schodiště</li><li>Číslo trezoru pro klíč</li></ul></div>
+  </div>
+  <div class="raster fk-mehr" id="fkMehr" hidden>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Kreslení do plánů <span class="marke-neu">NOVÉ</span></h3><ul><li>Plán na celou obrazovku, otáčí se s telefonem</li><li>Kruh, šipka, rámeček, pero, text jako štítek</li><li>10 barev, čára od tenké po silnou</li><li>Hledat hlásič podle čísla</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Ostraha</h3><ul><li>Obchůzky s kontrolními body QR</li><li>Kalendář práce a událostí</li><li>Zakreslit uzávěry do plánu</li><li>Kontrola provozoven a parkoviště se zprávou</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Úklid</h3><ul><li>Vlastní pohled ve složkách</li><li>QR na WC: hlášení bez aplikace, v 6 jazycích</li><li>Návštěvníci WC od posledního úklidu</li><li>Plánovat, hotovo s fotkou</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Údržba a matice</h3><ul><li>Údržba: včas, pozdě, splatná, zmeškaná</li><li>Voda a energie s loňským rokem a Ø 3 let</li><li>Seznamy měřidel e-mailem, s měsíční kontrolou</li><li>Protokoly o kontrolách v PDF</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/></svg></div><h3>Parkování a návštěvníci</h3><ul><li>Obsazenost všech parkovacích domů a ploch</li><li>Rezervovat patra a zóny, s „do kdy“</li><li>Rozvrh odečtů měřidel, informační tabule</li><li>Návštěvníci s loňským rokem a počasím</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3"/></svg></div><h3>Externí firmy a nabídky</h3><ul><li>Příchod a odchod přes QR kód</li><li>Vyžádat nabídky, firma je nahraje</li><li>E-mail o poruše servisní firmě, odpověď v chatu tiketu</li><li>Inventář: kdo má kterou plošinu</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><h3>Chat a novinky</h3><ul><li>Týmový chat a chat u každého tiketu</li><li>„Moje“ a „Obecné“, nejnovější nahoře</li><li>Centrum zpráv o nových funkcích</li><li>Rozpis techniků v mobilu</li></ul></div>
   </div>
+  <p class="fk-weiter"><button type="button" class="fk-knopf" id="fkKnopf" aria-expanded="false" aria-controls="fkMehr"><span class="fk-zu">Zobrazit dalších 6 oblastí: ostraha, úklid, parkování, cizí firmy, kreslení plánů, chat</span><span class="fk-auf" hidden>Zobrazit méně</span></button></p>
 
   <!-- Schaufenster: Tickets am Plan, klickbar (Anmerkung 12, Ablauf aus Pages/Ebene.cshtml + wwwroot/plan-skizze.js V1700) -->
   <div class="schau voll">
@@ -2424,9 +2443,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <ul>
         <li>Špendlík se zkratkou profese, okraj <b style="color:#B2342F">otevřeno</b> · <b style="color:#9A6300">ve zpracování</b> · <b style="color:#0B6E4E">hotovo</b></li>
         <li>„Co tu má vzniknout?“ — <b>Hlášení</b> (zmizí po vyřízení) nebo <b>Tiket</b> (zařízení s číslem, QR a údržbou)</li>
-        <li>Hlášení: technické správě, ostraze nebo úklidu, dnes nebo plánovaně, naléhavé s push</li>
         <li>Zařízení jako plochy v plánu — např. vzduchotechnika s běžícím ventilátorem</li>
-        <li>Kreslení: pero, kruh, šipka, rámeček, text jako štítek, 10 barev</li>
         <li>„Hotovo ›“: odeslat jako denní tiket nebo jako obrázek pro WhatsApp</li>
       </ul>
     </div>
@@ -2896,13 +2913,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <span class="etikett h">DOMA</span>
       <h3>Jedno klepnutí pro všechna světla. Jeden pohled na celý dům.</h3>
       <p>Pohledy jako v aplikaci — světla, alarm a zavlažování, vždy s obrázkem místnosti a vše k vyzkoušení. Nahoře přepínáte, dole volíte světlý nebo tmavý.</p>
-      <ul>
-        <li>Světla: scény nahoře, skupiny a římsy se stmívačem</li>
-        <li>Alarm: odjištěno, doma, zajištěno — dům svítí barvou stavu</li>
-        <li>Každé čidlo na první pohled: aktivní, vypnuté nebo spuštěné</li>
-        <li>Zavlažování: auto nebo ručně, stop vody, dešťový senzor, zbývající čas zóny</li>
-        <li>Alarm přijde i na ztlumený iPhone — každých 5 minut, dokud není vypnutý</li>
-      </ul>
     </div>
   </div>
 <p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Zuhause">Požádat o schůzku — nezávazně</a></p>
@@ -3012,16 +3022,9 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-fuss"><i>✓</i> Vaše zařízení si spojení navazuje samo směrem ven. Ve vašem firewallu není nutné otevírat žádný port.</div>
   </div>
 
-  <div class="sx-sprung">
-    <a href="#sx-1"><span>1</span>Data v budově</a>
-    <a href="#sx-2"><span>2</span>Šifrování</a>
-    <a href="#sx-3"><span>3</span>Druhý faktor</a>
-    <a href="#sx-4"><span>4</span>Technika budovy</a>
-    <a href="#sx-5"><span>5</span>Aktualizace</a>
-    <a href="#sx-6"><span>6</span>Bez internetu</a>
-    <a href="#sx-7"><span>7</span>Bezpečnostní stanice</a>
-  </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): Schutz 1-6 als Kacheln statt untereinander - Seite deutlich kuerzer -->
+  <div class="sx-karten">
   <!-- 1 Daten im Haus -->
   <div class="sx-zeile" id="sx-1">
     <div class="sx-pic">
@@ -3051,7 +3054,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-text">
       <div class="sx-nr">OCHRANA 1 · DATA</div>
       <h3>Všechno zůstává ve vaší budově.</h3>
-      <p>U místní instalace je všechno na počítači BDS ve vaší budově. I zálohy zůstávají u vás.</p>
       <ul class="sx-haken">
         <li>Tikety, plány, fotky a uživatelské účty jen na vašem počítači BDS</li>
         <li>Zálohy zůstávají také v budově</li>
@@ -3272,6 +3274,8 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
         <li>Jakmile je linka zpět, funguje i přístup na cestách</li>
       </ul>
     </div>
+  </div>
+
   </div>
 
   <!-- 7 Sicherheitsbank -->
@@ -4912,5 +4916,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  var t=a.getAttribute('data-cta-text'),q=t&&document.getElementById(t),x=document.getElementById('f-text');
  if(q&&x&&!x.value.trim())x.value=q.textContent.trim()});
 </script>
+<script>(function(){var k=document.getElementById('fkKnopf'),m=document.getElementById('fkMehr');if(!k||!m)return;
+k.addEventListener('click',function(){var auf=m.hidden;m.hidden=!auf;k.setAttribute('aria-expanded',auf?'true':'false');k.querySelector('.fk-zu').hidden=auf;k.querySelector('.fk-auf').hidden=!auf;if(!auf)k.scrollIntoView({block:'center'})})})();</script>
 </body>
 </html>

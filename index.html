@@ -2083,6 +2083,23 @@ html[data-zg="heim"] .nx-faq .faq-f{display:none}
 .rg-raster>div{min-width:0}
 .rg-held .kicker,.rg-held h1.wandschrift{overflow-wrap:break-word;hyphens:manual}
 html:lang(hu) .rg-held .kicker,html:lang(hu) .rg-held h1.wandschrift{hyphens:auto}
+/* 08.12.2026 (VON CLAUDE): kuerzer und lockerer */
+.fk-weiter{text-align:center;margin:18px 0 0}
+.fk-knopf{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:11px 20px;border-radius:999px;border:1.5px solid var(--marke);background:var(--karte);color:var(--marke)}
+html[data-modus="dunkel"] .fk-knopf{color:var(--marke-hell);border-color:var(--marke-hell)}
+.fk-knopf:focus-visible{outline:2px solid var(--marke);outline-offset:2px}
+.fk-mehr{margin-top:18px}
+html body .fk-mehr[hidden]{display:none!important}
+@media(min-width:981px){html body #firma .raster{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){html body .sx-karten .sx-pic{display:none!important}}
+html body .sx-karten{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 10px}
+@media(max-width:980px){html body .sx-karten{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){html body .sx-karten{grid-template-columns:1fr}}
+html body .sx-karten .sx-zeile{display:flex!important;flex-direction:column!important;gap:12px;padding:20px!important;margin:0!important;border:1px solid var(--rand);border-radius:16px;background:var(--karte);align-items:stretch}
+html body .sx-karten .sx-pic{order:0!important;width:100%;max-width:none;aspect-ratio:16/9;padding:6px;border:0;background:transparent;border-radius:10px}
+html body .sx-karten .sx-text h3{font-size:19px;line-height:1.25;margin:4px 0 8px}
+html body .sx-karten .sx-text p{font-size:15px}
+html body .sx-karten .sx-haken li{font-size:15px}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2382,9 +2399,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="mk-raster">
       <div class="mk" style="--b:url(bilder/visu-lueftungen.webp)"><b>Lüftungen</b><small>Zentralen, Wartung, Störung</small></div><div class="mk" style="--b:url(bilder/visu-drehtueren.webp)"><b>Drehtüren</b><small>Status je Eingang</small></div><div class="mk" style="--b:url(bilder/visu-rolltreppen.webp)"><b>Rolltreppen</b><small>Störung auf Zeit unterdrücken</small></div><div class="mk" style="--b:url(bilder/visu-schranken.webp)"><b>Schranken</b><small>offen / geschlossen</small></div><div class="mk" style="--b:url(bilder/visu-temp-fenster.webp)"><b>Temperatur &amp; Fenster</b><small>Fenstersteuerung nach Temperatur</small></div><div class="mk" style="--b:url(bilder/visu-leitsystem.webp)"><b>Leitsystem</b><small>Anzeigen und Schaltzeiten</small></div><div class="mk" style="--b:url(bilder/visu-flaechenheizung.webp)"><b>Flächenheizung</b><small>Freiflächen, Saison, Restzeit</small></div><div class="mk" style="--b:url(bilder/visu-licht-ueberwachung.webp)"><b>Licht überwachen &amp; schalten</b><small>Halle und Außen</small></div>
     </div>
-    <div class="mg-raster">
-      <div class="mg"><h4>Haustechnik</h4><ul><li>Tickets am Plan, Tagestickets</li><li>Wartungsplan und Prüfnachweise</li><li>Wochenbericht als PDF</li><li>Inventar und Arbeitsbühnen</li><li>Feuerwehr-Weg zum Brandmelder</li></ul></div><div class="mg"><h4>Wachdienst</h4><ul><li>Rundgänge und Schichtübergabe</li><li>Lageprotokoll und Kalender</li><li>Absperren am Plan</li><li>Parkdeck-Kontrolle mit Fotos</li><li>Lokalkontrolle mit Bericht</li></ul></div><div class="mg"><h4>Reinigung</h4><ul><li>Eigene App mit QR-Scan</li><li>Reinigungsbereiche am Plan</li><li>WC-Matrix</li><li>Aufträge an das Team</li></ul></div><div class="mg"><h4>Parken &amp; Energie</h4><ul><li>Parkübersicht und Langzeitparker</li><li>Schranken und Park-Zeitplan</li><li>Verbrauch, Energie- und Wassermatrix</li><li>Besucherzählung mit Vorhersage</li></ul></div><div class="mg"><h4>Firmen &amp; Kunden</h4><ul><li>Zugang für Fremdfirmen</li><li>Angebote und Aufträge</li><li>Kunden-QR: melden ohne App</li><li>Zeiterfassung, Schließfächer</li></ul></div>
-    </div>
+    <!-- 08.12.2026 (VON CLAUDE): Modullisten Haustechnik/Wachdienst/Reinigung/Parken/Firmen entfernt - stehen gleich darunter bei "Für Firmen" -->
   </div>
   <p class="getrennt-zeile"><b>Firma und Zuhause bleiben dabei streng getrennt</b> — eigene Daten, eigene Rechte, eigene Farben. Wer beides nutzt, wechselt oben links mit einem Tipp.</p>
 </div>
@@ -2399,20 +2414,24 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <p>Gewachsen aus dem täglichen Betrieb eines großen Einkaufszentrums. Jede Funktion gibt es, weil sie dort gefehlt hat.</p>
   </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): 6 wichtigste Bereiche sichtbar, die anderen 6 aufklappbar -->
   <div class="raster">
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Meldungen &amp; Tickets</h3><ul><li>Foto, Galerie oder Video — Foto gleich markieren</li><li>Ort als Punkt am Plan</li><li>Mit Datum melden: kommt am Vortag als dringend</li><li>Tagestickets: Offen, In Arbeit, Geplant, Erledigt</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Pläne zeichnen <span class="marke-neu">NEU</span></h3><ul><li>Plan im Vollbild, Telefon quer dreht mit</li><li>Kreis, Pfeil, Rahmen, Stift, Text als Schild</li><li>10 Farben, Strich dünn bis dick</li><li>Brandmelder über die Nummer suchen</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Feuerwehr-Weg</h3><ul><li>Weg ab der Brandmeldezentrale zum ausgelösten Melder</li><li>Nur begangene, freigegebene Angriffswege</li><li>Schritt für Schritt über die Stiegenhäuser</li><li>Safe-Nummer für den Schlüssel</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core &amp; Visu</h3><ul><li>Anlagen als Kacheln: Werte, Schalten, Störungen</li><li>Vorlagen: Lüftung, Bewässerung, Alarmanlagen</li><li>Papierkorb holt Entferntes zurück</li><li>Werte aktualisieren sich von selbst</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg></div><h3>Alarme &amp; Push-Status</h3><ul><li>Störungen bestätigen, am Plan zeigen, Ticket</li><li>Verteilung nach Dienstplan: Haustechnik, Wachdienst</li><li>Von Hand einschalten bis zum nächsten Morgen</li><li>Sichtbar, wer Push aktiv hat</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Wartung &amp; Matrix</h3><ul><li>Wartung: pünktlich, verspätet, fällig, versäumt</li><li>Wasser und Energie mit Vorjahr und Ø 3 Jahre</li><li>Zählerlisten per Mail, mit Monats-Prüfung</li><li>Prüfnachweise als PDF</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4v4H7zM13 9h4M13 13h4M7 16h10"/></svg></div><h3>BDS-Core &amp; Visu</h3><ul><li>Anlagen als Kacheln: Werte, Schalten, Störungen</li><li>Vorlagen: Lüftung, Bewässerung, Alarmanlagen</li><li>Papierkorb holt Entferntes zurück</li><li>Werte aktualisieren sich von selbst</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Kameras</h3><ul><li>Livebilder direkt bei der Anlage</li><li>Rote LIVE-Marke, Vollbild ohne Wartezeit</li><li>120 Sekunden warm gehalten</li><li>Eigene Favoritenordner</li></ul></div>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Feuerwehr-Weg</h3><ul><li>Weg ab der Brandmeldezentrale zum ausgelösten Melder</li><li>Nur begangene, freigegebene Angriffswege</li><li>Schritt für Schritt über die Stiegenhäuser</li><li>Safe-Nummer für den Schlüssel</li></ul></div>
+  </div>
+  <div class="raster fk-mehr" id="fkMehr" hidden>
+    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><h3>Pläne zeichnen <span class="marke-neu">NEU</span></h3><ul><li>Plan im Vollbild, Telefon quer dreht mit</li><li>Kreis, Pfeil, Rahmen, Stift, Text als Schild</li><li>10 Farben, Strich dünn bis dick</li><li>Brandmelder über die Nummer suchen</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Wachdienst</h3><ul><li>Rundgänge mit QR-Kontrollpunkten</li><li>Kalender für Arbeit und Vorfälle</li><li>Absperrungen am Plan einzeichnen</li><li>Lokal- und Parkdeck-Kontrolle mit Bericht</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Reinigung</h3><ul><li>Eigene Ansicht in Ordnern</li><li>WC-QR: melden ohne App, in 6 Sprachen</li><li>WC-Besucher seit der letzten Reinigung</li><li>Planen, Erledigt mit Foto</li></ul></div>
-    <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg></div><h3>Wartung &amp; Matrix</h3><ul><li>Wartung: pünktlich, verspätet, fällig, versäumt</li><li>Wasser und Energie mit Vorjahr und Ø 3 Jahre</li><li>Zählerlisten per Mail, mit Monats-Prüfung</li><li>Prüfnachweise als PDF</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/></svg></div><h3>Parken &amp; Besucher</h3><ul><li>Belegung aller Parkhäuser und Freiflächen</li><li>Etagen und Zonen reservieren, mit „bis wann“</li><li>Zeitplan für Zählerstände, Anzeigetafeln</li><li>Besucher mit Vorjahr und Wetter</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M9 7V4h6v3"/></svg></div><h3>Fremdfirmen &amp; Angebote</h3><ul><li>An- und Abmelden per QR-Code</li><li>Angebote anfordern, Firma lädt hoch</li><li>Störungsmail an die Wartungsfirma, Antwort im Ticket-Chat</li><li>Inventar: wer hat welche Arbeitsbühne</li></ul></div>
     <div class="fk"><div class="sym"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div><h3>Chat &amp; Neuerungen</h3><ul><li>Team-Chat und Chat an jedem Ticket</li><li>„Meine“ und „Allgemein“, Neuestes oben</li><li>Mitteilungszentrale für neue Funktionen</li><li>HT-Dienstplan am Handy</li></ul></div>
   </div>
+  <p class="fk-weiter"><button type="button" class="fk-knopf" id="fkKnopf" aria-expanded="false" aria-controls="fkMehr"><span class="fk-zu">6 weitere Bereiche zeigen: Wachdienst, Reinigung, Parken, Fremdfirmen, Pläne zeichnen, Chat</span><span class="fk-auf" hidden>Weniger zeigen</span></button></p>
 
   <!-- Schaufenster: Tickets am Plan, klickbar (Anmerkung 12, Ablauf aus Pages/Ebene.cshtml + wwwroot/plan-skizze.js V1700) -->
   <div class="schau voll">
@@ -2423,9 +2442,7 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <ul>
         <li>Nadel mit Gewerk-Kürzel, Rand <b style="color:#B2342F">offen</b> · <b style="color:#9A6300">in Bearbeitung</b> · <b style="color:#0B6E4E">erledigt</b></li>
         <li>„Was soll hier entstehen?“ — <b>Meldung</b> (verschwindet, wenn erledigt) oder <b>Ticket</b> (Anlage mit Nummer, QR und Wartung)</li>
-        <li>Meldung: an Haustechnik, Wachdienst oder Reinigung, heute oder geplant, dringend mit Push</li>
         <li>Anlagen als Fläche am Plan — z. B. die Lüftung mit laufendem Lüfter</li>
-        <li>Zeichnen: Stift, Kreis, Pfeil, Rahmen, Text als Schild, 10 Farben</li>
         <li>„Fertig ›“: als Tagesticket senden oder als Bild für WhatsApp</li>
       </ul>
     </div>
@@ -2895,13 +2912,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
       <span class="etikett h">IM HAUS</span>
       <h3>Ein Tipp für das ganze Licht. Ein Blick auf das ganze Haus.</h3>
       <p>Ansichten wie in der App — Licht, Alarmanlage und Bewässerung, jeweils mit Raumbild und alles zum Ausprobieren. Oben umschalten, unten Hell oder Dunkel wählen.</p>
-      <ul>
-        <li>Licht: Szenen ganz oben, Gruppen und Vouten mit Dimmer</li>
-        <li>Alarmanlage: Unscharf, Zu Hause, Scharf — das Haus leuchtet in der Farbe des Zustands</li>
-        <li>Jeder Melder auf einen Blick: aktiv, aus oder ausgelöst</li>
-        <li>Bewässerung: Auto oder Hand, Wasser Stop, Regensensor, Restzeit je Zone</li>
-        <li>Alarm kommt auch bei stummem iPhone — alle 5 Minuten, bis er aus ist</li>
-      </ul>
     </div>
   </div>
 <p class="nx-cta"><a class="nx-knopf nx-voll" href="#kontakt" data-cta="Zuhause">Termin anfragen — unverbindlich</a></p>
@@ -3011,16 +3021,9 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-fuss"><i>✓</i> Ihre Anlage baut die Verbindung selbst nach außen auf. In Ihrer Firewall muss kein Port geöffnet werden.</div>
   </div>
 
-  <div class="sx-sprung">
-    <a href="#sx-1"><span>1</span>Daten im Haus</a>
-    <a href="#sx-2"><span>2</span>Verschlüsselung</a>
-    <a href="#sx-3"><span>3</span>Zweiter Faktor</a>
-    <a href="#sx-4"><span>4</span>Gebäudetechnik</a>
-    <a href="#sx-5"><span>5</span>Updates</a>
-    <a href="#sx-6"><span>6</span>Ohne Internet</a>
-    <a href="#sx-7"><span>7</span>Sicherheitsbank</a>
-  </div>
 
+  <!-- 08.12.2026 (VON CLAUDE): Schutz 1-6 als Kacheln statt untereinander - Seite deutlich kuerzer -->
+  <div class="sx-karten">
   <!-- 1 Daten im Haus -->
   <div class="sx-zeile" id="sx-1">
     <div class="sx-pic">
@@ -3050,7 +3053,6 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
     <div class="sx-text">
       <div class="sx-nr">SCHUTZ 1 · DATEN</div>
       <h3>Alles bleibt in Ihrem Haus.</h3>
-      <p>Bei der Vor-Ort-Anlage liegt alles auf dem BDS-Rechner in Ihrem Gebäude. Auch die Sicherungen bleiben bei Ihnen.</p>
       <ul class="sx-haken">
         <li>Tickets, Pläne, Fotos und Benutzerkonten nur auf Ihrem BDS-Rechner</li>
         <li>Sicherungen bleiben ebenfalls im Haus</li>
@@ -3271,6 +3273,8 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
         <li>Sobald die Leitung zurück ist, geht auch der Zugriff von unterwegs wieder</li>
       </ul>
     </div>
+  </div>
+
   </div>
 
   <!-- 7 Sicherheitsbank -->
@@ -4911,5 +4915,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  var t=a.getAttribute('data-cta-text'),q=t&&document.getElementById(t),x=document.getElementById('f-text');
  if(q&&x&&!x.value.trim())x.value=q.textContent.trim()});
 </script>
+<script>(function(){var k=document.getElementById('fkKnopf'),m=document.getElementById('fkMehr');if(!k||!m)return;
+k.addEventListener('click',function(){var auf=m.hidden;m.hidden=!auf;k.setAttribute('aria-expanded',auf?'true':'false');k.querySelector('.fk-zu').hidden=auf;k.querySelector('.fk-auf').hidden=!auf;if(!auf)k.scrollIntoView({block:'center'})})})();</script>
 </body>
 </html>

@@ -1,6 +1,9 @@
 /* Objektor · Sprache cs (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.cs={t:{
+/* Seite kuerzer (08.12.2026) */
+"6 weitere Bereiche zeigen: Wachdienst, Reinigung, Parken, Fremdfirmen, Pläne zeichnen, Chat": "Zobrazit dalších 6 oblastí: ostraha, úklid, parkování, cizí firmy, kreslení plánů, chat",
+"Weniger zeigen": "Zobrazit méně",
 /* Ein Handlungsaufruf (08.12.2026) */
 "Termin anfragen — unverbindlich": "Požádat o schůzku — nezávazně",
 "Ich möchte den Prüfbericht sehen.": "Rád/a bych viděl/a zprávu z testu.",
