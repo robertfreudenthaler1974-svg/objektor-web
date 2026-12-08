@@ -1,6 +1,16 @@
 /* Objektor · Sprache hu (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.hu={t:{
+/* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
+"Fast geschafft – Ihre Nachricht ist vorbereitet.": "Majdnem kész – az üzenete elkészült.",
+"Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "Nem nyílt meg e-mail program? Válasszon másik utat:",
+"In Gmail öffnen": "Megnyitás a Gmailben",
+"In Outlook.com öffnen": "Megnyitás az Outlook.com-on",
+"Nachricht kopieren": "Üzenet másolása",
+"Kopiert ✓": "Másolva ✓",
+"Nach dem Kopieren einfach an kontakt@objektor.at senden.": "Másolás után egyszerűen küldje el a kontakt@objektor.at címre.",
+"‹ Zurück zum Formular": "‹ Vissza az űrlaphoz",
+"Ihre Nachricht": "Az Ön üzenete",
 /* Zuhause-Handy mit den Video-Oberflaechen (02.12.2026) */
 "Alle Melder ruhig": "Minden érzékelő nyugalomban",
 "Anlage": "Rendszer",

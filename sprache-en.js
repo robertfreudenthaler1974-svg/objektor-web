@@ -1,6 +1,16 @@
 /* Objektor · Sprache en (08.11.2026) - Woerterbuch: "deutscher Text": "Uebersetzung". Fehlt ein Text, bleibt er deutsch. */
 window.objektorSprache=window.objektorSprache||{};
 window.objektorSprache.en={t:{
+/* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
+"Fast geschafft – Ihre Nachricht ist vorbereitet.": "Almost done – your message is ready.",
+"Hat sich kein E-Mail-Programm geöffnet? Dann wählen Sie einen anderen Weg:": "No email program opened? Then choose another way:",
+"In Gmail öffnen": "Open in Gmail",
+"In Outlook.com öffnen": "Open in Outlook.com",
+"Nachricht kopieren": "Copy message",
+"Kopiert ✓": "Copied ✓",
+"Nach dem Kopieren einfach an kontakt@objektor.at senden.": "After copying, simply send it to kontakt@objektor.at.",
+"‹ Zurück zum Formular": "‹ Back to the form",
+"Ihre Nachricht": "Your message",
 /* Zuhause-Handy mit den Video-Oberflaechen (02.12.2026) */
 "Alle Melder ruhig": "All sensors quiet",
 "Anlage": "System",
