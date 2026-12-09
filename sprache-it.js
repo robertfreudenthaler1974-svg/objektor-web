@@ -295,6 +295,9 @@ window.objektorSprache.it={t:{
 "▶ BDS-Rundgang ansehen": "▶ Guarda il tour di BDS",
 "Für Firmen": "Per le aziende",
 "Für Zuhause": "Per la casa",
+/* Knoepfe Startseite mit Rundgang (VON CLAUDE 09.12.2026) */
+"Für Firmen Rundgang": "Tour per le aziende",
+"Für Zuhause Rundgang": "Tour per la casa",
 "Push & Alarm": "Push e allarmi",
 "Sicherheit": "Sicurezza",
 "Kontakt": "Contatto",

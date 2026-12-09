@@ -295,6 +295,9 @@ window.objektorSprache.hu={t:{
 "▶ BDS-Rundgang ansehen": "▶ BDS-bemutató megtekintése",
 "Für Firmen": "Vállalatoknak",
 "Für Zuhause": "Otthonra",
+/* Knoepfe Startseite mit Rundgang (VON CLAUDE 09.12.2026) */
+"Für Firmen Rundgang": "Bemutató vállalatoknak",
+"Für Zuhause Rundgang": "Bemutató otthonra",
 "Push & Alarm": "Push és riasztás",
 "Sicherheit": "Biztonság",
 "Kontakt": "Kapcsolat",

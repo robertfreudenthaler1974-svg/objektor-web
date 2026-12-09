@@ -295,6 +295,9 @@ window.objektorSprache.cs={t:{
 "▶ BDS-Rundgang ansehen": "▶ Prohlédnout BDS",
 "Für Firmen": "Pro firmy",
 "Für Zuhause": "Pro domácnost",
+/* Knoepfe Startseite mit Rundgang (VON CLAUDE 09.12.2026) */
+"Für Firmen Rundgang": "Prohlídka pro firmy",
+"Für Zuhause Rundgang": "Prohlídka pro domov",
 "Push & Alarm": "Push a alarmy",
 "Sicherheit": "Bezpečnost",
 "Kontakt": "Kontakt",
