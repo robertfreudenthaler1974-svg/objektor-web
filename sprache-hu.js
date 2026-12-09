@@ -40,6 +40,7 @@ window.objektorSprache.hu={t:{
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Mi érdekli?",
 "Alles zeigen": "Mindent mutat",
+"Alles": "Mind",
 "Der Teil „Für Zuhause“ ist ausgeblendet.": "Az „Otthonra” rész el van rejtve.",
 "Der Teil „Für Firmen“ ist ausgeblendet.": "A „Vállalatoknak” rész el van rejtve.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */

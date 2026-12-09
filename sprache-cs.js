@@ -40,6 +40,7 @@ window.objektorSprache.cs={t:{
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Co vás zajímá?",
 "Alles zeigen": "Zobrazit vše",
+"Alles": "Vše",
 "Der Teil „Für Zuhause“ ist ausgeblendet.": "Část „Pro domácnost“ je skrytá.",
 "Der Teil „Für Firmen“ ist ausgeblendet.": "Část „Pro firmy“ je skrytá.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */

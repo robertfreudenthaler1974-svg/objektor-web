@@ -40,6 +40,7 @@ window.objektorSprache.en={t:{
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "What are you interested in?",
 "Alles zeigen": "Show everything",
+"Alles": "All",
 "Der Teil „Für Zuhause“ ist ausgeblendet.": "The “For your home” part is hidden.",
 "Der Teil „Für Firmen“ ist ausgeblendet.": "The “For businesses” part is hidden.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */

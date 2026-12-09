@@ -40,6 +40,7 @@ window.objektorSprache.it={t:{
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Cosa le interessa?",
 "Alles zeigen": "Mostra tutto",
+"Alles": "Tutto",
 "Der Teil „Für Zuhause“ ist ausgeblendet.": "La parte “Per la casa” è nascosta.",
 "Der Teil „Für Firmen“ ist ausgeblendet.": "La parte “Per le aziende” è nascosta.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */

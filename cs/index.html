@@ -2079,6 +2079,11 @@ html[data-zg="heim"] .nx-faq .faq-f{display:none}
 .kopf-wahl button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--text);padding:7px 14px;border-radius:30px;cursor:pointer}
 .kopf-wahl button[data-kw="firma"][aria-pressed="true"]{background:var(--firma);color:#fff}
 .kopf-wahl button[data-kw="heim"][aria-pressed="true"]{background:var(--heim);color:#fff}
+/* 09.12.2026 (VON CLAUDE): dritter Knopf "Alles zeigen" oben; Leiste unten weg */
+.kopf-wahl button[data-kw="alle"][aria-pressed="true"]{background:var(--marke);color:#fff}
+html[data-modus="dunkel"] .kopf-wahl button[data-kw="alle"][aria-pressed="true"]{color:#0B1A1C}
+#zgWahl[hidden]{display:none!important}
+@media(max-width:480px){.kopf-wahl button{white-space:nowrap;padding:7px 11px;font-size:13.5px}}
 /* Handy: nichts darf seitlich hinausragen - auch nicht waehrend die Buchstaben hereinfahren, und lange Woerter (z. B. ungarisch) duerfen umbrechen */
 .rg-held{overflow-x:clip}
 .rg-raster>div{min-width:0}
@@ -2165,7 +2170,7 @@ header .sprachwahl .spr-akt:hover{color:var(--text);background:var(--bg2)}
   <div>
     <!-- 08.12.2026 (VON CLAUDE): Ueberschrift zum Umschalten Firmen / Zuhause - Animation rechts bleibt unveraendert -->
     <div class="kicker" id="kopfKicker">BDS · Software pro facility management</div>
-    <div class="kopf-wahl" role="group" aria-label="Pro koho?"><button type="button" data-kw="firma" aria-pressed="false"><span aria-hidden="true">🏢</span> Pro firmy</button><button type="button" data-kw="heim" aria-pressed="false"><span aria-hidden="true">🏠</span> Pro domov</button></div>
+    <div class="kopf-wahl" role="group" aria-label="Pro koho?"><button type="button" data-kw="firma" aria-pressed="false"><span aria-hidden="true">🏢</span> Pro firmy</button><button type="button" data-kw="heim" aria-pressed="false"><span aria-hidden="true">🏠</span> Pro domov</button><button type="button" data-kw="alle" aria-pressed="false">Vše</button></div>
     <h1 class="wandschrift" id="kopfTitel">Facility management,<br><span>který spojuje vše.</span></h1>
     <div hidden id="kopfTexte"><span data-k="firma">BDS · Software pro facility management</span><span data-t="firma">Facility management,<br><span>který spojuje vše.</span></span><span data-k="heim">BDS · Chytrá domácnost přes IP-Symcon</span><span data-t="heim">Váš domov,<br><span>v jedné aplikaci.</span></span></div>
     <!-- Für Firmen -> geführter BDS-Rundgang 01-13 (VON CLAUDE 30.11.2026) -->
@@ -2321,7 +2326,8 @@ if(window.MutationObserver)new MutationObserver(spaeter).observe(p,{characterDat
 
 <!-- Nutzen: drei Probleme (08.11.2026) -->
 <!-- 08.12.2026 (VON CLAUDE): Zielgruppen-Wahl - blendet den Teil der anderen Zielgruppe aus, damit die Seite kuerzer wird -->
-<div class="zg-wahl" id="zgWahl"><div class="mitte">
+<!-- 09.12.2026 (VON CLAUDE): Leiste "Was interessiert Sie?" weg (Martin) - Auswahl jetzt nur oben im Kopf; bleibt versteckt fuer die Logik -->
+<div class="zg-wahl" id="zgWahl" hidden><div class="mitte">
   <span class="zg-frage">Co vás zajímá?</span>
   <div class="zg-knoepfe" role="group" aria-label="Co vás zajímá?">
     <button type="button" data-zg="firma" aria-pressed="false"><i class="zg-punkt f"></i>Firma / objekt</button>
@@ -4919,7 +4925,7 @@ r.classList.add('warte');var io=new IntersectionObserver(function(es){if(es[0].i
 (function(){var D=document,H=D.documentElement,w=D.querySelector('.kopf-wahl'),t=D.getElementById('kopfTitel'),k=D.getElementById('kopfKicker'),q=D.getElementById('kopfTexte');if(!w||!t||!k||!q)return;
 var jetzt=null;
 function zeig(){var z=H.getAttribute('data-zg');var f=z==='heim'?'heim':'firma';
- w.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.kw===z?'true':'false')});
+ w.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.kw===(z||'alle')?'true':'false')});
  if(f===jetzt)return;jetzt=f;var nt=q.querySelector('[data-t="'+f+'"]'),nk=q.querySelector('[data-k="'+f+'"]');
  if(nk&&k.textContent!==nk.textContent)k.textContent=nk.textContent;
  if(nt&&t.innerHTML.replace(/<div class="ws-film"[\s\S]*$/,'')!==nt.innerHTML)t.innerHTML=nt.innerHTML}

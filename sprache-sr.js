@@ -40,6 +40,7 @@ window.objektorSprache.sr={t:{
 /* Zielgruppen-Wahl (08.12.2026) */
 "Was interessiert Sie?": "Šta vas zanima?",
 "Alles zeigen": "Prikaži sve",
+"Alles": "Sve",
 "Der Teil „Für Zuhause“ ist ausgeblendet.": "Deo „Za dom“ je sakriven.",
 "Der Teil „Für Firmen“ ist ausgeblendet.": "Deo „Za firme“ je sakriven.",
 /* Kontaktformular: Auswege ohne E-Mail-Programm (08.12.2026) */
