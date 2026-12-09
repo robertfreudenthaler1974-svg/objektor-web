@@ -2930,16 +2930,16 @@ window.addEventListener('click',function(e){var a=e.target.closest&&e.target.clo
         <div class="hx" data-z="licht"></div>
         <div class="al-demo fv" data-start="unscharf" aria-label="Alarm k vyzkoušení"></div>
         <div class="hx" data-z="bew"></div>
-      </div><figcaption><span data-z="licht">Scény nahoře, skupina gauč</span><span data-z="alarm" class="al-text">Odjištěno — všechna čidla v klidu</span><span data-z="bew">Ručně: Trávník běží ještě 12 min</span></figcaption></figure>
+      </div><figcaption><span data-z="licht">Scény nahoře, obrázek obývacího pokoje</span><span data-z="alarm" class="al-text">Odjištěno — všechna čidla v klidu</span><span data-z="bew">Auto: terasa běží podle plánu</span></figcaption></figure>
       <figure class="telefon foto"><div class="schirm">
         <div class="hx" data-z="licht"></div>
         <div class="al-demo fv" data-start="alarm" aria-label="Alarm k vyzkoušení"></div>
         <div class="hx" data-z="bew"></div>
-      </div><figcaption><span data-z="licht">Skupiny a římsy se stmívačem</span><span data-z="alarm" class="al-text">Zajištěno — terasa spuštěna</span><span data-z="bew">Zóny s obrázkem, doba běhu pro zónu</span></figcaption></figure>
+      </div><figcaption><span data-z="licht">Zahrada: scéna „Terasa“, světla s pruhy</span><span data-z="alarm" class="al-text">Zajištěno — terasa spuštěna</span><span data-z="bew">Ručně: běží 3 ze 4 zón, kruh zbývajícího času</span></figcaption></figure>
       </div>
-      <p class="hd-tipp" data-z="licht">Vyzkoušejte: klepejte na scény, obrázky místností a stmívače – v mobilu lze posouvat.</p>
+      <p class="hd-tipp" data-z="licht">Vyzkoušejte: klepněte na místnosti, scény, obrázek místnosti a světla – v telefonu lze posouvat.</p>
       <p class="hd-tipp" data-z="alarm">Vyzkoušejte: klepněte na přepínače nahoře a čidla dole.</p>
-      <p class="hd-tipp" data-z="bew">Vyzkoušejte: klepejte na zóny, auto/ručně, stop vody a dešťový senzor – nahoře i časovač.</p>
+      <p class="hd-tipp" data-z="bew">Vyzkoušejte: klepněte na zóny, Auto/Ručně, stop vody a dešťové čidlo.</p>
       <div class="app-schalter" role="group" aria-label="Přepnout zobrazení aplikace">
         <span>Takto vypadá aplikace:</span>
         <button type="button" data-wahl="dunkel" aria-pressed="true">☾ Tmavý</button>
@@ -3891,296 +3891,150 @@ D.querySelectorAll('.al-demo.fv').forEach(function(S,nr){
 });
 })();
 </script>
+<style>
+/* Im Haus: Licht und Bewaesserung in der Optik der Zuhause-Rundgang-Videos (VON CLAUDE 09.12.2026, Martin, Webbank Bild 1)
+   Gleiche Bausteine wie die Alarmanlage (.fv): Statusleiste, Kopf, Beschriftungen, Kacheln, Leiste unten. */
+#hausDemo .hx{position:relative}
+#hausDemo .fx{position:absolute;inset:0;background:#000;color:#e8eef4;font:10px/1.3 Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden;text-align:left}
+#hausDemo .fx .fx-chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+#hausDemo .fx .fx-chips::-webkit-scrollbar{display:none}
+#hausDemo .fx .fx-chip{flex:none;font-size:7.5px;font-weight:600;padding:5px 8px;border-radius:12px;background:#111318;border:1px solid #23272e;color:#c6ccd4;white-space:nowrap}
+#hausDemo .fx .fx-chip.an{background:#f2f4f6;color:#10171f;border-color:#f2f4f6}
+#hausDemo .fx .fv-lab small{white-space:nowrap}
+#hausDemo .fx .fx-bild{display:block;width:100%;height:104px;border:1px solid #1d2230;border-radius:12px;overflow:hidden;background:#0b0e14}
+#hausDemo .fx .fx-bild svg{display:block;width:100%;height:100%}
+#hausDemo .fx-glow{transition:opacity .5s}
+#hausDemo .fx .fx-zwei{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#hausDemo .fx .fx-li{position:relative;display:flex;align-items:center;gap:5px;background:#111318;border:1px solid #23272e;border-radius:10px;padding:8px 7px;overflow:hidden;min-width:0}
+#hausDemo .fx .fx-li i{flex:none;width:6px;height:6px;border-radius:50%;background:#3a3f47;transition:background .3s,box-shadow .3s}
+#hausDemo .fx .fx-li b{font-size:8.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hausDemo .fx .fx-li span{margin-left:auto;font-size:8px;color:#8e97a3;white-space:nowrap}
+#hausDemo .fx .fx-li u{position:absolute;left:0;bottom:0;height:2px;text-decoration:none;transition:width .4s}
+#hausDemo .fx .fx-bt{display:flex;align-items:center;gap:7px;background:#111318;border:1px solid #23272e;border-radius:10px;padding:7px 8px;min-width:0}
+#hausDemo .fx .fx-bt svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#hausDemo .fx .fx-bt b{display:block;font-size:9.5px}#hausDemo .fx .fx-bt small{display:block;font-size:7px;color:#8e97a3}
+#hausDemo .fx .fx-bt.an{background:linear-gradient(#13223d,#0e1729);border-color:#3b6fc4;box-shadow:0 0 12px rgba(67,142,255,.28)}
+#hausDemo .fx .fx-stop{justify-content:center;width:100%;margin-top:5px;background:linear-gradient(#3a1414,#2a0e0e);border-color:#8a2a26}
+#hausDemo .fx .fx-stop small{color:#d0b3b0}
+#hausDemo .fx .fx-stop.an{background:linear-gradient(#6e1820,#4a0f14);border-color:#e0464f;box-shadow:0 0 14px rgba(239,92,92,.4)}
+#hausDemo .fx .fx-regen{width:100%;margin-top:5px;background:#0e1f17;border-color:#1f5a40}
+#hausDemo .fx .fx-regen svg{color:#5fe0a0}#hausDemo .fx .fx-regen small{color:#9fc7b3}
+#hausDemo .fx .fx-regen.nass{background:#0f1b31;border-color:#2f5fa8}#hausDemo .fx .fx-regen.nass svg{color:#7fb0ff}
+#hausDemo .fx .fx-zl{font-style:normal;text-transform:none;display:inline-block;border:1px solid #3b6fc4;color:#7fb0ff;border-radius:6px;padding:0 5px;letter-spacing:0;margin-left:4px}
+#hausDemo .fx .fx-zone{position:relative;display:block;width:100%;height:50px;border-radius:10px;border:1px solid #2a3448;margin-bottom:5px;background:linear-gradient(#1b2436,#141a26);overflow:hidden;color:#e8eef4}
+#hausDemo .fx .fx-zone.lauf{border-color:#4d8ef0;box-shadow:0 0 10px rgba(77,142,240,.3);background:linear-gradient(#2c3c5e,#1d2943)}
+#hausDemo .fx .fx-zone>b{position:absolute;left:8px;top:6px;font-size:9.5px}
+#hausDemo .fx .fx-zone .fx-aus{position:absolute;left:6px;bottom:5px;font-size:7px;background:rgba(0,0,0,.5);padding:1px 6px;border-radius:8px}
+#hausDemo .fx .fx-zone svg.fx-gras{position:absolute;left:28%;bottom:6px;width:40%;height:20px}
+#hausDemo .fx .fx-ring{position:absolute;right:7px;top:50%;margin-top:-17px;width:34px;height:34px}
+#hausDemo .fx .fx-ring svg{width:34px;height:34px;transform:rotate(-90deg)}
+#hausDemo .fx .fx-ring>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px;font-weight:800;line-height:1.05}
+#hausDemo .fx .fx-ring small{font-size:5px;font-weight:500;color:#aeb6c0}
+#hausDemo .fx .fx-spr{stroke:#bcd7ff;stroke-dasharray:1 3;fill:none;animation:fxSpr 1.2s linear infinite}
+@keyframes fxSpr{to{stroke-dashoffset:-8}}
+@media (prefers-reduced-motion:reduce){#hausDemo .fx .fx-spr{animation:none}}
+#hausDemo[data-app="hell"] .fx{background:#EEF1F4;color:#10171F}
+#hausDemo[data-app="hell"] .fx .fx-chip,#hausDemo[data-app="hell"] .fx .fx-li,#hausDemo[data-app="hell"] .fx .fx-bt{background:#FFFFFF;border-color:#C9D2DB;color:#10171F}
+#hausDemo[data-app="hell"] .fx .fx-chip.an{background:#10171F;color:#fff;border-color:#10171F}
+#hausDemo[data-app="hell"] .fx .fx-li span,#hausDemo[data-app="hell"] .fx .fx-bt small{color:#5B6775}
+#hausDemo[data-app="hell"] .fx .fx-bt.an{background:#E8F0FC;border-color:#1659A7;box-shadow:0 0 12px rgba(22,89,167,.2)}
+#hausDemo[data-app="hell"] .fx .fx-stop{background:#FDECEC;border-color:#E24B4A}#hausDemo[data-app="hell"] .fx .fx-stop small{color:#8a3a3a}
+#hausDemo[data-app="hell"] .fx .fx-stop.an{background:#F8C9CB;border-color:#C0392B}
+#hausDemo[data-app="hell"] .fx .fx-regen{background:#E6F4EA;border-color:#4C9A66}#hausDemo[data-app="hell"] .fx .fx-regen small{color:#2f6a46}#hausDemo[data-app="hell"] .fx .fx-regen svg{color:#1A694B}
+#hausDemo[data-app="hell"] .fx .fx-regen.nass{background:#E8F0FC;border-color:#1659A7}
+#hausDemo[data-app="hell"] .fx .fx-zl{color:#1659A7;border-color:#1659A7}
+</style>
 <script>
-/* Im Haus: Licht und Bewaesserung zum Antippen (07.11.2026)
-   Beide Handys teilen sich einen Zustand: was links geschaltet wird, sieht man rechts sofort.
-   Licht wie VisuLichtraum.cs (Druck ins Raumbild: an = Startwert, aus = 0, Wert gleitet hin).
-   Auf der Webseite wird nichts gesendet, alles bleibt im Browser. */
-(function(){
-var demo=document.getElementById('hausDemo');if(!demo)return;
-var NS='http://www.w3.org/2000/svg',nr=0;
-function el(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);if(p)p.appendChild(e);return e}
-function q(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-var LEISTE={start:'<span><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z"/></svg>Start</span>',
- symcon:'<span class="an"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>BDS-Core</span>',
- kamera:'<span><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Kamera</span>',
- energie:'<span><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Energie</span>'};
-function rahmen(titel,leiste){return '<div class="hx-stat" aria-hidden="true"><span>19:12</span><span>5G ▮</span></div>'+
- '<div class="hx-kopf"><button type="button" class="hx-zurueck" aria-label="Zurück">‹</button><b>'+titel+'</b></div>'+
- '<div class="hx-leiste" aria-hidden="true">'+leiste+'</div><div class="hx-hinweis" aria-live="polite"></div>'}
-function hinweis(IN,t){var h=IN.querySelector('.hx-hinweis');h.textContent=t;h.classList.add('da');clearTimeout(h._t);h._t=setTimeout(function(){h.classList.remove('da')},2200)}
-function verbinde(IN){IN.querySelector('.hx-zurueck').onclick=function(){hinweis(IN,'In der App geht es hier zurück zur Übersicht')}}
-
-/* ================= LICHT ================= */
-var NAMEN=['TV','Terrasse','Eßzimmer'],BILD=['tv','tuer','tisch'];
-var L={c:[{w:60,s:60}],g:[{w:26,s:50},{w:0,s:100},{w:0,s:50}],v:[{w:15,s:50},{w:15,s:50},{w:15,s:50}]};
-Object.keys(L).forEach(function(a){L[a].forEach(function(l){l.z=l.w})});
-var SZENEN=[
- {k:'aus',n:'Alles aus',u:'alle auf 0 %',w:{c:[0],g:[0,0,0],v:[0,0,0]}},
- {k:'ein',n:'Alles ein',u:'alle auf 100 %',w:{c:[100],g:[100,100,100],v:[100,100,100]}},
- {k:'25',n:'Alle 25 %',u:'alle auf 25 %',w:{c:[25],g:[25,25,25],v:[25,25,25]}},
- {k:'dimm',n:'Szene dimm',u:'6 Lichter einzeln',w:{c:[40],g:[26,null,30],v:[15,15,15]}}];
-var IC={aus:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/><path d="M4 4l16 16"/></svg>',
- ein:'<svg viewBox="0 0 24 24" style="color:#F0A126"><path d="M9 18h6M10 21h4" /><path d="M12 5a5.5 5.5 0 0 0-3.7 9.6c.7.7.9 1.3.9 2.1h5.6c0-.8.2-1.4.9-2.1A5.5 5.5 0 0 0 12 5z" fill="#F0A126"/><path d="M12 1.5v1.5M4.5 4.5l1 1M19.5 4.5l-1 1M2 11h1.5M20.5 11H22"/></svg>',
- bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>',
- stift:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>',
- dimmer:'<svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><path d="M4 9h4M10 15h4M16 7h4"/></svg>'};
-function st(w){return w>0.5?Math.pow(Math.min(100,w)/100,.6):0}
-function stop(g,o,farbe,deck){el('stop',{offset:o,style:'stop-color:var(--lr-'+farbe+');stop-opacity:'+deck},g)}
-/* Raumbild wie im Kopf der Seite (Gruppen: Strahler, Voute: Lichtband) */
-function raumbild(art,spalten){
- var id='hx'+(++nr),voute=art==='v',W=100*spalten.length,H=125;
- var s=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true',preserveAspectRatio:'xMidYMid meet'}),d=el('defs',{},s);
- var k=el('linearGradient',{id:id+'k',x1:0,y1:0,x2:0,y2:1},d);stop(k,0,'l0','var(--lr-k0)');stop(k,.5,'l1','var(--lr-k1)');stop(k,1,'l1','var(--lr-k2)');
- var f=el('radialGradient',{id:id+'f'},d);stop(f,0,'l0','var(--lr-p0)');stop(f,1,'l1','0');
- var g=el('radialGradient',{id:id+'s',cx:.5,cy:0,r:1},d);stop(g,0,'l0','var(--lr-s0)');stop(g,.4,'l1','var(--lr-s1)');stop(g,1,'l1','0');
- var b=el('linearGradient',{id:id+'b',x1:0,y1:0,x2:0,y2:1},d);stop(b,0,'boden0','1');stop(b,1,'boden1','1');
- var lichter=[];
- spalten.forEach(function(stelle,i){
-  var x=i*100,cp=el('clipPath',{id:id+'c'+i},d);el('rect',{x:x,y:0,width:100,height:H},cp);
-  var t=el('g',{'clip-path':'url(#'+id+'c'+i+')'},s);
-  el('rect',{x:x,y:0,width:100,height:H,style:'fill:var(--lr-wand)'},t);
-  el('rect',{x:x,y:108,width:100,height:17,fill:'url(#'+id+'b)'},t);
-  el('line',{x1:x,y1:108,x2:x+100,y2:108,style:'stroke:var(--lr-kante)'},t);
-  var l=el('g',{opacity:0},t);lichter.push({g:l,a:art,i:stelle});
-  if(voute){el('ellipse',{cx:x+50,cy:22,rx:60,ry:70,fill:'url(#'+id+'s)'},l);
-   el('rect',{x:x+12,y:20,width:76,height:2.6,rx:1.3,style:'fill:var(--lr-band1)'},l);el('rect',{x:x+14,y:20.6,width:72,height:1,rx:.5,style:'fill:var(--lr-band2)'},l);}
-  else{[28,50,72].forEach(function(sx){sx+=x;
-   el('polygon',{points:(sx-3)+',17 '+(sx+3)+',17 '+(sx+15)+',108 '+(sx-15)+',108',fill:'url(#'+id+'k)',opacity:.45},l);
-   el('polygon',{points:(sx-2)+',17 '+(sx+2)+',17 '+(sx+8)+',108 '+(sx-8)+',108',fill:'url(#'+id+'k)'},l);
-   el('ellipse',{cx:sx,cy:109,rx:15,ry:4.5,fill:'url(#'+id+'f)'},l);});}
-  var m=el('g',{style:'fill:none;stroke:var(--lr-moebelrand);stroke-width:calc(1px * var(--lr-sw))','stroke-linejoin':'round'},t),bi=BILD[stelle];
-  if(bi==='tv'){el('rect',{x:x+30,y:70,width:40,height:24,rx:1.5},m);el('line',{x1:x+50,y1:94,x2:x+50,y2:97},m);el('rect',{x:x+24,y:97,width:52,height:11,rx:1},m);el('line',{x1:x+41.3,y1:97,x2:x+41.3,y2:108},m);el('line',{x1:x+58.6,y1:97,x2:x+58.6,y2:108},m);}
-  if(bi==='tuer'){el('rect',{x:x+27,y:58,width:46,height:50},m);
-   [30,53].forEach(function(px){el('rect',{x:x+px,y:61,width:17,height:44,style:'fill:var(--lr-glas);stroke:var(--lr-glasrand)'},m);el('line',{x1:x+px+2,y1:70,x2:x+px+10,y2:63,style:'stroke:var(--lr-glasrand)'},m)});
-   el('line',{x1:x+48.5,y1:80,x2:x+48.5,y2:86,style:'stroke:var(--lr-griff)'},m);el('line',{x1:x+51.5,y1:80,x2:x+51.5,y2:86,style:'stroke:var(--lr-griff)'},m);}
-  if(bi==='tisch'){el('rect',{x:x+28,y:88,width:44,height:2},m);el('line',{x1:x+32,y1:90,x2:x+32,y2:108},m);el('line',{x1:x+68,y1:90,x2:x+68,y2:108},m);
-   el('polyline',{points:(x+18)+',76 '+(x+18)+',108'},m);el('polyline',{points:(x+18)+',96 '+(x+26)+',96 '+(x+26)+',108'},m);
-   el('polyline',{points:(x+82)+',76 '+(x+82)+',108'},m);el('polyline',{points:(x+82)+',96 '+(x+74)+',96 '+(x+74)+',108'},m);}
-  el('rect',{x:x,y:0,width:100,height:10,style:'fill:var(--lr-decke)'},t);
-  el('line',{x1:x,y1:10,x2:x+100,y2:10,style:'stroke:var(--lr-deckenkante)'},t);
-  if(voute){el('line',{x1:x+22,y1:10,x2:x+22,y2:16,style:'stroke:var(--lr-segelrand)'},t);el('line',{x1:x+78,y1:10,x2:x+78,y2:16,style:'stroke:var(--lr-segelrand)'},t);
-   el('rect',{x:x+10,y:16,width:80,height:4,rx:1,style:'fill:var(--lr-segel);stroke:var(--lr-segelrand);stroke-width:.8'},t);}
-  else{el('rect',{x:x+12,y:10,width:76,height:3,style:'fill:var(--lr-schiene)'},t);
-   [28,50,72].forEach(function(sx){el('rect',{x:x+sx-3.5,y:12,width:7,height:5,rx:1,style:'fill:var(--lr-strahler);stroke:var(--lr-strahlerrand);stroke-width:.8'},t)});}
-  if(i>0)el('line',{x1:x,y1:0,x2:x,y2:H,style:'stroke:var(--lr-trenn)'},s);
- });
- return {svg:s,lichter:lichter};
-}
-/* Couch: breites Raumbild mit Lichtleiste, Kegel bis zum Boden */
-function couchbild(){
- var id='hx'+(++nr),W=553,H=230,s=el('svg',{viewBox:'0 0 '+W+' '+H,'aria-hidden':'true',preserveAspectRatio:'xMidYMid slice'}),d=el('defs',{},s);
- var k=el('linearGradient',{id:id+'k',x1:0,y1:0,x2:0,y2:1},d);stop(k,0,'l0','var(--lr-k0)');stop(k,.55,'l1','var(--lr-k1)');stop(k,1,'l1','var(--lr-k2)');
- var f=el('radialGradient',{id:id+'f'},d);stop(f,0,'l0','var(--lr-p0)');stop(f,1,'l1','0');
- var b=el('linearGradient',{id:id+'b',x1:0,y1:0,x2:0,y2:1},d);stop(b,0,'boden0','1');stop(b,1,'boden1','1');
- el('rect',{width:W,height:H,style:'fill:var(--lr-wand)'},s);
- el('rect',{y:200,width:W,height:30,fill:'url(#'+id+'b)'},s);el('line',{x1:0,y1:200,x2:W,y2:200,style:'stroke:var(--lr-kante)'},s);
- var l=el('g',{opacity:0},s);
- el('polygon',{points:'112,34 441,34 553,200 0,200',fill:'url(#'+id+'k)',opacity:.85},l);
- el('ellipse',{cx:276,cy:202,rx:240,ry:9,fill:'url(#'+id+'f)'},l);
- el('rect',{x:112,y:30,width:329,height:3,rx:1.5,style:'fill:var(--lr-band1)'},l);
- var m=el('g',{style:'fill:none;stroke:var(--lr-moebelrand);stroke-width:calc(1.4px * var(--lr-sw))','stroke-linejoin':'round'},s);
- el('rect',{x:240,y:128,width:30,height:22},m);el('rect',{x:280,y:131,width:22,height:18},m);
- el('path',{d:'M185 163h190v-20q0-6-6-6H191q-6 0-6 6z'},m);el('rect',{x:175,y:160,width:210,height:26,rx:5},m);
- el('rect',{x:168,y:156,width:14,height:30,rx:4},m);el('rect',{x:378,y:156,width:14,height:30,rx:4},m);
- el('line',{x1:247,y1:160,x2:247,y2:186},m);el('line',{x1:313,y1:160,x2:313,y2:186},m);
- el('path',{d:'M183 186v8M377 186v8'},m);
- el('path',{d:'M126 168h20M128 168v26M144 168v26M124 165h24v3h-24z'},m);
- el('path',{d:'M406 196h22l-3-18h-16z'},m);el('path',{d:'M417 178q-2-18-14-28M417 178q2-20 16-30M417 178q0-16-2-30M417 178q-8-8-20-10M417 178q8-8 20-8'},m);
- el('rect',{width:W,height:12,style:'fill:var(--lr-decke)'},s);el('line',{x1:0,y1:12,x2:W,y2:12,style:'stroke:var(--lr-deckenkante)'},s);
- el('line',{x1:158,y1:12,x2:158,y2:28,style:'stroke:var(--lr-segelrand)'},s);el('line',{x1:395,y1:12,x2:395,y2:28,style:'stroke:var(--lr-segelrand)'},s);
- el('rect',{x:106,y:26,width:341,height:6,rx:2,style:'fill:var(--lr-segel);stroke:var(--lr-segelrand);stroke-width:.8'},s);
- return {svg:s,lichter:[{g:l,a:'c',i:0}]};
-}
-var bilder=[],lxIns=[],offen=null;
-function wertText(w){return w>0?Math.round(w)+' %':'aus'}
-function art(a){return a==='c'?'Couch':a==='v'?'Voute':'Gruppe'}
-function name(a,i){return a==='c'?'Couch':NAMEN[i]}
-function druck(a,i){var l=L[a][i];l.w=l.w>0?0:l.s;lxAbgleich();uhr()}
-function szene(sz){Object.keys(sz.w).forEach(function(a){sz.w[a].forEach(function(w,i){if(w!==null)L[a][i].w=w})});lxAbgleich();uhr()}
-function passt(sz){return Object.keys(sz.w).every(function(a){return sz.w[a].every(function(w,i){return w===null||L[a][i].w===w})})}
-function lichtBauen(fig){
- var h=fig.querySelector('.hx[data-z="licht"]');if(!h)return;
- h.innerHTML='<div class="hx-in lx-in">'+rahmen('Licht',LEISTE.start+LEISTE.symcon+LEISTE.kamera)+'<div class="hx-rolle"></div><div class="lx-pop" hidden></div></div>';
- var IN=h.firstChild,R=IN.querySelector('.hx-rolle');verbinde(IN);
- var x='<div class="lx-t"><span class="lx-titel">Licht mit Raumbild</span><span class="lx-zahl"></span></div><div class="hx-z"><span>SZENEN</span></div><div class="lx-szenen">';
- SZENEN.forEach(function(sz,n){x+='<div class="lx-sz'+(sz.k==='aus'?' aus':'')+'" data-n="'+n+'"><button type="button" aria-pressed="false"><i>'+(sz.k==='aus'?IC.aus:sz.k==='ein'?IC.ein:IC.bulb)+'</i><b>'+sz.n+'</b><small>'+sz.u+'</small></button><button type="button" class="lx-stift" aria-label="Szene bearbeiten">'+IC.stift+'</button></div>'});
- x+='<div class="lx-sz dazu"><button type="button"><i>+</i><b>Szene dazu</b><small>Lichter und Prozent</small></button></div></div>';
- x+='<div class="hx-z"><span>COUCH</span><span data-lxz="c"></span></div><div class="lr-teil"><div class="lr-buehne lx-cb"></div><button type="button" class="lx-cname"><b>Couch</b><small></small></button></div>';
- x+='<button type="button" class="lx-breit" data-dim="c0"><i>'+IC.dimmer+'</i><span><b>Dimmer</b><small data-start="c0"></small></span><em>⛶</em></button>';
- ['g','v'].forEach(function(a){x+='<div class="hx-z"><span>'+(a==='g'?'GRUPPEN':'VOUTE')+'</span><span data-lxz="'+a+'"></span></div><div class="lr-teil" data-teil="'+a+'"><div class="lr-buehne"></div><div class="lr-namen"></div></div><div class="lr-dimmer">';
-  NAMEN.forEach(function(n,i){x+='<button type="button" data-dim="'+a+i+'"><i>'+IC.dimmer+'</i><b>Dimmer</b><small data-start="'+a+i+'"></small></button>'});x+='</div>'});
- R.innerHTML=x;
- var cb=couchbild();bilder.push(cb);var bu=R.querySelector('.lx-cb');bu.appendChild(cb.svg);
- var cz=document.createElement('button');cz.type='button';cz.className='lx-czone';cz.setAttribute('aria-label','Couch ein oder aus');cz.onclick=function(){druck('c',0)};bu.appendChild(cz);
- R.querySelector('.lx-cname').onclick=function(){druck('c',0)};
- ['g','v'].forEach(function(a){var t=R.querySelector('[data-teil="'+a+'"]'),rb=raumbild(a,[0,1,2]);bilder.push(rb);
-  var b2=t.querySelector('.lr-buehne');b2.appendChild(rb.svg);var zo=document.createElement('div');zo.className='lr-zonen';b2.appendChild(zo);
-  NAMEN.forEach(function(n,i){var z=document.createElement('button');z.type='button';z.setAttribute('aria-label',n+' ('+art(a)+') ein oder aus');z.onclick=function(){druck(a,i)};zo.appendChild(z);
-   var nb=document.createElement('button');nb.type='button';nb.dataset.n=a+i;nb.innerHTML='<b>'+n+'</b><small></small>';nb.onclick=function(){druck(a,i)};t.querySelector('.lr-namen').appendChild(nb)})});
- q('.lx-sz[data-n]',R).forEach(function(d){var sz=SZENEN[+d.dataset.n];d.firstChild.onclick=function(){szene(sz)};d.querySelector('.lx-stift').onclick=function(){hinweis(IN,'„'+sz.n+'“ bearbeiten: in der App Lichter und Prozent wählen')}});
- R.querySelector('.lx-sz.dazu button').onclick=function(){hinweis(IN,'Neue Szene: in der App Lichter und Prozent wählen')};
- q('[data-dim]',R).forEach(function(b){b.onclick=function(){auf(IN,b.dataset.dim.charAt(0),+b.dataset.dim.charAt(1))}});
- lxIns.push(IN);
-}
-/* Blatt Dimmer (VisuLichtraumBlatt.cs) */
-function auf(IN,a,i){
- var p=IN.querySelector('.lx-pop');offen={IN:IN,a:a,i:i,p:p};
- p.innerHTML='<div class="lx-blatt" role="dialog" aria-label="Dimmer"><div class="lx-bk"><div><b>'+name(a,i)+'</b><small class="lx-pa"></small></div><button type="button" data-x="zu">Schließen</button></div>'+
-  '<div class="lx-mini"></div><div class="lx-ea"><button type="button" data-ea="1">Ein</button><button type="button" data-ea="0">Aus</button></div>'+
-  '<div class="lx-schritt"><button type="button" data-d="-5">−5</button><button type="button" data-d="-1">−1</button><b class="lx-pv"></b><button type="button" data-d="1">+1</button><button type="button" data-d="5">+5</button></div>'+
-  '<input type="range" min="0" max="100" step="1" aria-label="Helligkeit"><div class="lx-tasten">'+[0,25,50,75,100].map(function(t){return '<button type="button" data-t="'+t+'">'+(t?t+' %':'Aus')+'</button>'}).join('')+'</div>'+
-  '<div class="lx-start"><span>Startwert beim Antippen: <b class="lx-ps"></b></span><button type="button" data-st="-5">−</button><button type="button" data-st="5">+</button></div></div>';
- var mini=a==='c'?couchbild():raumbild(a,[i]);offen.mini=mini;p.querySelector('.lx-mini').appendChild(mini.svg);
- var r=p.querySelector('input');r.addEventListener('input',function(){setze(+r.value,false)});
- p.onclick=function(e){if(e.target===p){zu();return}var b=e.target.closest('button');if(!b||!offen)return;var l=L[a][i];
-  if(b.dataset.x==='zu')zu();else if(b.dataset.st){l.s=Math.max(5,Math.min(100,l.s+ +b.dataset.st));lxAbgleich()}
-  else if(b.dataset.ea)setze(b.dataset.ea==='1'?l.s:0,true);else if(b.dataset.d)setze(l.w+ +b.dataset.d,false);else if(b.dataset.t)setze(+b.dataset.t,true)};
- p.hidden=false;lxAbgleich();p.querySelector('[data-x="zu"]').focus();
-}
-function zu(){if(!offen)return;offen.p.hidden=true;offen.p.innerHTML='';offen=null}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&offen)zu()});
-function setze(w,sanft){if(!offen)return;var l=L[offen.a][offen.i];l.w=Math.max(0,Math.min(100,Math.round(w)));if(!sanft)l.z=l.w;lxAbgleich();uhr()}
-function lxAbgleich(){
- var ein=0,z={};Object.keys(L).forEach(function(a){var n=0,s=0;L[a].forEach(function(l){if(l.w>0)n++;s+=l.w});ein+=n;z[a]={n:n,s:s}});
- lxIns.forEach(function(IN){
-  IN.querySelector('.lx-zahl').textContent=ein+' von 7 ein';
-  IN.querySelector('[data-lxz="c"]').textContent='1 Licht · '+wertText(L.c[0].w);
-  ['g','v'].forEach(function(a){IN.querySelector('[data-lxz="'+a+'"]').textContent=z[a].n+' von 3 ein · Ø '+Math.round(z[a].s/3)+' %'});
-  var cs=IN.querySelector('.lx-cname small');cs.textContent=wertText(L.c[0].w);cs.className=L.c[0].w>0?'an':'';
-  q('.lr-namen button',IN).forEach(function(b){var l=L[b.dataset.n.charAt(0)][+b.dataset.n.charAt(1)],sm=b.querySelector('small');sm.textContent=wertText(l.w);sm.className=l.w>0?'an':''});
-  q('[data-start]',IN).forEach(function(s){s.textContent='Start '+L[s.dataset.start.charAt(0)][+s.dataset.start.charAt(1)].s+' %'});
-  q('.lx-sz[data-n]',IN).forEach(function(d){var ok=passt(SZENEN[+d.dataset.n]);d.classList.toggle('an',ok);d.firstChild.setAttribute('aria-pressed',ok?'true':'false')});
- });
- if(offen){var l=L[offen.a][offen.i],p=offen.p;
-  p.querySelector('.lx-pa').textContent=art(offen.a)+' · '+wertText(l.w);p.querySelector('.lx-pv').textContent=l.w+' %';p.querySelector('.lx-ps').textContent=l.s+' %';p.querySelector('input').value=l.w;
-  q('[data-ea]',p).forEach(function(b){b.classList.toggle('an',(b.dataset.ea==='1')===(l.w>0))});q('[data-t]',p).forEach(function(b){b.classList.toggle('an',+b.dataset.t===l.w)})}
- malen();
-}
-function malen(){bilder.concat(offen&&offen.mini?[offen.mini]:[]).forEach(function(rb){rb.lichter.forEach(function(x){x.g.setAttribute('opacity',st(L[x.a][x.i].z).toFixed(3))})})}
-var laeuft=false,zuletzt=0;
-function uhr(){if(!laeuft){laeuft=true;zuletzt=0;requestAnimationFrame(gleiten)}}
-function gleiten(t){if(t-zuletzt<33){requestAnimationFrame(gleiten);return}zuletzt=t;var weiter=false;
- Object.keys(L).forEach(function(a){L[a].forEach(function(l){var w=l.w-l.z;if(Math.abs(w)<0.5)l.z=l.w;else{l.z+=w*0.24;weiter=true}})});
- malen();if(weiter)requestAnimationFrame(gleiten);else laeuft=false}
-
-/* ================= BEWAESSERUNG ================= */
-var Z=[{n:'Rasen',lauf:30,bild:'rasen',rest:732},{n:'Beet',lauf:15,bild:'beet',rest:0},{n:'Terrasse',lauf:10,bild:'terrasse',rest:0},{n:'Böschung',lauf:25,bild:'boeschung',rest:0}];
-var B={modus:'hand',regen:false,reiter:'betrieb',start:330,tage:[1,0,1,0,1,0,1],regenAchten:true,uhr0:19*60+12,t0:Date.now()};
-Z.forEach(function(z){z.aus=z.rest?Math.round(B.uhr0+z.rest/60+0.5):0;z.zahl=z.rest?z.lauf*60:0});
-var bwIns=[];
-function hhmm(m){m=((Math.round(m)%1440)+1440)%1440;return (m/60|0)+':'+('0'+m%60).slice(-2)}
-function jetztMin(){return B.uhr0+(Date.now()-B.t0)/60000}
-function mmss(s){return (s/60|0)+':'+('0'+s%60).slice(-2)}
-function pflanze(p,x,y,h){var g=el('g',{style:'fill:none;stroke:#CFEFE4;stroke-width:1.2;stroke-linecap:round'},p);
- [-50,-30,-12,0,12,30,50].forEach(function(a){var r=a*Math.PI/180,hx=x+Math.sin(r)*h,hy=y-Math.cos(r)*h;el('path',{d:'M'+x+' '+y+' Q'+(x+Math.sin(r)*h*.3)+' '+(y-h*.6)+' '+hx+' '+hy},g);
-  el('ellipse',{cx:hx,cy:hy,rx:2.6,ry:1.4,transform:'rotate('+(a-90)+' '+hx+' '+hy+')',style:'fill:#BDEBDC;stroke:none;opacity:.8'},g)})}
-function gras(p,x,y){var g=el('g',{style:'fill:none;stroke:#D8E2EE;stroke-width:1;stroke-linecap:round'},p);[-14,-7,0,7,14].forEach(function(a){el('path',{d:'M'+x+' '+y+' l'+(a*.6)+' '+(-14+Math.abs(a)*.3)},g)})}
-function blumen(p,x0,x1,y){for(var x=x0;x<x1;x+=17){el('line',{x1:x,y1:y,x2:x,y2:y-7,style:'stroke:#D8E2EE;stroke-width:.8'},p);el('circle',{cx:x,cy:y-8,r:1.6,style:'fill:'+(x%34<17?'#FFE7A8':'#F2F4F6')},p)}}
-function zonenbild(z){
- var id='bw'+(++nr),s=el('svg',{viewBox:'0 0 490 215',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true'}),d=el('defs',{},s);
- var hg=el('linearGradient',{id:id+'h',x1:0,y1:0,x2:0,y2:1},d);el('stop',{offset:0,'stop-color':'#46536A'},hg);el('stop',{offset:1,'stop-color':'#69798F'},hg);
- var sp=el('radialGradient',{id:id+'s',cx:.5,cy:.85,r:.6},d);el('stop',{offset:0,'stop-color':'#E6F2FF','stop-opacity':.55},sp);el('stop',{offset:1,'stop-color':'#E6F2FF','stop-opacity':0},sp);
- el('rect',{width:490,height:215,fill:'url(#'+id+'h)'},s);
- for(var i=0;i<26;i++)el('circle',{cx:(i*137+40)%490,cy:(i*53+12)%130,r:i%3?0.9:1.4,style:'fill:#fff;opacity:'+(i%2?.35:.6)},s);
- var boden=z.bild==='boeschung'?'M0 190 L490 140 L490 215 L0 215z':'M0 170 H490 V215 H0z';
- var hy=z.bild==='boeschung'?150:150,hp='M0 '+(hy+20);for(var x=0;x<=490;x+=22)hp+=' q11 -14 22 0';hp+=' V215 H0z';
- el('path',{d:hp,style:'fill:#56657B;stroke:#71829A;stroke-width:1'},s);
- el('path',{d:boden,style:'fill:#3F4B5E'},s);el('path',{d:z.bild==='boeschung'?'M0 190 L490 140':'M0 170 H490',style:'stroke:#C9D6E6;stroke-width:1;opacity:.7'},s);
- var spr=el('g',{'class':'bw-spr'},s),cx=z.bild==='rasen'?245:z.bild==='beet'?300:z.bild==='terrasse'?200:250,cy=z.bild==='boeschung'?166:168;
- el('ellipse',{cx:cx,cy:cy-30,rx:170,ry:60,fill:'url(#'+id+'s)'},spr);
- [[-150,-55],[-100,-70],[100,-70],[150,-55]].forEach(function(v){el('path',{d:'M'+cx+' '+(cy-14)+' Q'+(cx+v[0]*.5)+' '+(cy-14+v[1])+' '+(cx+v[0])+' '+(cy-2),style:'fill:none;stroke:#EAF4FF;stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round;opacity:.9'},spr)});
- el('path',{d:'M'+(cx-5)+' '+cy+' h10 l-2 -12 h-6z',style:'fill:#E6ECF2;stroke:#AAB6C4;stroke-width:.8'},s);
- if(z.bild==='rasen'){for(var g=20;g<470;g+=26)gras(s,g,172);pflanze(s,50,160,24);
-  var bm=el('g',{style:'fill:none;stroke:#CFEFE4;stroke-width:1'},s);el('path',{d:'M395 168v-50'},bm);[[380,95],[395,80],[412,92],[402,110],[385,112],[418,108]].forEach(function(c){el('circle',{cx:c[0],cy:c[1],r:9,style:'fill:#9ED9C5;fill-opacity:.35'},bm)});}
- if(z.bild==='beet'){pflanze(s,40,166,22);pflanze(s,140,166,16);pflanze(s,235,166,24);gras(s,335,168);blumen(s,280,330,168);blumen(s,90,130,168);}
- if(z.bild==='terrasse'){pflanze(s,40,166,22);pflanze(s,130,166,20);var tr=el('g',{style:'fill:none;stroke:#E6ECF2;stroke-width:1.2'},s);
-  el('path',{d:'M330 150h50M335 150v20M375 150v20M318 140v30M318 158h10v12M392 140v30M392 158h-10v12'},tr);el('path',{d:'M250 170 L270 160 H490'},tr);pflanze(s,445,166,14);}
- if(z.bild==='boeschung'){pflanze(s,40,186,20);pflanze(s,150,175,16);pflanze(s,260,163,24);pflanze(s,380,150,20);gras(s,330,160);}
- return s;
-}
-var IB={uhr:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',hand:'<svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.5 0-4-1.5-5.5-4L4 13.5a1.5 1.5 0 0 1 2.6-1.5L8 14"/></svg>',
- stop:'<svg viewBox="0 0 24 24"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M5 20L19 4"/></svg>',
- sonne:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
- regen:'<svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17.5 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg>'};
-function bewBauen(fig){
- var h=fig.querySelector('.hx[data-z="bew"]');if(!h)return;
- h.innerHTML='<div class="hx-in bw-in">'+rahmen('Bewässerung',LEISTE.start+LEISTE.symcon+LEISTE.kamera+LEISTE.energie)+'<div class="hx-rolle bw-rolle"><div class="bw-rahmen"><div class="bw-karte">'+
-  '<div class="bw-reiter"><button type="button" data-r="betrieb">Betrieb</button><button type="button" data-r="zeit">Zeitmodul</button><button type="button" data-r="einr">Einrichten</button></div>'+
-  '<div class="bw-t"><span class="bw-titel">Bewässerung</span><span class="bw-pille"></span></div><div class="bw-seite"></div></div></div></div></div>';
- var IN=h.firstChild;verbinde(IN);
- q('.bw-reiter button',IN).forEach(function(b){b.onclick=function(){B.reiter=b.dataset.r;bwAlles()}});
- bwIns.push({IN:IN,fig:fig,seite:null});
-}
-function laufen(){return Z.filter(function(z){return z.rest>0}).length}
-function zoneSchalten(IN,i){var z=Z[i];
- if(z.rest>0){z.rest=0;hinweis(IN,z.n+' gestoppt')}
- else{z.rest=z.lauf*60;z.zahl=z.rest;z.aus=Math.round(jetztMin()+z.lauf);if(B.modus==='auto'){B.modus='hand';hinweis(IN,'Auf Hand umgestellt – '+z.n+' läuft '+z.lauf+' min')}else hinweis(IN,z.n+' läuft '+z.lauf+' min')}
- bwAlles()}
-function betriebHtml(){
- var x='<div class="hx-z"><span>STEUERUNG</span><span class="bw-mlabel"></span></div><div class="bw-zwei">'+
-  '<button type="button" class="bw-k" data-m="auto">'+IB.uhr+'<span><b>Auto</b><small>nach Zeitmodul</small></span></button>'+
-  '<button type="button" class="bw-k" data-m="hand">'+IB.hand+'<span><b>Hand</b><small>selbst starten</small></span></button></div>'+
-  '<button type="button" class="bw-k bw-stop">'+IB.stop+'<span><b>Wasser Stop</b><small>alle Zonen aus</small></span></button>'+
-  '<button type="button" class="bw-k bw-regen"><span class="bw-ri"></span><span><b class="bw-rt"></b><small class="bw-ru"></small></span></button>'+
-  '<div class="hx-z"><span>ZONEN</span><span>antippen = Start / Stopp</span></div>';
- Z.forEach(function(z,i){x+='<button type="button" class="bw-zone" data-i="'+i+'"><span class="bw-name">'+z.n+'</span><span class="bw-mond"><i></i></span><span class="bw-zeit"></span>'+
-  '<span class="bw-uhr"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" style="fill:rgba(28,33,42,.82);stroke:#3E4552;stroke-width:7"/><circle class="bw-ring" cx="50" cy="50" r="44" style="fill:none;stroke:var(--b-ring);stroke-width:7;stroke-linecap:round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><span><b></b><small></small></span></span></button>'});
- return x}
-function zeitHtml(){var T=['Mo','Di','Mi','Do','Fr','Sa','So'];
- var x='<div class="hx-z"><span>STARTZEIT</span><span>im Modus Auto</span></div><div class="bw-zeile"><span>Start um</span><button type="button" data-zs="-15">−</button><b class="bw-sz"></b><button type="button" data-zs="15">+</button></div>'+
-  '<div class="hx-z"><span>TAGE</span></div><div class="bw-tage">'+T.map(function(t,i){return '<button type="button" data-tag="'+i+'">'+t+'</button>'}).join('')+'</div>'+
-  '<div class="hx-z"><span>LAUFZEIT JE ZONE</span><span>nacheinander</span></div><div class="bw-liste">';
- Z.forEach(function(z,i){x+='<div class="bw-zeile"><span>'+z.n+'</span><button type="button" data-lz="'+i+'" data-v="-5">−</button><b data-lzw="'+i+'"></b><button type="button" data-lz="'+i+'" data-v="5">+</button></div>'});
- return x+'</div><p class="bw-text bw-ende" style="margin-top:.9em"></p>'}
-function einrHtml(){var x='<p class="bw-text">Zonen, Namen und Bilder kommen aus BDS-Core – hier nur ein Blick darauf.</p><div class="bw-liste">';
- Z.forEach(function(z,i){x+='<div class="bw-zeile"><span>'+z.n+'<br><small style="font-size:.8em;color:var(--x-matt)">Ventil '+(i+1)+' · Bild „'+z.n+'“</small></span></div>'});
- return x+'</div><div class="hx-z"><span>REGENSENSOR</span></div><div class="bw-zeile"><span>Bei Regen kein Auto-Start</span><button type="button" class="bw-schalt" aria-label="Regensensor beachten"></button></div>'}
-function bwAlles(){
- var n=laufen();
- bwIns.forEach(function(o){var IN=o.IN;
-  q('.bw-reiter button',IN).forEach(function(b){b.classList.toggle('an',b.dataset.r===B.reiter)});
-  var pl=IN.querySelector('.bw-pille');pl.textContent=n?n+' von 4 läuft':'keine läuft';pl.classList.toggle('ruhig',!n);
-  var S=IN.querySelector('.bw-seite');
-  if(o.seite!==B.reiter){o.seite=B.reiter;S.innerHTML=B.reiter==='betrieb'?betriebHtml():B.reiter==='zeit'?zeitHtml():einrHtml();
-   if(B.reiter==='betrieb'){q('.bw-zone',S).forEach(function(z){z.insertBefore(zonenbild(Z[+z.dataset.i]),z.firstChild);z.onclick=function(){zoneSchalten(IN,+z.dataset.i)}});
-    q('[data-m]',S).forEach(function(b){b.onclick=function(){B.modus=b.dataset.m;hinweis(IN,B.modus==='auto'?'Auto: startet nach Zeitmodul um '+hhmm(B.start):'Hand: Zonen selbst starten');bwAlles()}});
-    S.querySelector('.bw-stop').onclick=function(){var w=laufen();Z.forEach(function(z){z.rest=0});hinweis(IN,w?'Wasser Stop – alle Zonen aus':'Wasser Stop – es lief keine Zone');bwAlles()};
-    S.querySelector('.bw-regen').onclick=function(){B.regen=!B.regen;hinweis(IN,B.regen?'Regen gemeldet – Auto startet heute nicht':'Regensensor wieder trocken');bwAlles()};}
-   if(B.reiter==='zeit'){q('[data-zs]',S).forEach(function(b){b.onclick=function(){B.start=(B.start+ +b.dataset.zs+1440)%1440;bwAlles()}});
-    q('[data-tag]',S).forEach(function(b){b.onclick=function(){B.tage[+b.dataset.tag]=B.tage[+b.dataset.tag]?0:1;bwAlles()}});
-    q('[data-lz]',S).forEach(function(b){b.onclick=function(){var z=Z[+b.dataset.lz];z.lauf=Math.max(5,Math.min(60,z.lauf+ +b.dataset.v));bwAlles()}});}
-   if(B.reiter==='einr'){S.querySelector('.bw-schalt').onclick=function(){B.regenAchten=!B.regenAchten;bwAlles()}}}
-  if(B.reiter==='betrieb'){
-   IN.querySelector('.bw-mlabel').textContent=B.modus==='auto'?'Automatik · '+hhmm(B.start):'Handbetrieb';
-   q('[data-m]',S).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===B.modus?'true':'false')});
-   var rg=S.querySelector('.bw-regen');rg.classList.toggle('nass',B.regen);rg.querySelector('.bw-ri').innerHTML=B.regen?IB.regen:IB.sonne;
-   rg.querySelector('.bw-rt').textContent=B.regen?'Regensensor nass':'Regensensor trocken';
-   rg.querySelector('.bw-ru').textContent=B.regen?(B.regenAchten?'Auto pausiert, Hand geht weiter':'Sensor wird nicht beachtet'):'Wetter: heute kein Regen';
-   q('.bw-zone',S).forEach(function(b){var z=Z[+b.dataset.i],an=z.rest>0;b.classList.toggle('laeuft',an);
-    b.setAttribute('aria-label',z.n+': '+(an?'läuft noch '+mmss(z.rest)+' – antippen stoppt':'aus – antippen startet '+z.lauf+' min'));
-    b.querySelector('.bw-zeit').innerHTML=an?'⏱ aus um <b>'+hhmm(z.aus)+'</b>':'⏱ Laufzeit <b>'+z.lauf+' min</b>';
-    b.querySelector('.bw-uhr b').textContent=an?mmss(z.rest):'Start';b.querySelector('.bw-uhr small').textContent=an?'läuft noch':z.lauf+' min';
-    b.querySelector('.bw-ring').setAttribute('stroke-dashoffset',an?(276.5*(1-z.rest/(z.zahl||1))).toFixed(1):'276.5')});}
-  if(B.reiter==='zeit'){S.querySelector('.bw-sz').textContent=hhmm(B.start)+' Uhr';q('[data-tag]',S).forEach(function(b){b.setAttribute('aria-pressed',B.tage[+b.dataset.tag]?'true':'false')});
-   var su=0;Z.forEach(function(z,i){S.querySelector('[data-lzw="'+i+'"]').textContent=z.lauf+' min';su+=z.lauf});
-   S.querySelector('.bw-ende').textContent='Alle Zonen nacheinander: fertig um '+hhmm(B.start+su)+' Uhr ('+su+' min).';}
-  if(B.reiter==='einr')S.querySelector('.bw-schalt').setAttribute('aria-pressed',B.regenAchten?'true':'false');
-  var cap=o.fig.querySelector('figcaption [data-z="bew"]');
-  if(cap&&o.fig===bwIns[0].fig){var l=Z.filter(function(z){return z.rest>0});cap.textContent=l.length?(B.modus==='auto'?'Auto':'Hand')+': '+l.map(function(z){return z.n}).join(', ')+(l.length>1?' laufen':' läuft')+' noch '+Math.ceil(l[0].rest/60)+' min':(B.modus==='auto'?'Auto: Start um '+hhmm(B.start):'Hand: keine Zone läuft');}
- });
-}
-setInterval(function(){var w=false;Z.forEach(function(z){if(z.rest>0){z.rest--;w=true}});if(w&&!document.hidden)bwAlles()},1000);
-
-var figs=q('.zuhause-fotos figure',demo);
-figs.forEach(function(f){lichtBauen(f);bewBauen(f)});
-lxAbgleich();bwAlles();
-/* Das rechte Handy zeigt den unteren Teil derselben Seite (wie die alten Bilder) */
-function rollen(){var r=figs[1]&&figs[1].querySelector('.hx[data-z="'+demo.dataset.z+'"] .hx-rolle');if(!r||r.dataset.gerollt)return;
- var ziel=demo.dataset.z==='licht'?r.querySelector('.lx-breit'):r.querySelector('.bw-stop');if(!ziel||!r.clientHeight)return;
- r.dataset.gerollt='1';r.scrollTop=ziel.getBoundingClientRect().top-r.getBoundingClientRect().top-8}
-rollen();new MutationObserver(function(){requestAnimationFrame(rollen)}).observe(demo,{attributes:true,attributeFilter:['data-z']});
-window.addEventListener('load',rollen);
+/* Im Haus: Licht und Bewaesserung in der Optik der Zuhause-Rundgang-Videos (VON CLAUDE 09.12.2026, Martin, Webbank Bild 1)
+   Licht: Raeume oben, Szenen 3x2, Raumbild (antippen = alles an/aus), Lichter mit Balken (antippen = 50 / 100 / aus).
+   Bewaesserung: Auto / Hand, Wasser Stop, Regensensor, Zonen mit Restzeit-Ring (antippen = Start / Stopp).
+   Jedes Handy hat seinen eigenen Zustand. Auf der Webseite wird nichts gesendet. Ersetzt die Fassung vom 07.11.2026. */
+(function(){var D=document.getElementById('hausDemo');if(!D)return;
+function svg(p){return'<svg viewBox="0 0 24 24">'+p+'</svg>'}
+var IC={sonne:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+abend:'<path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v3M5 9l2 1M19 9l-2 1"/>',tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/>',
+buch:'<path d="M3 5h6a3 3 0 0 1 3 3v11a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v11a2 2 0 0 1 2-2h7z"/>',party:'<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 15l.8 1.7 1.7.8-1.7.8L18 20l-.8-1.7-1.7-.8 1.7-.8z"/>',
+aus:'<path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0"/>',topf:'<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-2 1-3M14 6c0-1 1-2 1-3"/>',
+gabel:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M16 3c-2 2-2 6 0 8v10"/>',kerze:'<path d="M9 10h6v11H9zM12 3c1.5 2 1.5 3.5 0 5-1.5-1.5-1.5-3 0-5z"/>',
+mond:'<path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>',wecker:'<circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4L3 6M19 4l2 2"/>',
+weg:'<path d="M8 21l2-18M16 21l-2-18M11 7h2M10.5 12h3M10 17h4"/>',welle:'<path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 19c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+uhr:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V5.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7c-3 0-4.5-2-6-4l-2-3a1.5 1.5 0 0 1 2.5-1.6L8 15"/>',
+stop:'<path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M4 4l16 16"/>',tropfen:'<path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/>'};
+var NAV=[['alarm','Alarm','<path d="M12 2l8 3.4v5.8c0 5.2-3.4 8.6-8 10.8-4.6-2.2-8-5.6-8-10.8V5.4z"/>'],['licht','Licht','<path d="M9 18h6v1.2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM12 2.5a6.5 6.5 0 0 0-4.2 11.4c.8.7 1.2 1.6 1.2 2.6h6c0-1 .4-1.9 1.2-2.6A6.5 6.5 0 0 0 12 2.5z"/>'],['kamera','Kamera','<rect x="2" y="6" width="14" height="12" rx="3"/><path d="M17 10.5 22 7v10l-5-3.5z"/>'],['solar','Solar','<circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z"/>'],['heizung','Heizung','<path d="M9.5 14.5V5a2.5 2.5 0 0 1 5 0v9.5a5 5 0 1 1-5 0z"/>'],['wasser','Wasser','<path d="M12 2c3.5 4.6 7 8.2 7 12.5a7 7 0 0 1-14 0C5 10.2 8.5 6.6 12 2z"/>']];
+var REITER={alarm:'alarm',licht:'licht',wasser:'bew'};
+function nav(an){return'<div class="fv-nav zv-nav">'+NAV.map(function(n){return'<span data-hdnav="'+n[0]+'"'+(n[0]===an?' class="an"':'')+(REITER[n[0]]&&n[0]!==an?' role="button" tabindex="0"':'')+'>'+svg(n[2])+n[1]+'</span>'}).join('')+'</div>'}
+function kopf(t){return'<div class="zv-kopf"><span class="fv-rund" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></span><b>'+t+'</b></div>'}
+function lab(a,b){return'<div class="fv-lab"><span>'+a+'</span>'+(b?'<small>'+b+'</small>':'')+'</div>'}
+var FARBE={w:'#f5a524',b:'#4d8dff',p:'#c04dff',g:'#ffd27a'};
+var R={
+ wz:{n:'Wohnzimmer',l:[['Decke','w',.5,.18],['Voute','w',.5,.04],['Stehlampe','w',.87,.45],['TV-Licht','b',.5,.5]],
+  sz:[['Hell','sonne',[100,80,60,0]],['Abend','abend',[0,40,30,0]],['Kino','tv',[0,14,7,48]],['Lesen','buch',[0,0,80,0]],['Party','party',[0,100,0,100]],['Aus','aus',[0,0,0,0]]],
+  m:'<rect x="30" y="34" width="42" height="72" fill="#14203d" stroke="#2c3b5c"/><circle cx="58" cy="48" r="4" fill="#dfe6f0"/><rect x="128" y="62" width="62" height="36" rx="2" fill="#0c1222" stroke="#3a4762"/><path d="M158 98v20M110 118h100" stroke="#2c3542"/><rect x="226" y="96" width="74" height="26" rx="6" fill="none" stroke="#3a4352"/><rect x="232" y="88" width="20" height="12" rx="3" fill="none" stroke="#3a4352"/><path d="M286 60v62M278 60h16" stroke="#3a4352"/><path d="M40 122c0-10 6-16 6-16M46 122c2-8 8-12 8-12" stroke="#2f6b46" fill="none"/>'},
+ ku:{n:'Küche',l:[['Decke','w',.5,.15],['Insel','w',.5,.4],['Unterbau','w',.25,.55],['Pendel','g',.75,.45]],
+  sz:[['Hell','sonne',[100,80,60,60]],['Kochen','topf',[80,100,100,0]],['Essen','gabel',[0,30,0,80]],['Gemütlich','kerze',[0,20,30,40]],['Nachtlicht','mond',[0,0,10,0]],['Aus','aus',[0,0,0,0]]],
+  m:'<rect x="20" y="30" width="110" height="28" fill="none" stroke="#3a4352"/><path d="M20 90h120v30H20z" fill="none" stroke="#3a4352"/><rect x="170" y="96" width="90" height="24" fill="none" stroke="#3a4352"/><path d="M240 30v24M222 54h36l-6 8h-24z" stroke="#3a4352" fill="none"/><path d="M180 120v10M250 120v10" stroke="#3a4352"/>'},
+ sl:{n:'Schlafzimmer',l:[['Decke','w',.5,.15],['Leselicht','w',.2,.45],['Bett','p',.5,.75],['Nachtlicht','w',.85,.7]],
+  sz:[['Hell','sonne',[100,60,0,0]],['Lesen','buch',[0,90,0,0]],['Aufwachen','wecker',[40,40,30,0]],['Gemütlich','kerze',[0,20,50,20]],['Gute Nacht','mond',[0,0,0,8]],['Aus','aus',[0,0,0,0]]],
+  m:'<rect x="90" y="82" width="140" height="40" rx="6" fill="none" stroke="#3a4352"/><rect x="100" y="70" width="40" height="16" rx="4" fill="none" stroke="#3a4352"/><rect x="180" y="70" width="40" height="16" rx="4" fill="none" stroke="#3a4352"/><rect x="40" y="96" width="30" height="26" fill="none" stroke="#3a4352"/><rect x="252" y="96" width="30" height="26" fill="none" stroke="#3a4352"/><rect x="250" y="20" width="44" height="44" fill="#14203d" stroke="#2c3b5c"/>'},
+ ga:{n:'Garten',l:[['Lichterkette','g',.4,.3],['Bäume','w',.15,.55],['Weg','w',.6,.85],['Pool','b',.8,.8]],
+  sz:[['Hell','sonne',[100,100,100,100]],['Terrasse','abend',[100,30,40,0]],['Weg','weg',[0,0,100,0]],['Pool','welle',[0,0,30,100]],['Party','party',[100,60,0,100]],['Aus','aus',[0,0,0,0]]],
+  m:'<path d="M60 40q40 14 80 0t80 0" stroke="#5a5340" fill="none"/><circle cx="40" cy="80" r="22" fill="none" stroke="#2f5b3e"/><path d="M40 102v20" stroke="#3a4352"/><rect x="214" y="110" width="86" height="12" rx="6" fill="#123050" stroke="#2c5a8a"/><path d="M150 140l20-40M200 140l-10-40" stroke="#3a4352"/>'}};
+var RAUM=['wz','ku','sl','ga'],nr=0;
+var grad='';for(var c in FARBE)grad+='<radialGradient id="fxG'+c+'"><stop offset="0" stop-color="'+FARBE[c]+'" stop-opacity=".75"/><stop offset="1" stop-color="'+FARBE[c]+'" stop-opacity="0"/></radialGradient>';
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+grad+'</defs></svg>');
+function raumBild(k,v){var r=R[k],g='';r.l.forEach(function(l,i){var a=v[i]/100;g+='<ellipse class="fx-glow" cx="'+(l[2]*320)+'" cy="'+(l[3]*150)+'" rx="'+(30+a*38)+'" ry="'+(24+a*30)+'" fill="url(#fxG'+l[1]+')" opacity="'+(a?.25+a*.75:0)+'"/>'});
+ return'<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="150" fill="#0b0e14"/>'+g+'<g stroke-width="1.2">'+r.m+'</g><path d="M0 130h320" stroke="#262c36"/></svg>'}
+function lichtBauen(H,start){
+ var st={wz:[0,14,7,48],ku:[60,0,30,0],sl:[0,0,0,0],ga:[100,30,40,0]},szAn={wz:2,ku:-1,sl:5,ga:1},k=start;
+ H.innerHTML='<div class="fv fx"><div class="fv-sb" aria-hidden="true"><span>19:12</span><span>5G ▮</span></div><div class="zv-body"></div>'+nav('licht')+'</div>';
+ var body=H.querySelector('.zv-body');
+ function zeichne(){var r=R[k],v=st[k],ein=v.filter(function(x){return x>0}).length,y=body.scrollTop;
+  body.innerHTML=kopf('Licht')+'<div class="fx-chips">'+RAUM.map(function(x){return'<button type="button" class="fx-chip'+(x===k?' an':'')+'" data-raum="'+x+'" aria-pressed="'+(x===k)+'">'+R[x].n+'</button>'}).join('')+'</div>'+
+  lab('Szenen')+'<div class="fv-drei">'+r.sz.map(function(s,i){var n=s[2].filter(function(x){return x}).length;return'<button type="button" class="fv-t'+(szAn[k]===i?' blau':'')+'" data-sz="'+i+'" aria-pressed="'+(szAn[k]===i)+'">'+svg(IC[s[1]])+'<b>'+s[0]+'</b><small>'+(s[0]==='Aus'?'alle aus':n===1?'1 Licht':n+' Lichter')+'</small></button>'}).join('')+'</div>'+
+  lab(r.n,ein+' von 4 ein')+'<button type="button" class="fx-bild" data-bild aria-label="'+r.n+'">'+raumBild(k,v)+'</button>'+
+  lab('Lichter')+'<div class="fx-zwei">'+r.l.map(function(l,i){var f=FARBE[l[1]];return'<button type="button" class="fx-li" data-li="'+i+'"><i style="'+(v[i]?'background:'+f+';box-shadow:0 0 6px '+f:'')+'"></i><b>'+l[0]+'</b><span>'+(v[i]?v[i]+' %':'aus')+'</span><u style="width:'+v[i]+'%;background:'+f+'"></u></button>'}).join('')+'</div>';
+  body.scrollTop=y}
+ H.addEventListener('click',function(e){var t=e.target.closest('[data-raum],[data-sz],[data-li],[data-bild]');if(!t||!H.contains(t))return;var d=t.dataset;
+  if(d.raum){k=d.raum;zeichne();return}
+  if(d.sz!=null){var i=+d.sz;st[k]=R[k].sz[i][2].slice();szAn[k]=i}
+  else if(d.li!=null){var j=+d.li,w=st[k][j];st[k][j]=w===0?50:w<100?100:0;szAn[k]=-1}
+  else{var an=st[k].some(function(x){return x});st[k]=an?[0,0,0,0]:R[k].sz[0][2].slice();szAn[k]=an?5:0}
+  zeichne()});
+ zeichne();
+ if(start==='ga'){var gerollt=false;function rollen(){if(gerollt||!body.clientHeight)return;var z=body.querySelector('.fx-zwei');if(!z)return;gerollt=true;body.scrollTop=z.getBoundingClientRect().top-body.getBoundingClientRect().top-150}
+  rollen();new MutationObserver(function(){requestAnimationFrame(rollen)}).observe(D,{attributes:true,attributeFilter:['data-z']});window.addEventListener('load',rollen);setTimeout(rollen,800)}}
+function mm(s){return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60}
+function ausUm(s){var d=new Date();d.setSeconds(d.getSeconds()+s);return d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes()}
+var BEWS=[];
+function bewBauen(H,start){
+ var B=start==='hand'?{modus:'hand',stop:false,nass:false,z:[['Rasen',726,30],['Beet',896,20],['Terrasse',599,15],['Böschung',0,25]]}:{modus:'auto',stop:false,nass:false,z:[['Rasen',0,30],['Beet',0,20],['Terrasse',552,15],['Böschung',0,25]]};
+ H.innerHTML='<div class="fv fx"><div class="fv-sb" aria-hidden="true"><span>19:12</span><span>5G ▮</span></div><div class="zv-body"></div>'+nav('wasser')+'</div>';
+ var body=H.querySelector('.zv-body');
+ function knopf(cls,ic,a,b,attr){return'<button type="button" class="fx-bt'+cls+'" '+attr+'>'+svg(IC[ic])+'<span><b>'+a+'</b><small>'+b+'</small></span></button>'}
+ function zeichne(){var l=B.z.filter(function(z){return z[1]>0}).length,y=body.scrollTop,u=2*Math.PI*14;
+  body.innerHTML=kopf('Bewässerung')+lab('Steuerung',B.modus==='auto'?'Automatik':'Handbetrieb')+
+  '<div class="fx-zwei">'+knopf(B.modus==='auto'?' an':'','uhr','Auto','nach Zeitplan','data-bm="auto" aria-pressed="'+(B.modus==='auto')+'"')+knopf(B.modus==='hand'?' an':'','hand','Hand','selbst starten','data-bm="hand" aria-pressed="'+(B.modus==='hand')+'"')+'</div>'+
+  knopf(' fx-stop'+(B.stop?' an':''),'stop','Wasser Stop',B.stop?'gesperrt – antippen zum Lösen':'alle Zonen aus','data-stop aria-pressed="'+B.stop+'"')+
+  knopf(' fx-regen'+(B.nass?' nass':''),B.nass?'tropfen':'sonne',B.nass?'Regensensor nass':'Regensensor trocken',B.nass?'Zeitplan pausiert':'heute kein Regen','data-regen')+
+  '<div class="fv-lab"><span>Zonen<em class="fx-zl">'+l+' von 4 läuft</em></span><small>antippen = Start / Stopp</small></div>'+
+  B.z.map(function(z,i){var p=z[1]/(z[2]*60);return'<button type="button" class="fx-zone'+(z[1]?' lauf':'')+'" data-zone="'+i+'"><b>'+z[0]+'</b>'+
+   '<svg class="fx-gras" viewBox="0 0 100 24" aria-hidden="true"><path d="M0 22h100M20 22l-4-10M20 22V10M20 22l4-10M60 22l-4-10M60 22V10M60 22l4-10" stroke="#9fd3a8" fill="none"/>'+(z[1]?'<path class="fx-spr" d="M8 15q14-14 28 0M46 15q14-14 28 0"/>':'')+'</svg>'+
+   '<span class="fx-aus">'+(z[1]?'<span>⏱ aus um</span> <b>'+ausUm(z[1])+'</b>':'<span>⏱ Laufzeit</span> <b>'+z[2]+' min</b>')+'</span>'+
+   '<span class="fx-ring"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="#0c1018" stroke="#2a3140" stroke-width="2.5"/>'+(z[1]?'<circle cx="17" cy="17" r="14" fill="none" stroke="#3f8cff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="'+(u*p).toFixed(1)+' '+u.toFixed(1)+'"/>':'')+'</svg><span>'+(z[1]?mm(z[1])+'<small>läuft noch</small>':'Start<small>'+z[2]+' min</small>')+'</span></span></button>'}).join('');
+  body.scrollTop=y}
+ H.addEventListener('click',function(e){var t=e.target.closest('[data-bm],[data-stop],[data-regen],[data-zone]');if(!t||!H.contains(t))return;var d=t.dataset;
+  if(d.bm)B.modus=d.bm;
+  else if(t.hasAttribute('data-stop')){B.stop=!B.stop;if(B.stop)B.z.forEach(function(z){z[1]=0})}
+  else if(t.hasAttribute('data-regen'))B.nass=!B.nass;
+  else if(d.zone!=null&&!B.stop){var z=B.z[+d.zone];z[1]=z[1]?0:z[2]*60;if(z[1])B.modus='hand'}
+  zeichne()});
+ BEWS.push({B:B,zeichne:zeichne});zeichne()}
+D.querySelectorAll('.zuhause-fotos figure').forEach(function(f,i){
+ var hl=f.querySelector('.hx[data-z="licht"]'),hb=f.querySelector('.hx[data-z="bew"]');
+ if(hl)lichtBauen(hl,i?'ga':'wz');if(hb)bewBauen(hb,i?'hand':'auto')});
+D.addEventListener('click',function(e){var s=e.target.closest('.fx [data-hdnav]');if(!s)return;var r=REITER[s.dataset.hdnav];if(!r)return;var b=D.querySelector('.hd-reiter button[data-zeig="'+r+'"]');if(b)b.click()});
+D.addEventListener('keydown',function(e){var s=e.target.closest&&e.target.closest('.fx [data-hdnav]');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();s.click()}});
+setInterval(function(){if(document.hidden)return;BEWS.forEach(function(x){var w=false;x.B.z.forEach(function(z){if(z[1]>0){z[1]--;w=true}});if(w&&D.dataset.z==='bew')x.zeichne()})},1000);
 })();
 </script>
 <script>
