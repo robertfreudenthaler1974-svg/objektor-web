@@ -2100,6 +2100,33 @@ html body .sx-karten .sx-pic{order:0!important;width:100%;max-width:none;aspect-
 html body .sx-karten .sx-text h3{font-size:19px;line-height:1.25;margin:4px 0 8px}
 html body .sx-karten .sx-text p{font-size:15px}
 html body .sx-karten .sx-haken li{font-size:15px}
+</style>
+<style id="kopf-ruhig-edel">
+/* Kopfleiste Version 1 "Ruhig & edel" (VON CLAUDE 09.12.2026): Menue in der Mitte, Sprache als Kuerzel, Knopf als feiner Rahmen */
+header{backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.marke em{font-style:normal;font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;color:var(--still);border-left:1px solid var(--rand2);padding:3px 0 3px 11px;margin-left:3px}
+.kopf-rechts{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.kopf-trenn{width:1px;height:22px;background:var(--rand2)}
+header .modus-knopf{border:0;background:transparent;border-radius:50%;width:34px;height:34px;padding:0;color:var(--leise);font-size:16px;transition:background .15s,color .15s}
+header .modus-knopf:hover{color:var(--text);background:var(--bg2)}
+a.kopf-cta{font-size:14px;font-weight:600;line-height:1.2;padding:9px 19px;border-radius:999px;border:1.5px solid var(--marke);color:var(--marke);text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
+a.kopf-cta:hover,a.kopf-cta:focus-visible{background:var(--marke);color:#fff}
+html[data-modus="dunkel"] a.kopf-cta:hover,html[data-modus="dunkel"] a.kopf-cta:focus-visible{color:#0B1A1C}
+header .sprachwahl .spr-akt{border-color:transparent!important;font:600 12.5px/1 inherit;font-family:inherit;letter-spacing:1px;color:var(--leise);height:32px!important;padding:0 8px!important;border-radius:8px}
+header .sprachwahl .spr-akt:hover{color:var(--text);background:var(--bg2)}
+@media(min-width:761px){
+  header .kopf{display:grid;grid-template-columns:1fr auto 1fr;height:72px;gap:24px}
+  header .marke{margin-right:0;justify-self:start}
+  header nav{display:flex;align-items:center;gap:34px}
+  header nav>a,header nav>.nav-zu>a{margin-left:0;font-weight:500;letter-spacing:.1px;transition:color .15s}
+  header nav>.nav-zu>a::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 0 3px 8px;opacity:.6}
+  header .nav-zu-liste{left:-14px}
+  header nav a.nav-demo{display:none}
+}
+@media(min-width:761px) and (max-width:1180px){header .kopf{gap:16px}header nav{gap:20px}.marke em{display:none}}
+@media(min-width:761px) and (max-width:960px){header nav{gap:14px}header nav>a,header nav>.nav-zu>a{font-size:13.5px}.kopf-trenn{display:none}.kopf-rechts{gap:6px}a.kopf-cta{padding:8px 13px;font-size:13px}}
+@media(max-width:760px){a.kopf-cta,.kopf-trenn{display:none}.kopf-rechts{gap:4px}}
+@media(max-width:420px){.marke em{display:none}}
 </style></head>
 <body>
 <script type="application/json" id="webbank-bewegung">[{"wo":"#inhalt > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > ul:nth-of-type(1)","art":"rein"},{"wo":"#trennung > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(1) > img:nth-of-type(1)","art":"zoom"}]</script>
@@ -2107,7 +2134,7 @@ html body .sx-karten .sx-haken li{font-size:15px}
 <a class="zum-inhalt" href="#inhalt">Zum Inhalt springen</a>
 <header>
 <div class="mitte kopf">
-  <a class="marke" href="#oben"><i></i>Objektor</a>
+  <a class="marke" href="#oben"><i></i>Objektor<em>BDS</em></a>
   <nav id="nav">
     <div class="nav-zu"><a href="#firma">Funktionen</a><div class="nav-zu-liste"><div>
       <a href="#firma"><i>🏢</i>Für Firmen</a>
@@ -2121,7 +2148,11 @@ html body .sx-karten .sx-haken li{font-size:15px}
     <a href="#fragen">Fragen</a>
     <a class="nav-demo" href="#kontakt" data-cta>Termin anfragen</a>
   </nav>
-  <button class="modus-knopf" id="modusKnopf" aria-label="Hell oder Dunkel">☼</button>
+  <div class="kopf-rechts">
+    <button class="modus-knopf" id="modusKnopf" aria-label="Hell oder Dunkel">☼</button>
+    <span class="kopf-trenn" aria-hidden="true"></span>
+    <a class="kopf-cta" href="#kontakt" data-cta>Termin anfragen</a>
+  </div>
   <button class="nav-knopf" id="navKnopf" aria-label="Menü">Menü</button>
 </div>
 </header>
