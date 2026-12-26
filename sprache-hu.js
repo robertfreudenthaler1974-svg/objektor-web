@@ -24,7 +24,7 @@ window.objektorSprache.hu={t:{
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Létesítménygazdálkodás,",
 "Facility-Management-Software": "Létesítménygazdálkodási szoftver",
-"Smart Home über IP-Symcon": "Okosotthon IP-Symconnal",
+"Smart Home über BDS-Core": "Okosotthon BDS-Core-ral",
 "Ihr Zuhause,": "Az otthona,",
 "in einer App.": "egyetlen alkalmazásban.",
 "Für wen?": "Kinek?",

@@ -24,7 +24,7 @@ window.objektorSprache.sr={t:{
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Sistem za upravljanje objektima",
 "Facility-Management-Software": "Softver za upravljanje objektima",
-"Smart Home über IP-Symcon": "Pametna kuća preko IP-Symcona",
+"Smart Home über BDS-Core": "Pametna kuća preko BDS-Core-a",
 "Ihr Zuhause,": "Vaš dom,",
 "in einer App.": "u jednoj aplikaciji.",
 "Für wen?": "Za koga?",

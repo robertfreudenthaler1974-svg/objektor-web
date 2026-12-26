@@ -24,7 +24,7 @@ window.objektorSprache.en={t:{
 /* Ueberschrift zum Umschalten Firmen / Zuhause (08.12.2026) */
 "Facility-Management,": "Facility management",
 "Facility-Management-Software": "Facility management software",
-"Smart Home über IP-Symcon": "Smart home via IP-Symcon",
+"Smart Home über BDS-Core": "Smart home via BDS-Core",
 "Ihr Zuhause,": "Your home,",
 "in einer App.": "in one app.",
 "Für wen?": "For whom?",
